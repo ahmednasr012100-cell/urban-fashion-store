@@ -1,0 +1,1204 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#145c45"><title>خطط الحفظ | رِفْقَة</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap"
+    rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+    :root {
+        --primary: #145c45;
+        --primary-dark: #0d3d30;
+        --secondary: #c5a45e;
+        --background: #f5f8f5;
+        --white: #ffffff;
+        --text: #24352e;
+        --muted: #78877f;
+        --border: #e7ece8;
+        --shadow: 0 5px 25px rgba(15, 60, 45, 0.06);
+        --danger: #b83232;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Cairo", sans-serif;
+        background: var(--background);
+        color: var(--text);
+    }
+
+    button, input, textarea, select {
+        font-family: inherit;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    .layout {
+        min-height: 100vh;
+        display: flex;
+    }
+
+    .sidebar {
+        width: 250px;
+        background: var(--primary-dark);
+        color: white;
+        padding: 25px 17px;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+    }
+
+    .brand {
+        font-size: 24px;
+        font-weight: 900;
+        text-align: center;
+        padding-bottom: 25px;
+        border-bottom: 1px solid #ffffff20;
+    }
+
+    .brand span {
+        color: var(--secondary);
+    }
+
+    .sidebar-title {
+        color: #a9c5b8;
+        font-size: 12px;
+        margin: 25px 10px 12px;
+    }
+
+    .sidebar-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .menu-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border-radius: 10px;
+        color: #d9e8df;
+        font-size: 13px;
+        transition: .3s;
+    }
+
+    .menu-item:hover,
+    .menu-item.active {
+        background: #ffffff1c;
+        color: white;
+    }
+
+    .sidebar-bottom {
+        margin-top: auto;
+        padding-top: 20px;
+        border-top: 1px solid #ffffff20;
+    }
+
+    .home-link {
+        display: block;
+        padding: 10px;
+        color: #d9e8df;
+        font-size: 13px;
+    }
+
+    .logout-btn {
+        width: 100%;
+        border: none;
+        background: #ffffff15;
+        color: white;
+        padding: 12px;
+        border-radius: 9px;
+        font-size: 13px;
+        margin-top: 10px;
+    }
+
+    .main {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .topbar {
+        background: white;
+        padding: 17px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .topbar h2 {
+        font-size: 19px;
+        color: var(--primary-dark);
+    }
+
+    .user-area {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .user-avatar {
+        width: 43px;
+        height: 43px;
+        border-radius: 50%;
+        background: #e8f2eb;
+        color: var(--primary);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .user-info strong {
+        display: block;
+        font-size: 13px;
+        color: var(--primary-dark);
+    }
+
+    .user-info span {
+        color: var(--muted);
+        font-size: 11px;
+    }
+
+    .content {
+        padding: 30px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .welcome {
+        background: linear-gradient(120deg, #145c45, #0d3d30);
+        color: white;
+        padding: 28px;
+        border-radius: 17px;
+        margin-bottom: 25px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .welcome::after {
+        content: "۞";
+        position: absolute;
+        left: 20px;
+        top: -50px;
+        font-size: 170px;
+        color: #ffffff0c;
+    }
+
+    .welcome h1 {
+        font-size: 24px;
+        margin-bottom: 8px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .welcome p {
+        color: #d8e9df;
+        font-size: 13px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .section-title {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--primary-dark);
+        margin-bottom: 16px;
+    }
+
+    .form-panel {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        margin-bottom: 30px;
+    }
+
+    .form-panel h2 {
+        font-size: 17px;
+        color: var(--primary-dark);
+        margin-bottom: 20px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 17px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .form-group.full {
+        grid-column: 1 / -1;
+    }
+
+    label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text);
+    }
+
+    input, textarea, select {
+        width: 100%;
+        border: 1px solid var(--border);
+        background: #fbfdfb;
+        padding: 12px;
+        border-radius: 9px;
+        outline: none;
+        font-size: 13px;
+        color: var(--text);
+        transition: .3s;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px #145c4510;
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 90px;
+    }
+
+    .submit-btn {
+        border: none;
+        background: var(--primary);
+        color: white;
+        padding: 13px 25px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 800;
+        margin-top: 20px;
+        transition: .3s;
+    }
+
+    .submit-btn:hover {
+        background: var(--primary-dark);
+    }
+
+    .submit-btn:disabled {
+        opacity: .6;
+        cursor: wait;
+    }
+
+    .plans-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 17px;
+    }
+
+    .plans-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 17px;
+    }
+
+    .plan-card {
+        background: white;
+        padding: 21px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        transition: .3s;
+    }
+
+    .plan-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .plan-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .plan-title {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--primary-dark);
+        overflow-wrap: anywhere;
+    }
+
+    .plan-description {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.9;
+        margin-bottom: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .plan-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 11px;
+        color: var(--muted);
+    }
+
+    .plan-detail {
+        background: #f3f7f4;
+        padding: 7px 10px;
+        border-radius: 7px;
+    }
+
+    .badge {
+        padding: 5px 10px;
+        border-radius: 20px;
+        background: #edf5ef;
+        color: var(--primary);
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .badge.completed {
+        background: #e6f5e9;
+        color: #24763b;
+    }
+
+    .badge.cancelled {
+        background: #fceaea;
+        color: var(--danger);
+    }
+
+    .empty-state {
+        text-align: center;
+        color: var(--muted);
+        padding: 35px 10px;
+        font-size: 13px;
+        line-height: 2;
+        background: white;
+        border-radius: 13px;
+        border: 1px solid var(--border);
+    }
+
+    .message {
+        padding: 13px;
+        border-radius: 9px;
+        font-size: 12px;
+        line-height: 1.8;
+        margin-top: 15px;
+        display: none;
+    }
+
+    .message.success {
+        display: block;
+        background: #e9f6ed;
+        color: #24763b;
+        border: 1px solid #c9e8d1;
+    }
+
+    .message.error {
+        display: block;
+        background: #fff0f0;
+        color: #a52b2b;
+        border: 1px solid #f0cccc;
+    }
+
+    .refresh-btn {
+        border: 1px solid var(--border);
+        background: white;
+        color: var(--primary);
+        padding: 9px 15px;
+        border-radius: 8px;
+        font-size: 12px;
+    }
+
+    .footer {
+        text-align: center;
+        padding: 25px;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .loading {
+        position: fixed;
+        inset: 0;
+        background: var(--background);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        color: var(--primary);
+        font-weight: 800;
+        padding: 20px;
+        text-align: center;
+    }
+
+    @media(max-width: 900px) {
+        .plans-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media(max-width: 700px) {
+        .layout {
+            flex-direction: column;
+        }
+
+        .sidebar {
+            width: 100%;
+            padding: 13px;
+        }
+
+        .brand {
+            padding-bottom: 10px;
+            font-size: 21px;
+        }
+
+        .sidebar-title,
+        .sidebar-bottom {
+            display: none;
+        }
+
+        .sidebar-menu {
+            flex-direction: row;
+            overflow-x: auto;
+            padding-top: 10px;
+        }
+
+        .menu-item {
+            flex-shrink: 0;
+            padding: 9px 12px;
+            font-size: 11px;
+        }
+
+        .topbar {
+            padding: 14px;
+        }
+
+        .topbar h2 {
+            font-size: 15px;
+        }
+
+        .content {
+            padding: 17px;
+        }
+
+        .welcome {
+            padding: 23px 18px;
+        }
+
+        .welcome h1 {
+            font-size: 20px;
+        }
+
+        .form-panel {
+            padding: 18px;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group.full {
+            grid-column: auto;
+        }
+
+        .submit-btn {
+            width: 100%;
+        }
+    }
+
+    @media(max-width: 380px) {
+        .user-info {
+            display: none;
+        }
+    }
+</style>
+
+</head><body><div class="loading" id="loading">
+    جاري التحقق من حسابك...
+</div>
+
+<div class="layout" id="app" style="display:none;">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            رِفْقَة <span>| RIFQAH</span>
+        </div>
+
+        <p class="sidebar-title">القائمة الرئيسية</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="/urban-fashion-store/student.html" class="menu-item">
+                🏠 الرئيسية
+            </a>
+
+            <a href="/urban-fashion-store/plans.html" class="menu-item active">
+                📖 خطط الحفظ
+            </a>
+
+            <a href="/urban-fashion-store/daily-log.html" class="menu-item">
+                ✍️ تسجيل إنجازي
+            </a>
+
+            <a href="/urban-fashion-store/student.html#tasks" class="menu-item">
+                🔄 المهام اليومية
+            </a>
+
+            <a href="/urban-fashion-store/student.html#notifications" class="menu-item">
+                🔔 الإشعارات
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="/urban-fashion-store/index.html" class="home-link">
+                ↩ العودة إلى الموقع
+            </a>
+
+            <button class="logout-btn" id="logoutBtn">
+                تسجيل الخروج
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <h2>خطط الحفظ</h2>
+
+            <div class="user-area">
+
+                <div class="user-avatar" id="userAvatar">ط</div>
+
+                <div class="user-info">
+                    <strong id="userName">الطالب</strong>
+                    <span>رحلتك مع القرآن</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="content">
+
+            <section class="welcome">
+
+                <h1>خطط رحلتك مع القرآن 📖</h1>
+
+                <p>
+                    ضع هدفًا واضحًا لحفظك، وابدأ بخطوات ثابتة ومنظمة.
+                </p>
+
+            </section>
+
+
+            <section class="form-panel">
+
+                <h2>➕ إنشاء خطة حفظ جديدة</h2>
+
+                <form id="planForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group full">
+
+                            <label for="title">اسم الخطة *</label>
+
+                            <input
+                                type="text"
+                                id="title"
+                                maxlength="100"
+                                placeholder="مثال: حفظ جزء عم"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group full">
+
+                            <label for="description">وصف الخطة</label>
+
+                            <textarea
+                                id="description"
+                                maxlength="1000"
+                                placeholder="اكتب هدفك من الخطة..."
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="planType">نوع الخطة *</label>
+
+                            <select id="planType" required>
+
+                                <option value="memorization">حفظ جديد</option>
+                                <option value="revision">مراجعة</option>
+                                <option value="both">حفظ ومراجعة معًا</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="status">حالة الخطة</label>
+
+                            <select id="status" required>
+
+                                <option value="active">نشطة</option>
+                                <option value="pending">لم تبدأ</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="startDate">تاريخ البداية *</label>
+
+                            <input
+                                type="date"
+                                id="startDate"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="endDate">تاريخ النهاية *</label>
+
+                            <input
+                                type="date"
+                                id="endDate"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="saveBtn">
+                        إنشاء خطة الحفظ
+                    </button>
+
+                    <div id="formMessage" class="message"></div>
+
+                </form>
+
+            </section>
+
+
+            <div class="plans-header">
+
+                <h2 class="section-title" style="margin:0;">
+                    📚 خطط الحفظ الخاصة بك
+                </h2>
+
+                <button class="refresh-btn" id="refreshBtn">
+                    ↻ تحديث الخطط
+                </button>
+
+            </div>
+
+
+            <section id="plansList">
+
+                <div class="empty-state">
+                    جاري تحميل خطط الحفظ...
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <footer class="footer">
+            رِفْقَة | رفقة القرآن.. حفظٌ وإتقانٌ وصحبة.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    // =====================================
+    // 1. SUPABASE CONFIGURATION
+    // =====================================
+
+    const SUPABASE_URL =
+        "https://evhnudqapxuvhlipests.supabase.co";
+
+    const SUPABASE_ANON_KEY =
+        "sb_publishable_-eXUvDdoBqlda9wz0mtNHw_4FIoHzt6";
+
+    const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+
+
+    // =====================================
+    // 2. HELPERS
+    // =====================================
+
+    const $ = id => document.getElementById(id);
+
+    let currentUser = null;
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    function getLocalDate() {
+
+        const now = new Date();
+
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    function formatDate(date) {
+
+        if (!date) return "غير محدد";
+
+        const parts = date.split("-");
+
+        if (parts.length !== 3) return "غير محدد";
+
+        const safeDate = new Date(
+            Number(parts[0]),
+            Number(parts[1]) - 1,
+            Number(parts[2])
+        );
+
+        return safeDate.toLocaleDateString("ar-EG");
+    }
+
+    function showMessage(type, message) {
+
+        const element = $("formMessage");
+
+        element.className = "message " + type;
+        element.textContent = message;
+
+    }
+
+    function hideMessage() {
+
+        $("formMessage").className = "message";
+        $("formMessage").textContent = "";
+
+    }
+
+
+    // =====================================
+    // 3. AUTHENTICATION
+    // =====================================
+
+    async function checkUser() {
+
+        try {
+
+            const {
+                data: { user },
+                error
+            } = await supabaseClient.auth.getUser();
+
+            if (error || !user) {
+
+                window.location.replace(
+                    "/urban-fashion-store/login.html"
+                );
+
+                return;
+            }
+
+            currentUser = user;
+
+            await loadProfile();
+
+            $("loading").style.display = "none";
+            $("app").style.display = "flex";
+
+            await loadPlans();
+
+        } catch (error) {
+
+            console.error("Authentication Error:", error);
+
+            $("loading").textContent =
+                "حدث خطأ أثناء تحميل الصفحة. أعد المحاولة.";
+
+        }
+    }
+
+
+    // =====================================
+    // 4. PROFILE
+    // =====================================
+
+    async function loadProfile() {
+
+        const { data, error } = await supabaseClient
+            .from("profiles")
+            .select("full_name")
+            .eq("id", currentUser.id)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        const name =
+            data?.full_name ||
+            currentUser.user_metadata?.full_name ||
+            currentUser.email?.split("@")[0] ||
+            "صاحب القرآن";
+
+        $("userName").textContent = name;
+
+        $("userAvatar").textContent =
+            name.trim().charAt(0) || "ط";
+    }
+
+
+    // =====================================
+    // 5. CREATE PLAN
+    // =====================================
+
+    $("planForm").addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        hideMessage();
+
+        const title = $("title").value.trim();
+        const description = $("description").value.trim();
+        const planType = $("planType").value;
+        const status = $("status").value;
+        const startDate = $("startDate").value;
+        const endDate = $("endDate").value;
+
+        if (!title) {
+
+            showMessage("error", "اكتب اسم الخطة أولًا.");
+            return;
+
+        }
+
+        if (!startDate || !endDate) {
+
+            showMessage("error", "حدد تاريخ البداية والنهاية.");
+            return;
+
+        }
+
+        if (endDate < startDate) {
+
+            showMessage(
+                "error",
+                "تاريخ النهاية يجب أن يكون بعد تاريخ البداية."
+            );
+
+            return;
+
+        }
+
+        const saveBtn = $("saveBtn");
+
+        saveBtn.disabled = true;
+        saveBtn.textContent = "جارٍ حفظ الخطة...";
+
+        try {
+
+            const { error } = await supabaseClient
+                .from("memorization_plans")
+                .insert({
+
+                    user_id: currentUser.id,
+                    title: title,
+                    description: description || null,
+                    plan_type: planType,
+                    start_date: startDate,
+                    end_date: endDate,
+                    status: status
+
+                });
+
+            if (error) throw error;
+
+            $("planForm").reset();
+
+            $("startDate").value = getLocalDate();
+            $("endDate").value = getLocalDate();
+
+            showMessage(
+                "success",
+                "تم إنشاء خطة الحفظ بنجاح."
+            );
+
+            await loadPlans();
+
+        } catch (error) {
+
+            console.error("Create Plan Error:", error);
+
+            showMessage(
+                "error",
+                "تعذر حفظ الخطة. التفاصيل: " + error.message
+            );
+
+        } finally {
+
+            saveBtn.disabled = false;
+            saveBtn.textContent = "إنشاء خطة الحفظ";
+
+        }
+
+    });
+
+
+    // =====================================
+    // 6. LOAD PLANS
+    // =====================================
+
+    async function loadPlans() {
+
+        $("refreshBtn").disabled = true;
+        $("refreshBtn").textContent = "جارٍ التحديث...";
+
+        $("plansList").innerHTML = `
+            <div class="empty-state">
+                جاري تحميل خطط الحفظ...
+            </div>
+        `;
+
+        try {
+
+            const { data, error } = await supabaseClient
+                .from("memorization_plans")
+                .select("id, title, description, plan_type, start_date, end_date, status, created_at")
+                .eq("user_id", currentUser.id)
+                .order("created_at", { ascending: false })
+                .limit(100);
+
+            if (error) throw error;
+
+            renderPlans(data || []);
+
+        } catch (error) {
+
+            console.error("Load Plans Error:", error);
+
+            $("plansList").innerHTML = `
+                <div class="empty-state">
+                    تعذر تحميل الخطط. حاول تحديث الصفحة.
+                    <br>
+                    ${escapeHTML(error.message)}
+                </div>
+            `;
+
+        } finally {
+
+            $("refreshBtn").disabled = false;
+            $("refreshBtn").textContent = "↻ تحديث الخطط";
+
+        }
+    }
+
+
+    // =====================================
+    // 7. RENDER PLANS
+    // =====================================
+
+    function renderPlans(plans) {
+
+        if (plans.length === 0) {
+
+            $("plansList").innerHTML = `
+                <div class="empty-state">
+                    📖
+                    <br>
+                    لم تنشئ أي خطة حفظ حتى الآن.
+                    <br>
+                    ابدأ بإنشاء خطتك الأولى من النموذج بالأعلى.
+                </div>
+            `;
+
+            return;
+        }
+
+        const typeNames = {
+            memorization: "حفظ جديد",
+            revision: "مراجعة",
+            both: "حفظ ومراجعة معًا"
+        };
+
+        const statusNames = {
+            active: "نشطة",
+            pending: "لم تبدأ",
+            completed: "مكتملة",
+            cancelled: "ملغاة"
+        };
+
+        $("plansList").innerHTML = `
+
+            <div class="plans-grid">
+
+                ${plans.map(plan => {
+
+                    const statusClass =
+                        plan.status === "completed"
+                            ? "completed"
+                            : plan.status === "cancelled"
+                                ? "cancelled"
+                                : "";
+
+                    return `
+
+                        <article class="plan-card">
+
+                            <div class="plan-top">
+
+                                <div class="plan-title">
+                                    📖 ${escapeHTML(plan.title || "خطة حفظ")}
+                                </div>
+
+                                <span class="badge ${statusClass}">
+                                    ${escapeHTML(statusNames[plan.status] || plan.status || "غير محدد")}
+                                </span>
+
+                            </div>
+
+                            <p class="plan-description">
+                                ${escapeHTML(plan.description || "لا يوجد وصف لهذه الخطة.")}
+                            </p>
+
+                            <div class="plan-details">
+
+                                <span class="plan-detail">
+                                    النوع:
+                                    ${escapeHTML(typeNames[plan.plan_type] || plan.plan_type || "غير محدد")}
+                                </span>
+
+                                <span class="plan-detail">
+                                    البداية:
+                                    ${formatDate(plan.start_date)}
+                                </span>
+
+                                <span class="plan-detail">
+                                    النهاية:
+                                    ${formatDate(plan.end_date)}
+                                </span>
+
+                            </div>
+
+                        </article>
+
+                    `;
+
+                }).join("")}
+
+            </div>
+
+        `;
+    }
+
+
+    // =====================================
+    // 8. REFRESH
+    // =====================================
+
+    $("refreshBtn").addEventListener("click", loadPlans);
+
+
+    // =====================================
+    // 9. LOGOUT
+    // =====================================
+
+    $("logoutBtn").addEventListener("click", async function() {
+
+        if (!confirm("هل تريد تسجيل الخروج؟")) return;
+
+        this.disabled = true;
+        this.textContent = "جارٍ تسجيل الخروج...";
+
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+
+            alert("تعذر تسجيل الخروج. حاول مرة أخرى.");
+
+            this.disabled = false;
+            this.textContent = "تسجيل الخروج";
+
+            return;
+        }
+
+        window.location.replace(
+            "/urban-fashion-store/login.html"
+        );
+
+    });
+
+
+    // =====================================
+    // 10. INITIAL DEFAULT DATE
+    // =====================================
+
+    $("startDate").value = getLocalDate();
+    $("endDate").value = getLocalDate();
+
+    checkUser();
+
+</script>
+
+</body>
+</html>
