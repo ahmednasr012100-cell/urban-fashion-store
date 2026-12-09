@@ -1,0 +1,1161 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#145c45"><title>ملف الطالب | رِفْقَة</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+    :root {
+        --green: #145c45;
+        --green-dark: #0d4232;
+        --green-light: #e9f4ef;
+        --gold: #c69b45;
+        --bg: #f5f7f5;
+        --white: #ffffff;
+        --text: #25352e;
+        --muted: #78877f;
+        --border: #e5ebe7;
+        --red: #d65b5b;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Cairo', sans-serif;
+    }
+
+    button, select {
+        font-family: inherit;
+    }
+
+    header {
+        background: linear-gradient(120deg, var(--green-dark), var(--green));
+        color: white;
+        padding: 24px 18px 35px;
+    }
+
+    .header-inner {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .brand {
+        font-size: 23px;
+        font-weight: 800;
+    }
+
+    .brand span {
+        color: #e8c77d;
+    }
+
+    .back-btn {
+        color: white;
+        text-decoration: none;
+        border: 1px solid #ffffff55;
+        padding: 8px 15px;
+        border-radius: 10px;
+        font-size: 13px;
+    }
+
+    .header-title {
+        margin-top: 28px;
+    }
+
+    .header-title h1 {
+        margin: 0 0 5px;
+        font-size: 25px;
+    }
+
+    .header-title p {
+        margin: 0;
+        color: #d4e7dc;
+        font-size: 13px;
+    }
+
+    main {
+        max-width: 1100px;
+        margin: -18px auto 40px;
+        padding: 0 15px;
+    }
+
+    .card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 17px;
+        padding: 19px;
+        margin-bottom: 18px;
+        box-shadow: 0 4px 18px #163e2510;
+    }
+
+    .card-title {
+        font-size: 17px;
+        font-weight: 800;
+        margin: 0 0 15px;
+        color: var(--green-dark);
+    }
+
+    .filters {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    .field label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        background: #fbfcfb;
+        color: var(--text);
+        font-size: 14px;
+        outline: none;
+    }
+
+    select:focus {
+        border-color: var(--green);
+    }
+
+    .student-banner {
+        display: none;
+        align-items: center;
+        gap: 15px;
+        background: var(--green-light);
+        border: 1px solid #d6e9dd;
+    }
+
+    .avatar {
+        width: 58px;
+        height: 58px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: var(--green);
+        color: white;
+        display: grid;
+        place-items: center;
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    .student-info h2 {
+        margin: 0 0 3px;
+        font-size: 19px;
+    }
+
+    .student-info p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        direction: ltr;
+        text-align: right;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .stat {
+        background: white;
+        padding: 17px 12px;
+        border-radius: 15px;
+        border: 1px solid var(--border);
+        text-align: center;
+    }
+
+    .stat-icon {
+        font-size: 22px;
+    }
+
+    .stat-value {
+        font-size: 25px;
+        font-weight: 800;
+        color: var(--green);
+        margin: 5px 0 0;
+    }
+
+    .stat-label {
+        font-size: 12px;
+        color: var(--muted);
+    }
+
+    .section-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .record {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .record:last-child {
+        border-bottom: 0;
+    }
+
+    .record-title {
+        font-weight: 700;
+        font-size: 14px;
+        margin-bottom: 4px;
+    }
+
+    .record-details {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 20px;
+        font-size: 11px;
+        background: var(--green-light);
+        color: var(--green);
+        margin-top: 5px;
+    }
+
+    .badge.pending {
+        background: #fff4dc;
+        color: #9b711d;
+    }
+
+    .badge.skipped,
+    .badge.cancelled {
+        background: #fce9e9;
+        color: #b34848;
+    }
+
+    .progress-bg {
+        height: 9px;
+        background: #edf1ee;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-top: 9px;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: var(--green);
+        border-radius: 20px;
+        transition: width .3s;
+    }
+
+    .empty {
+        color: var(--muted);
+        text-align: center;
+        padding: 20px 5px;
+        font-size: 13px;
+    }
+
+    .loading {
+        text-align: center;
+        padding: 25px;
+        color: var(--green);
+        font-weight: 700;
+    }
+
+    .error {
+        background: #fff0f0;
+        color: #a33;
+        padding: 13px;
+        border-radius: 10px;
+        font-size: 13px;
+        margin-bottom: 15px;
+        display: none;
+    }
+
+    .notice {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 8px;
+    }
+
+    .refresh-btn {
+        border: 0;
+        background: var(--green);
+        color: white;
+        padding: 10px 17px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 13px;
+    }
+
+    .refresh-btn:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+    }
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    @media (max-width: 700px) {
+        .stats {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .section-grid {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .filters {
+            grid-template-columns: 1fr;
+        }
+
+        .header-title h1 {
+            font-size: 21px;
+        }
+    }
+</style>
+
+</head><body><header>
+    <div class="header-inner">    <div class="topbar">
+        <div class="brand">رِفْقَة <span>| RIFQAH</span></div>
+
+        <a class="back-btn" href="teacher.html">
+            العودة إلى لوحة المعلم ←
+        </a>
+    </div>
+
+    <div class="header-title">
+        <h1>ملف الطالب الشامل</h1>
+        <p>تابع رحلة الطالب في الحفظ والمراجعة والتسميع.</p>
+    </div>
+
+</div>
+
+</header><main><div id="errorBox" class="error"></div>
+
+<div class="card">
+
+    <h3 class="card-title">اختر الطالب</h3>
+
+    <div class="filters">
+
+        <div class="field">
+            <label for="circleSelect">الحلقة</label>
+            <select id="circleSelect">
+                <option value="">جاري تحميل الحلقات...</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="studentSelect">الطالب</label>
+            <select id="studentSelect" disabled>
+                <option value="">اختر الحلقة أولًا</option>
+            </select>
+        </div>
+
+    </div>
+
+    <p class="notice">
+        تظهر فقط الحلقات التي أنت معلمها، والطلاب المقبولون فيها.
+    </p>
+
+</div>
+
+<div id="loadingBox" class="loading" style="display:none;">
+    جاري تحميل بيانات الطالب...
+</div>
+
+<div id="studentContent" style="display:none;">
+
+    <div class="card student-banner" id="studentBanner">
+
+        <div class="avatar" id="studentAvatar">ط</div>
+
+        <div class="student-info">
+            <h2 id="studentName">اسم الطالب</h2>
+            <p id="studentEmail"></p>
+        </div>
+
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <div class="stat-icon">📖</div>
+            <div class="stat-value" id="totalSessions">0</div>
+            <div class="stat-label">جلسات التسميع</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-value" id="averageRating">0</div>
+            <div class="stat-label">متوسط التقييم</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">✍️</div>
+            <div class="stat-value" id="totalMistakes">0</div>
+            <div class="stat-label">إجمالي الأخطاء</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">📚</div>
+            <div class="stat-value" id="completedTasks">0</div>
+            <div class="stat-label">المهام المكتملة</div>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="section-heading">
+            <h3 class="card-title">آخر جلسة تسميع</h3>
+        </div>
+
+        <div id="latestRecitation" class="empty">
+            لا توجد جلسات تسميع حتى الآن.
+        </div>
+
+    </div>
+
+    <div class="section-grid">
+
+        <div class="card">
+            <h3 class="card-title">سجل التسميع</h3>
+            <div id="recitationHistory" class="empty">
+                لا توجد بيانات.
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="card-title">سجل المراجعة</h3>
+            <div id="revisionHistory" class="empty">
+                لا توجد بيانات.
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="card-title">النشاط اليومي</h3>
+            <div id="dailyHistory" class="empty">
+                لا توجد بيانات.
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="card-title">خطط الحفظ والمراجعة</h3>
+            <div id="plansHistory" class="empty">
+                لا توجد خطط.
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3 class="card-title">مهام الطالب</h3>
+
+        <div id="tasksHistory" class="empty">
+            لا توجد مهام.
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="section-heading">
+            <h3 class="card-title">تحديث البيانات</h3>
+
+            <button class="refresh-btn" id="refreshBtn">
+                تحديث ↻
+            </button>
+        </div>
+
+        <p class="notice">
+            يتم تحميل أحدث السجلات المتاحة للطالب من قاعدة البيانات.
+        </p>
+
+    </div>
+
+</div>
+
+</main><footer>
+    رِفْقَة | رفقة القرآن.. حفظٌ وإتقانٌ وصحبة.
+</footer><script>
+    const SUPABASE_URL = "https://evhnudqapxuvhlipests.supabase.co";
+
+    const SUPABASE_KEY = "sb_publishable_-eXUvDdoBqlda9wz0mtNHw_4FIoHzt6";
+
+    const db = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+    const circleSelect = document.getElementById("circleSelect");
+    const studentSelect = document.getElementById("studentSelect");
+
+    const errorBox = document.getElementById("errorBox");
+    const loadingBox = document.getElementById("loadingBox");
+    const studentContent = document.getElementById("studentContent");
+
+    let currentUser = null;
+    let loadingStudent = false;
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
+    function showError(message) {
+        errorBox.textContent = message;
+        errorBox.style.display = "block";
+    }
+
+    function hideError() {
+        errorBox.textContent = "";
+        errorBox.style.display = "none";
+    }
+
+    function formatDate(value) {
+        if (!value) return "غير محدد";
+
+        const date = new Date(value);
+
+        if (isNaN(date.getTime())) return "غير محدد";
+
+        return date.toLocaleDateString("ar-EG");
+    }
+
+    function formatDateTime(value) {
+        if (!value) return "غير محدد";
+
+        const date = new Date(value);
+
+        if (isNaN(date.getTime())) return "غير محدد";
+
+        return date.toLocaleString("ar-EG");
+    }
+
+    function statusLabel(status) {
+        const labels = {
+            pending: "قيد الانتظار",
+            completed: "مكتملة",
+            skipped: "تم تخطيها",
+            scheduled: "مجدولة",
+            cancelled: "ملغاة",
+            active: "نشطة"
+        };
+
+        return labels[status] || status || "غير محدد";
+    }
+
+    function statusClass(status) {
+        if (status === "pending" || status === "scheduled") {
+            return "pending";
+        }
+
+        if (status === "skipped" || status === "cancelled") {
+            return "skipped";
+        }
+
+        return "";
+    }
+
+    function emptyMessage(message) {
+        return `<div class="empty">${escapeHTML(message)}</div>`;
+    }
+
+    async function initialize() {
+
+        hideError();
+
+        const { data: { user }, error } = await db.auth.getUser();
+
+        if (error || !user) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        currentUser = user;
+
+        const { data: profile, error: profileError } = await db
+            .from("profiles")
+            .select("full_name, account_type")
+            .eq("id", user.id)
+            .single();
+
+        if (profileError) {
+            showError("تعذر التحقق من بيانات حسابك.");
+            return;
+        }
+
+        if (!["teacher", "center_admin"].includes(profile.account_type)) {
+            showError("هذه الصفحة مخصصة للمعلمين ومديري المراكز.");
+            return;
+        }
+
+        await loadCircles();
+    }
+
+    async function loadCircles() {
+
+        hideError();
+
+        circleSelect.innerHTML = '<option value="">جاري تحميل الحلقات...</option>';
+
+        const { data, error } = await db
+            .from("circles")
+            .select("id, name")
+            .eq("teacher_id", currentUser.id)
+            .eq("is_active", true)
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            circleSelect.innerHTML = '<option value="">تعذر تحميل الحلقات</option>';
+            showError("حدث خطأ أثناء تحميل الحلقات: " + error.message);
+            return;
+        }
+
+        circleSelect.innerHTML = '<option value="">اختر الحلقة</option>';
+
+        if (!data || data.length === 0) {
+            circleSelect.innerHTML = '<option value="">لا توجد حلقات نشطة</option>';
+            return;
+        }
+
+        data.forEach(circle => {
+            const option = document.createElement("option");
+
+            option.value = circle.id;
+            option.textContent = circle.name;
+
+            circleSelect.appendChild(option);
+        });
+    }
+
+    async function loadStudents(circleId) {
+
+        hideError();
+
+        studentContent.style.display = "none";
+
+        studentSelect.disabled = true;
+        studentSelect.innerHTML = '<option value="">جاري تحميل الطلاب...</option>';
+
+        if (!circleId) {
+            studentSelect.innerHTML = '<option value="">اختر الحلقة أولًا</option>';
+            return;
+        }
+
+        const { data: memberships, error } = await db
+            .from("circle_members")
+            .select("user_id")
+            .eq("circle_id", circleId)
+            .eq("member_status", "active");
+
+        if (error) {
+            studentSelect.innerHTML = '<option value="">تعذر تحميل الطلاب</option>';
+            showError("تعذر تحميل أعضاء الحلقة: " + error.message);
+            return;
+        }
+
+        const ids = [...new Set((memberships || []).map(item => item.user_id))];
+
+        if (ids.length === 0) {
+            studentSelect.innerHTML = '<option value="">لا يوجد طلاب مقبولون</option>';
+            return;
+        }
+
+        const { data: profiles, error: profilesError } = await db
+            .from("profiles")
+            .select("id, full_name, email")
+            .in("id", ids)
+            .order("full_name");
+
+        if (profilesError) {
+            studentSelect.innerHTML = '<option value="">تعذر تحميل بيانات الطلاب</option>';
+            showError("تعذر تحميل ملفات الطلاب: " + profilesError.message);
+            return;
+        }
+
+        studentSelect.innerHTML = '<option value="">اختر الطالب</option>';
+
+        (profiles || []).forEach(student => {
+            const option = document.createElement("option");
+
+            option.value = student.id;
+            option.textContent = student.full_name || student.email || "طالب";
+
+            studentSelect.appendChild(option);
+        });
+
+        studentSelect.disabled = false;
+    }
+
+    async function loadStudentData(studentId) {
+
+        if (!studentId || loadingStudent) return;
+
+        loadingStudent = true;
+
+        hideError();
+
+        loadingBox.style.display = "block";
+        studentContent.style.display = "none";
+
+        document.getElementById("refreshBtn").disabled = true;
+
+        try {
+
+            const { data: profile, error: profileError } = await db
+                .from("profiles")
+                .select("id, full_name, email")
+                .eq("id", studentId)
+                .single();
+
+            if (profileError) {
+                throw new Error("تعذر تحميل ملف الطالب: " + profileError.message);
+            }
+
+            document.getElementById("studentName").textContent =
+                profile.full_name || "طالب";
+
+            document.getElementById("studentEmail").textContent =
+                profile.email || "";
+
+            document.getElementById("studentAvatar").textContent =
+                (profile.full_name || "ط").trim().charAt(0);
+
+            document.getElementById("studentBanner").style.display = "flex";
+
+            const results = await Promise.all([
+
+                db.from("recitation_sessions")
+                    .select("id, surah_number, from_ayah, to_ayah, session_date, rating, mistakes_count, notes, status")
+                    .eq("student_id", studentId)
+                    .order("session_date", { ascending: false })
+                    .limit(100),
+
+                db.from("revision_logs")
+                    .select("id, surah_number, from_ayah, to_ayah, revision_date, quality, notes")
+                    .eq("user_id", studentId)
+                    .order("revision_date", { ascending: false })
+                    .limit(50),
+
+                db.from("daily_logs")
+                    .select("id, log_date, memorization_ayahs, revision_ayahs, study_minutes, notes")
+                    .eq("user_id", studentId)
+                    .order("log_date", { ascending: false })
+                    .limit(30),
+
+                db.from("memorization_plans")
+                    .select("id, title, description, start_date, end_date, plan_type, status")
+                    .eq("user_id", studentId)
+                    .order("created_at", { ascending: false })
+                    .limit(30),
+
+                db.from("plan_tasks")
+                    .select("id, plan_id, task_date, task_type, surah_number, from_ayah, to_ayah, status, notes")
+                    .eq("user_id", studentId)
+                    .order("task_date", { ascending: false })
+                    .limit(100)
+
+            ]);
+
+            const [
+                recitationsResult,
+                revisionsResult,
+                dailyResult,
+                plansResult,
+                tasksResult
+            ] = results;
+
+            const errors = [
+                recitationsResult.error,
+                revisionsResult.error,
+                dailyResult.error,
+                plansResult.error,
+                tasksResult.error
+            ].filter(Boolean);
+
+            if (errors.length) {
+                throw new Error(
+                    "تعذر تحميل بعض بيانات الطالب: " +
+                    errors.map(e => e.message).join(" | ")
+                );
+            }
+
+            const recitations = recitationsResult.data || [];
+            const revisions = revisionsResult.data || [];
+            const dailyLogs = dailyResult.data || [];
+            const plans = plansResult.data || [];
+            const tasks = tasksResult.data || [];
+
+            renderStats(recitations, tasks);
+            renderLatestRecitation(recitations);
+            renderRecitations(recitations);
+            renderRevisions(revisions);
+            renderDailyLogs(dailyLogs);
+            renderPlans(plans);
+            renderTasks(tasks, plans);
+
+            studentContent.style.display = "block";
+
+        } catch (error) {
+
+            showError(error.message || "حدث خطأ أثناء تحميل بيانات الطالب.");
+
+        } finally {
+
+            loadingBox.style.display = "none";
+            document.getElementById("refreshBtn").disabled = false;
+
+            loadingStudent = false;
+        }
+    }
+
+    function renderStats(recitations, tasks) {
+
+        const ratings = recitations
+            .map(item => Number(item.rating))
+            .filter(value => value >= 1 && value <= 5);
+
+        const average = ratings.length
+            ? (ratings.reduce((sum, value) => sum + value, 0) / ratings.length).toFixed(1)
+            : "0";
+
+        const mistakes = recitations.reduce(
+            (sum, item) => sum + Number(item.mistakes_count || 0),
+            0
+        );
+
+        const completed = tasks.filter(
+            item => item.status === "completed"
+        ).length;
+
+        document.getElementById("totalSessions").textContent =
+            recitations.length;
+
+        document.getElementById("averageRating").textContent =
+            average;
+
+        document.getElementById("totalMistakes").textContent =
+            mistakes;
+
+        document.getElementById("completedTasks").textContent =
+            completed;
+    }
+
+    function renderLatestRecitation(recitations) {
+
+        const container = document.getElementById("latestRecitation");
+
+        if (!recitations.length) {
+            container.innerHTML = emptyMessage("لا توجد جلسات تسميع حتى الآن.");
+            return;
+        }
+
+        const item = recitations[0];
+
+        container.innerHTML = `
+            <div class="record">
+                <div class="record-title">
+                    آخر تسميع مسجل
+                </div>
+
+                <div class="record-details">
+                    رقم السورة: ${escapeHTML(item.surah_number ?? "غير محدد")}<br>
+                    الآيات: ${escapeHTML(item.from_ayah ?? "-")} إلى ${escapeHTML(item.to_ayah ?? "-")}<br>
+                    التاريخ: ${escapeHTML(formatDateTime(item.session_date))}<br>
+                    التقييم: ${escapeHTML(item.rating ?? "لم يتم التقييم")} من 5<br>
+                    عدد الأخطاء: ${escapeHTML(item.mistakes_count ?? 0)}
+                </div>
+
+                ${item.notes ? `
+                    <div class="record-details">
+                        <strong>ملاحظات المعلم:</strong>
+                        ${escapeHTML(item.notes)}
+                    </div>
+                ` : ""}
+
+                <span class="badge ${statusClass(item.status)}">
+                    ${escapeHTML(statusLabel(item.status))}
+                </span>
+            </div>
+        `;
+    }
+
+    function renderRecitations(recitations) {
+
+        const container = document.getElementById("recitationHistory");
+
+        if (!recitations.length) {
+            container.innerHTML = emptyMessage("لا توجد جلسات تسميع.");
+            return;
+        }
+
+        container.innerHTML = recitations.map(item => `
+            <div class="record">
+
+                <div class="record-title">
+                    سورة رقم ${escapeHTML(item.surah_number ?? "-")}
+                    — الآيات ${escapeHTML(item.from_ayah ?? "-")} إلى ${escapeHTML(item.to_ayah ?? "-")}
+                </div>
+
+                <div class="record-details">
+                    التاريخ: ${escapeHTML(formatDateTime(item.session_date))}<br>
+                    التقييم: ${escapeHTML(item.rating ?? "غير مقيم")} / 5<br>
+                    الأخطاء: ${escapeHTML(item.mistakes_count ?? 0)}
+                </div>
+
+                ${item.notes ? `
+                    <div class="record-details">
+                        <strong>ملاحظات:</strong>
+                        ${escapeHTML(item.notes)}
+                    </div>
+                ` : ""}
+
+                <span class="badge ${statusClass(item.status)}">
+                    ${escapeHTML(statusLabel(item.status))}
+                </span>
+
+            </div>
+        `).join("");
+    }
+
+    function renderRevisions(revisions) {
+
+        const container = document.getElementById("revisionHistory");
+
+        if (!revisions.length) {
+            container.innerHTML = emptyMessage("لا توجد سجلات مراجعة.");
+            return;
+        }
+
+        container.innerHTML = revisions.map(item => `
+            <div class="record">
+
+                <div class="record-title">
+                    سورة رقم ${escapeHTML(item.surah_number)}
+                    — الآيات ${escapeHTML(item.from_ayah)} إلى ${escapeHTML(item.to_ayah)}
+                </div>
+
+                <div class="record-details">
+                    التاريخ: ${escapeHTML(formatDate(item.revision_date))}<br>
+                    جودة المراجعة: ${escapeHTML(item.quality ?? "غير مقيمة")} / 5
+                </div>
+
+                ${item.notes ? `
+                    <div class="record-details">
+                        ملاحظات: ${escapeHTML(item.notes)}
+                    </div>
+                ` : ""}
+
+            </div>
+        `).join("");
+    }
+
+    function renderDailyLogs(logs) {
+
+        const container = document.getElementById("dailyHistory");
+
+        if (!logs.length) {
+            container.innerHTML = emptyMessage("لا توجد سجلات يومية.");
+            return;
+        }
+
+        container.innerHTML = logs.map(item => `
+            <div class="record">
+
+                <div class="record-title">
+                    ${escapeHTML(formatDate(item.log_date))}
+                </div>
+
+                <div class="record-details">
+                    آيات الحفظ: ${escapeHTML(item.memorization_ayahs ?? 0)}<br>
+                    آيات المراجعة: ${escapeHTML(item.revision_ayahs ?? 0)}<br>
+                    وقت الدراسة: ${escapeHTML(item.study_minutes ?? 0)} دقيقة
+                </div>
+
+                ${item.notes ? `
+                    <div class="record-details">
+                        ملاحظات: ${escapeHTML(item.notes)}
+                    </div>
+                ` : ""}
+
+            </div>
+        `).join("");
+    }
+
+    function renderPlans(plans) {
+
+        const container = document.getElementById("plansHistory");
+
+        if (!plans.length) {
+            container.innerHTML = emptyMessage("لم ينشئ الطالب أي خطة حتى الآن.");
+            return;
+        }
+
+        const types = {
+            memorization: "حفظ جديد",
+            revision: "مراجعة",
+            both: "حفظ ومراجعة"
+        };
+
+        container.innerHTML = plans.map(item => `
+            <div class="record">
+
+                <div class="record-title">
+                    ${escapeHTML(item.title)}
+                </div>
+
+                <div class="record-details">
+                    النوع: ${escapeHTML(types[item.plan_type] || item.plan_type)}<br>
+                    البداية: ${escapeHTML(formatDate(item.start_date))}<br>
+                    النهاية: ${escapeHTML(formatDate(item.end_date))}
+                </div>
+
+                ${item.description ? `
+                    <div class="record-details">
+                        ${escapeHTML(item.description)}
+                    </div>
+                ` : ""}
+
+                <span class="badge ${statusClass(item.status)}">
+                    ${escapeHTML(statusLabel(item.status))}
+                </span>
+
+            </div>
+        `).join("");
+    }
+
+    function renderTasks(tasks, plans) {
+
+        const container = document.getElementById("tasksHistory");
+
+        if (!tasks.length) {
+            container.innerHTML = emptyMessage("لا توجد مهام مسجلة.");
+            return;
+        }
+
+        const planNames = {};
+
+        plans.forEach(plan => {
+            planNames[plan.id] = plan.title;
+        });
+
+        const types = {
+            memorization: "حفظ",
+            revision: "مراجعة",
+            review: "تثبيت"
+        };
+
+        const completed = tasks.filter(
+            item => item.status === "completed"
+        ).length;
+
+        const percentage = tasks.length
+            ? Math.round((completed / tasks.length) * 100)
+            : 0;
+
+        container.innerHTML = `
+            <div class="record">
+                <div class="record-title">
+                    إنجاز المهام المحملة: ${percentage}%
+                </div>
+
+                <div class="record-details">
+                    مكتملة: ${completed} من ${tasks.length}
+                </div>
+
+                <div class="progress-bg">
+                    <div class="progress-fill" style="width:${percentage}%"></div>
+                </div>
+            </div>
+        ` + tasks.map(item => `
+            <div class="record">
+
+                <div class="record-title">
+                    ${escapeHTML(types[item.task_type] || item.task_type)}
+                    — سورة رقم ${escapeHTML(item.surah_number)}
+                </div>
+
+                <div class="record-details">
+                    الآيات: ${escapeHTML(item.from_ayah)} إلى ${escapeHTML(item.to_ayah)}<br>
+                    التاريخ: ${escapeHTML(formatDate(item.task_date))}<br>
+                    الخطة: ${escapeHTML(planNames[item.plan_id] || "غير محددة")}
+                </div>
+
+                ${item.notes ? `
+                    <div class="record-details">
+                        ملاحظات: ${escapeHTML(item.notes)}
+                    </div>
+                ` : ""}
+
+                <span class="badge ${statusClass(item.status)}">
+                    ${escapeHTML(statusLabel(item.status))}
+                </span>
+
+            </div>
+        `).join("");
+    }
+
+    circleSelect.addEventListener("change", async function() {
+
+        studentContent.style.display = "none";
+
+        studentSelect.value = "";
+
+        await loadStudents(this.value);
+    });
+
+    studentSelect.addEventListener("change", function() {
+        loadStudentData(this.value);
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", function() {
+        loadStudentData(studentSelect.value);
+    });
+
+    initialize();
+</script></body>
+</html>
