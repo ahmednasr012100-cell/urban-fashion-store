@@ -1,0 +1,805 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#145c45"><title>سجل المراجعة | رِفْقَة</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+    :root {
+        --green: #145c45;
+        --green-dark: #0d4433;
+        --green-light: #e8f3ed;
+        --gold: #c69b45;
+        --bg: #f5f7f4;
+        --white: #ffffff;
+        --text: #24352d;
+        --muted: #78877e;
+        --border: #e5ebe6;
+        --red: #c94c4c;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Cairo', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+    }
+
+    button, input, select, textarea {
+        font-family: inherit;
+    }
+
+    .header {
+        background: linear-gradient(135deg, var(--green-dark), var(--green));
+        color: white;
+        padding: 22px 6%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .brand h1 {
+        font-family: 'Amiri', serif;
+        font-size: 30px;
+    }
+
+    .brand p {
+        font-size: 12px;
+        opacity: .85;
+    }
+
+    .header a {
+        color: white;
+        text-decoration: none;
+        background: rgba(255,255,255,.12);
+        padding: 9px 17px;
+        border-radius: 10px;
+        font-size: 13px;
+    }
+
+    .container {
+        width: min(1100px, 92%);
+        margin: 30px auto;
+    }
+
+    .page-title {
+        margin-bottom: 25px;
+    }
+
+    .page-title h2 {
+        font-size: 25px;
+        color: var(--green);
+    }
+
+    .page-title p {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 5px;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .stat-card span {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .stat-card strong {
+        display: block;
+        color: var(--green);
+        font-size: 27px;
+        margin-top: 5px;
+    }
+
+    .panel {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 24px;
+        margin-bottom: 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,.025);
+    }
+
+    .panel h3 {
+        color: var(--green);
+        margin-bottom: 20px;
+        font-size: 19px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 17px;
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .field.full {
+        grid-column: 1 / -1;
+    }
+
+    label {
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        outline: none;
+        background: #fcfdfc;
+        color: var(--text);
+        font-size: 14px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        border-color: var(--green);
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 90px;
+    }
+
+    .rating {
+        display: flex;
+        gap: 8px;
+        direction: rtl;
+    }
+
+    .rating button {
+        border: 1px solid var(--border);
+        background: #f8faf8;
+        color: #b4bdb7;
+        font-size: 25px;
+        width: 43px;
+        height: 43px;
+        border-radius: 9px;
+        cursor: pointer;
+    }
+
+    .rating button.active {
+        color: var(--gold);
+        border-color: var(--gold);
+        background: #fff9eb;
+    }
+
+    .rating-note {
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        background: var(--green);
+        color: white;
+        border: none;
+        border-radius: 11px;
+        padding: 14px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+
+    .submit-btn:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+    }
+
+    .message {
+        display: none;
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        font-size: 13px;
+    }
+
+    .message.success {
+        display: block;
+        background: #e8f6ed;
+        color: #17643d;
+    }
+
+    .message.error {
+        display: block;
+        background: #fff0f0;
+        color: #a32d2d;
+    }
+
+    .history-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .history-header h3 {
+        margin: 0;
+    }
+
+    .history-header select {
+        width: auto;
+        min-width: 140px;
+    }
+
+    .record {
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        padding: 17px;
+        margin-bottom: 12px;
+        background: #fff;
+    }
+
+    .record-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .record h4 {
+        color: var(--green);
+        font-size: 16px;
+    }
+
+    .record-date {
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .record-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .tag {
+        background: var(--green-light);
+        color: var(--green);
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    .stars {
+        color: var(--gold);
+        margin-top: 9px;
+        letter-spacing: 2px;
+    }
+
+    .record-notes {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 10px;
+        line-height: 1.8;
+        white-space: pre-wrap;
+    }
+
+    .empty {
+        text-align: center;
+        padding: 30px 10px;
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    .footer {
+        text-align: center;
+        padding: 25px;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+        .stats {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .stat-card {
+            padding: 13px;
+        }
+
+        .stat-card strong {
+            font-size: 23px;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .field.full {
+            grid-column: auto;
+        }
+
+        .panel {
+            padding: 17px;
+        }
+
+        .header {
+            padding: 18px 5%;
+        }
+    }
+</style>
+
+</head><body><header class="header">
+    <div class="brand">
+        <h1>رِفْقَة</h1>
+        <p>رفقة القرآن.. حفظٌ وإتقانٌ وصحبة</p>
+    </div><a href="student.html">العودة للوحة الطالب ←</a>
+
+</header><main class="container"><section class="page-title">
+    <h2>سجل المراجعة 📖</h2>
+    <p>تابع مراجعتك للقرآن الكريم وسجّل تقدمك باستمرار.</p>
+</section>
+
+<section class="stats">
+    <div class="stat-card">
+        <span>إجمالي المراجعات</span>
+        <strong id="totalCount">0</strong>
+    </div>
+
+    <div class="stat-card">
+        <span>متوسط التقييم</span>
+        <strong id="averageQuality">0</strong>
+    </div>
+
+    <div class="stat-card">
+        <span>مراجعات هذا الشهر</span>
+        <strong id="monthCount">0</strong>
+    </div>
+</section>
+
+<section class="panel">
+    <h3>إضافة مراجعة جديدة</h3>
+
+    <div id="message" class="message"></div>
+
+    <form id="revisionForm">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label for="surah">السورة</label>
+                <select id="surah" required>
+                    <option value="">اختر السورة</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="revisionDate">تاريخ المراجعة</label>
+                <input type="date" id="revisionDate" required>
+            </div>
+
+            <div class="field">
+                <label for="fromAyah">من الآية</label>
+                <input type="number" id="fromAyah" min="1" required placeholder="مثال: 1">
+            </div>
+
+            <div class="field">
+                <label for="toAyah">إلى الآية</label>
+                <input type="number" id="toAyah" min="1" required placeholder="مثال: 10">
+            </div>
+
+            <div class="field full">
+                <label>تقييم جودة المراجعة</label>
+
+                <div class="rating" id="rating">
+                    <button type="button" data-value="1">★</button>
+                    <button type="button" data-value="2">★</button>
+                    <button type="button" data-value="3">★</button>
+                    <button type="button" data-value="4">★</button>
+                    <button type="button" data-value="5">★</button>
+                </div>
+
+                <div class="rating-note" id="ratingNote">
+                    اختر تقييمًا من نجمة إلى خمس نجوم.
+                </div>
+            </div>
+
+            <div class="field full">
+                <label for="notes">ملاحظات المراجعة</label>
+                <textarea id="notes" placeholder="اكتب ملاحظاتك أو الأخطاء التي تحتاج إلى مراجعتها..."></textarea>
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn" id="saveBtn">
+            حفظ المراجعة
+        </button>
+
+    </form>
+</section>
+
+<section class="panel">
+    <div class="history-header">
+        <h3>المراجعات السابقة</h3>
+
+        <select id="filter">
+            <option value="all">كل المراجعات</option>
+            <option value="month">هذا الشهر</option>
+        </select>
+    </div>
+
+    <div id="history">
+        <div class="empty">جارٍ تحميل سجل المراجعة...</div>
+    </div>
+</section>
+
+</main><footer class="footer">
+    رِفْقَة © 2026 - نسأل الله أن يجعل القرآن ربيع قلوبنا.
+</footer><script>
+    const SUPABASE_URL = "https://evhnudqapxuvhlipests.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_-eXUvDdoBqlda9wz0mtNHw_4FIoHzt6";
+
+    const db = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+    const surahs = [
+        "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام",
+        "الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد",
+        "إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه",
+        "الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء",
+        "النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب",
+        "سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت",
+        "الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح",
+        "الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن",
+        "الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف",
+        "الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك",
+        "القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر",
+        "القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس",
+        "التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق",
+        "الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى",
+        "الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات",
+        "القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون",
+        "الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"
+    ];
+
+    const surahAyahCounts = [
+        7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,
+        111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,
+        54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,
+        49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,
+        44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,
+        26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,
+        3,5,4,5,6
+    ];
+
+    const form = document.getElementById("revisionForm");
+    const saveBtn = document.getElementById("saveBtn");
+    const message = document.getElementById("message");
+    const historyBox = document.getElementById("history");
+
+    let currentUser = null;
+    let selectedRating = 0;
+    let allRecords = [];
+
+    function localDate() {
+        const now = new Date();
+        const offset = now.getTimezoneOffset() * 60000;
+        return new Date(now.getTime() - offset).toISOString().slice(0, 10);
+    }
+
+    function showMessage(text, type) {
+        message.textContent = text;
+        message.className = "message " + type;
+        message.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function hideMessage() {
+        message.textContent = "";
+        message.className = "message";
+    }
+
+    function fillSurahs() {
+        const select = document.getElementById("surah");
+
+        surahs.forEach((name, index) => {
+            const option = document.createElement("option");
+            option.value = index + 1;
+            option.textContent = `${index + 1} - ${name}`;
+            select.appendChild(option);
+        });
+    }
+
+    function updateAyahLimit() {
+        const surahNumber = Number(document.getElementById("surah").value);
+        const from = document.getElementById("fromAyah");
+        const to = document.getElementById("toAyah");
+
+        if (!surahNumber) {
+            from.removeAttribute("max");
+            to.removeAttribute("max");
+            return;
+        }
+
+        const max = surahAyahCounts[surahNumber - 1];
+
+        from.max = max;
+        to.max = max;
+
+        from.placeholder = `من 1 إلى ${max}`;
+        to.placeholder = `من 1 إلى ${max}`;
+    }
+
+    document.getElementById("surah").addEventListener("change", updateAyahLimit);
+
+    document.getElementById("rating").addEventListener("click", event => {
+        const button = event.target.closest("button[data-value]");
+
+        if (!button) return;
+
+        selectedRating = Number(button.dataset.value);
+
+        document.querySelectorAll("#rating button").forEach(star => {
+            star.classList.toggle(
+                "active",
+                Number(star.dataset.value) <= selectedRating
+            );
+        });
+
+        const labels = [
+            "",
+            "ضعيفة - تحتاج إلى مزيد من المراجعة",
+            "مقبولة",
+            "جيدة",
+            "جيدة جدًا",
+            "ممتازة - مراجعة متقنة"
+        ];
+
+        document.getElementById("ratingNote").textContent =
+            labels[selectedRating];
+    });
+
+    function getMonthStart() {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
+    }
+
+    function renderStats(records) {
+        document.getElementById("totalCount").textContent = records.length;
+
+        const average = records.length
+            ? records.reduce((sum, item) => sum + Number(item.quality), 0) / records.length
+            : 0;
+
+        document.getElementById("averageQuality").textContent =
+            average ? average.toFixed(1) + "/5" : "0";
+
+        const monthStart = getMonthStart();
+
+        const monthly = records.filter(item =>
+            item.revision_date >= monthStart
+        ).length;
+
+        document.getElementById("monthCount").textContent = monthly;
+    }
+
+    function renderHistory() {
+        const filter = document.getElementById("filter").value;
+        const monthStart = getMonthStart();
+
+        let records = [...allRecords];
+
+        if (filter === "month") {
+            records = records.filter(item =>
+                item.revision_date >= monthStart
+            );
+        }
+
+        if (!records.length) {
+            historyBox.innerHTML =
+                '<div class="empty">لا توجد مراجعات مسجلة في هذه الفترة.</div>';
+            return;
+        }
+
+        historyBox.innerHTML = "";
+
+        records.forEach(record => {
+            const surahName = surahs[record.surah_number - 1] || "غير معروف";
+
+            const card = document.createElement("article");
+            card.className = "record";
+
+            const top = document.createElement("div");
+            top.className = "record-top";
+
+            const title = document.createElement("h4");
+            title.textContent = `سورة ${surahName}`;
+
+            const date = document.createElement("span");
+            date.className = "record-date";
+            date.textContent = record.revision_date || "";
+
+            top.append(title, date);
+
+            const details = document.createElement("div");
+            details.className = "record-details";
+
+            const range = document.createElement("span");
+            range.className = "tag";
+            range.textContent = `الآيات ${record.from_ayah} - ${record.to_ayah}`;
+
+            details.appendChild(range);
+
+            const rating = document.createElement("div");
+            rating.className = "stars";
+            rating.textContent = "★".repeat(Number(record.quality)) +
+                "☆".repeat(5 - Number(record.quality));
+
+            card.append(top, details, rating);
+
+            if (record.notes) {
+                const notes = document.createElement("p");
+                notes.className = "record-notes";
+                notes.textContent = record.notes;
+                card.appendChild(notes);
+            }
+
+            historyBox.appendChild(card);
+        });
+    }
+
+    async function loadRecords() {
+        historyBox.innerHTML =
+            '<div class="empty">جارٍ تحميل سجل المراجعة...</div>';
+
+        const { data, error } = await db
+            .from("revision_logs")
+            .select("id,surah_number,from_ayah,to_ayah,revision_date,quality,notes")
+            .eq("user_id", currentUser.id)
+            .order("revision_date", { ascending: false })
+            .limit(1000);
+
+        if (error) {
+            historyBox.innerHTML =
+                '<div class="empty">تعذر تحميل المراجعات: ' +
+                error.message + '</div>';
+            return;
+        }
+
+        allRecords = data || [];
+
+        renderStats(allRecords);
+        renderHistory();
+    }
+
+    document.getElementById("filter").addEventListener("change", renderHistory);
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+        hideMessage();
+
+        if (!currentUser) return;
+
+        const surahNumber = Number(document.getElementById("surah").value);
+        const fromAyah = Number(document.getElementById("fromAyah").value);
+        const toAyah = Number(document.getElementById("toAyah").value);
+        const revisionDate = document.getElementById("revisionDate").value;
+        const notes = document.getElementById("notes").value.trim();
+
+        if (!surahNumber || surahNumber < 1 || surahNumber > 114) {
+            showMessage("اختر سورة صحيحة.", "error");
+            return;
+        }
+
+        const maxAyah = surahAyahCounts[surahNumber - 1];
+
+        if (
+            !Number.isInteger(fromAyah) ||
+            !Number.isInteger(toAyah) ||
+            fromAyah < 1 ||
+            toAyah < fromAyah ||
+            toAyah > maxAyah
+        ) {
+            showMessage(
+                `تأكد من أرقام الآيات. سورة ${surahs[surahNumber - 1]} عدد آياتها ${maxAyah}.`,
+                "error"
+            );
+            return;
+        }
+
+        if (!revisionDate || !selectedRating) {
+            showMessage("اختر تاريخ المراجعة وتقييم الجودة.", "error");
+            return;
+        }
+
+        saveBtn.disabled = true;
+        saveBtn.textContent = "جارٍ الحفظ...";
+
+        const { error } = await db
+            .from("revision_logs")
+            .insert({
+                user_id: currentUser.id,
+                surah_number: surahNumber,
+                from_ayah: fromAyah,
+                to_ayah: toAyah,
+                revision_date: revisionDate,
+                quality: selectedRating,
+                notes: notes || null
+            });
+
+        saveBtn.disabled = false;
+        saveBtn.textContent = "حفظ المراجعة";
+
+        if (error) {
+            showMessage("حدث خطأ أثناء الحفظ: " + error.message, "error");
+            return;
+        }
+
+        form.reset();
+        selectedRating = 0;
+
+        document.querySelectorAll("#rating button").forEach(star => {
+            star.classList.remove("active");
+        });
+
+        document.getElementById("ratingNote").textContent =
+            "اختر تقييمًا من نجمة إلى خمس نجوم.";
+
+        document.getElementById("revisionDate").value = localDate();
+
+        updateAyahLimit();
+
+        showMessage("تم حفظ المراجعة بنجاح، بارك الله فيك 🌿", "success");
+
+        await loadRecords();
+    });
+
+    async function initialize() {
+        fillSurahs();
+
+        document.getElementById("revisionDate").value = localDate();
+
+        const { data, error } = await db.auth.getUser();
+
+        if (error || !data.user) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        currentUser = data.user;
+
+        await loadRecords();
+    }
+
+    initialize();
+</script></body>
+</html>
