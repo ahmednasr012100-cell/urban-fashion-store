@@ -1,0 +1,867 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#145c45">
+    <title>لوحة المعلم | رِفْقَة</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+    :root {
+        --green: #145c45;
+        --green-dark: #0c4030;
+        --green-light: #eaf4ef;
+        --gold: #c69b45;
+        --bg: #f7f8f4;
+        --white: #fff;
+        --text: #263b32;
+        --muted: #84928a;
+        --border: #e6ebe6;
+        --red: #c94b4b;
+        --shadow: 0 5px 22px rgba(20, 92, 69, .07);
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Cairo', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+    }
+
+    button, input, select, textarea {
+        font-family: inherit;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    .topbar {
+        background: var(--green);
+        color: white;
+        padding: 17px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .brand {
+        font-size: 23px;
+        font-weight: 800;
+    }
+
+    .brand span {
+        color: #e6c47d;
+    }
+
+    .top-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .top-actions a,
+    .top-actions button {
+        color: white;
+        text-decoration: none;
+        background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.2);
+        padding: 8px 13px;
+        border-radius: 10px;
+        font-size: 13px;
+    }
+
+    .container {
+        max-width: 1150px;
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    .welcome {
+        margin-bottom: 25px;
+    }
+
+    .welcome h1 {
+        color: var(--green-dark);
+        font-size: 27px;
+        margin-bottom: 5px;
+    }
+
+    .welcome p {
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 21px;
+        border-radius: 17px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+    }
+
+    .stat-card .label {
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .stat-card .number {
+        font-size: 30px;
+        color: var(--green);
+        font-weight: 800;
+        margin-top: 7px;
+    }
+
+    .section {
+        background: white;
+        padding: 23px;
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        margin-bottom: 22px;
+    }
+
+    .section-title {
+        font-size: 19px;
+        color: var(--green-dark);
+        font-weight: 800;
+        margin-bottom: 18px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .field {
+        margin-bottom: 14px;
+    }
+
+    .field.full {
+        grid-column: 1 / -1;
+    }
+
+    label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #fcfdfb;
+        color: var(--text);
+        outline: none;
+        font-size: 14px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        border-color: var(--green);
+    }
+
+    textarea {
+        min-height: 85px;
+        resize: vertical;
+    }
+
+    .btn {
+        border: none;
+        border-radius: 10px;
+        padding: 11px 18px;
+        font-weight: 700;
+        font-size: 13px;
+        transition: .2s;
+    }
+
+    .btn-primary {
+        background: var(--green);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: var(--green-dark);
+    }
+
+    .btn-gold {
+        background: #f4ead5;
+        color: #79591d;
+    }
+
+    .btn-danger {
+        background: #fceaea;
+        color: var(--red);
+    }
+
+    .btn:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .circle-card {
+        border: 1px solid var(--border);
+        padding: 18px;
+        border-radius: 14px;
+        background: #fff;
+    }
+
+    .circle-card h3 {
+        color: var(--green);
+        font-size: 17px;
+        margin-bottom: 8px;
+    }
+
+    .circle-card p {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 5px 0;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        background: var(--green-light);
+        color: var(--green);
+        margin-top: 8px;
+    }
+
+    .request-list {
+        display: grid;
+        gap: 12px;
+    }
+
+    .request-card {
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .request-info h4 {
+        font-size: 15px;
+        margin-bottom: 4px;
+    }
+
+    .request-info p {
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .request-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .empty {
+        text-align: center;
+        color: var(--muted);
+        padding: 25px 10px;
+        font-size: 14px;
+    }
+
+    .message {
+        display: none;
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        font-size: 13px;
+    }
+
+    .message.success {
+        display: block;
+        color: #17633e;
+        background: #e8f6ed;
+    }
+
+    .message.error {
+        display: block;
+        color: #a52d2d;
+        background: #fdeaea;
+    }
+
+    .loading {
+        text-align: center;
+        padding: 50px 15px;
+        color: var(--green);
+    }
+
+    .student-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+    }
+
+    .student-item {
+        background: #f7faf7;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .student-item span {
+        color: var(--muted);
+        display: block;
+        margin-top: 3px;
+        font-size: 11px;
+    }
+
+    .footer {
+        text-align: center;
+        padding: 25px;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    @media (max-width: 700px) {
+        .stats {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .stat-card {
+            padding: 15px;
+        }
+
+        .stat-card .number {
+            font-size: 25px;
+        }
+
+        .form-grid, .cards {
+            grid-template-columns: 1fr;
+        }
+
+        .section {
+            padding: 17px;
+        }
+
+        .welcome h1 {
+            font-size: 22px;
+        }
+
+        .request-card {
+            align-items: flex-start;
+        }
+    }
+</style>
+
+</head><body><header class="topbar">
+    <div class="brand">رِفْقَة <span>| لوحة المعلم</span></div><div class="top-actions">
+    <a href="student.html">لوحة الطالب</a>
+    <button onclick="logout()">تسجيل الخروج</button>
+</div>
+
+</header><main class="container" id="mainContent" style="display:none;"><div class="welcome">
+    <h1>مرحبًا بك يا <span id="teacherName">معلمنا الكريم</span> 🌿</h1>
+    <p>من هنا يمكنك إدارة حلقاتك ومتابعة طلابك وطلبات الانضمام.</p>
+</div>
+
+<div id="message" class="message"></div>
+
+<div class="stats">
+    <div class="stat-card">
+        <div class="label">حلقاتي</div>
+        <div class="number" id="circlesCount">0</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="label">الطلاب المقبولون</div>
+        <div class="number" id="studentsCount">0</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="label">طلبات الانضمام</div>
+        <div class="number" id="pendingCount">0</div>
+    </div>
+</div>
+
+<section class="section">
+    <h2 class="section-title">إنشاء حلقة جديدة</h2>
+
+    <form id="createCircleForm">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label for="circleName">اسم الحلقة</label>
+                <input id="circleName" type="text" maxlength="100"
+                       placeholder="مثال: حلقة حفظ جزء عم" required>
+            </div>
+
+            <div class="field">
+                <label for="circleLevel">مستوى الحلقة</label>
+                <select id="circleLevel" required>
+                    <option value="">اختر المستوى</option>
+                    <option value="مبتدئ">مبتدئ</option>
+                    <option value="متوسط">متوسط</option>
+                    <option value="متقدم">متقدم</option>
+                    <option value="حفظ ومراجعة">حفظ ومراجعة</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="maxStudents">الحد الأقصى للطلاب</label>
+                <input id="maxStudents" type="number" min="1" max="500"
+                       value="20" required>
+            </div>
+
+            <div class="field full">
+                <label for="circleDescription">وصف الحلقة</label>
+                <textarea id="circleDescription"
+                          placeholder="اكتب نبذة عن الحلقة وأهدافها..."></textarea>
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary" id="createBtn" type="submit">
+            + إنشاء الحلقة
+        </button>
+    </form>
+</section>
+
+<section class="section">
+    <h2 class="section-title">حلقاتي</h2>
+    <div id="circlesList" class="cards">
+        <div class="empty">جاري تحميل الحلقات...</div>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">طلبات الانضمام الجديدة</h2>
+    <div id="requestsList" class="request-list">
+        <div class="empty">جاري تحميل الطلبات...</div>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">طلاب الحلقات</h2>
+    <div id="studentsList">
+        <div class="empty">جاري تحميل الطلاب...</div>
+    </div>
+</section>
+
+</main><div class="loading" id="loading">جاري التحقق من الحساب وتحميل البيانات...</div><footer class="footer">
+    رِفْقَة القرآن.. حفظٌ وإتقانٌ وصحبة.
+</footer><script>
+    const SUPABASE_URL = "https://evhnudqapxuvhlipests.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_-eXUvDdoBqlda9wz0mtNHw_4FIoHzt6";
+
+    const db = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+    let currentUser = null;
+    let circlesData = [];
+    let membersData = [];
+
+    function showMessage(text, type = "success") {
+        const box = document.getElementById("message");
+        box.textContent = text;
+        box.className = "message " + type;
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        setTimeout(() => {
+            box.className = "message";
+        }, 5000);
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    async function initialize() {
+        try {
+            const { data: authData, error: authError } =
+                await db.auth.getUser();
+
+            if (authError || !authData.user) {
+                location.href = "login.html";
+                return;
+            }
+
+            currentUser = authData.user;
+
+            const { data: profile, error: profileError } =
+                await db.from("profiles")
+                    .select("full_name, account_type")
+                    .eq("id", currentUser.id)
+                    .single();
+
+            if (profileError) {
+                throw profileError;
+            }
+
+            if (!["teacher", "center_admin"].includes(profile.account_type)) {
+                document.getElementById("loading").textContent =
+                    "هذا الحساب لا يملك صلاحية دخول لوحة المعلم.";
+                return;
+            }
+
+            document.getElementById("teacherName").textContent =
+                profile.full_name || "معلمنا الكريم";
+
+            document.getElementById("loading").style.display = "none";
+            document.getElementById("mainContent").style.display = "block";
+
+            await loadDashboard();
+
+        } catch (error) {
+            console.error(error);
+            document.getElementById("loading").textContent =
+                "حدث خطأ أثناء تحميل الصفحة: " + error.message;
+        }
+    }
+
+    async function loadDashboard() {
+        try {
+            const { data: circles, error: circlesError } =
+                await db.from("circles")
+                    .select("id,name,description,level,max_students,is_active,created_at")
+                    .eq("teacher_id", currentUser.id)
+                    .order("created_at", { ascending: false });
+
+            if (circlesError) throw circlesError;
+
+            circlesData = circles || [];
+
+            if (circlesData.length > 0) {
+                const circleIds = circlesData.map(circle => circle.id);
+
+                const { data: members, error: membersError } =
+                    await db.from("circle_members")
+                        .select(`
+                            id,
+                            circle_id,
+                            user_id,
+                            member_status,
+                            joined_at,
+                            profiles!circle_members_user_id_fkey (
+                                full_name,
+                                email,
+                                phone
+                            )
+                        `)
+                        .in("circle_id", circleIds);
+
+                if (membersError) throw membersError;
+
+                membersData = members || [];
+            } else {
+                membersData = [];
+            }
+
+            renderDashboard();
+
+        } catch (error) {
+            console.error(error);
+            showMessage("تعذر تحميل بعض البيانات: " + error.message, "error");
+        }
+    }
+
+    function renderDashboard() {
+        const activeMembers = membersData.filter(
+            member => member.member_status === "active"
+        );
+
+        const pendingMembers = membersData.filter(
+            member => member.member_status === "pending"
+        );
+
+        document.getElementById("circlesCount").textContent =
+            circlesData.length;
+
+        document.getElementById("studentsCount").textContent =
+            activeMembers.length;
+
+        document.getElementById("pendingCount").textContent =
+            pendingMembers.length;
+
+        renderCircles();
+        renderRequests(pendingMembers);
+        renderStudents(activeMembers);
+    }
+
+    function renderCircles() {
+        const box = document.getElementById("circlesList");
+
+        if (!circlesData.length) {
+            box.innerHTML = '<div class="empty">لم تنشئ أي حلقة بعد. ابدأ بإنشاء حلقتك الأولى.</div>';
+            return;
+        }
+
+        box.innerHTML = circlesData.map(circle => {
+            const members = membersData.filter(
+                member => member.circle_id === circle.id
+            );
+
+            const active = members.filter(
+                member => member.member_status === "active"
+            ).length;
+
+            const pending = members.filter(
+                member => member.member_status === "pending"
+            ).length;
+
+            return `
+                <article class="circle-card">
+                    <h3>${escapeHTML(circle.name)}</h3>
+
+                    <p>المستوى: ${escapeHTML(circle.level || "غير محدد")}</p>
+                    <p>عدد الطلاب المقبولين: ${active}</p>
+                    <p>طلبات الانضمام: ${pending}</p>
+                    <p>الحد الأقصى: ${circle.max_students}</p>
+
+                    <span class="badge">
+                        ${circle.is_active ? "حلقة نشطة" : "حلقة غير نشطة"}
+                    </span>
+                </article>
+            `;
+        }).join("");
+    }
+
+    function renderRequests(requests) {
+        const box = document.getElementById("requestsList");
+
+        if (!requests.length) {
+            box.innerHTML = '<div class="empty">لا توجد طلبات انضمام جديدة.</div>';
+            return;
+        }
+
+        box.innerHTML = requests.map(member => {
+            const profile = member.profiles || {};
+            const circle = circlesData.find(
+                item => item.id === member.circle_id
+            );
+
+            return `
+                <div class="request-card">
+                    <div class="request-info">
+                        <h4>${escapeHTML(profile.full_name || "طالب")}</h4>
+                        <p>${escapeHTML(profile.email || "")}</p>
+                        <p>الحلقة: ${escapeHTML(circle?.name || "غير معروفة")}</p>
+                    </div>
+
+                    <div class="request-actions">
+                        <button class="btn btn-primary"
+                            onclick="acceptRequest('${member.id}')">
+                            قبول
+                        </button>
+
+                        <button class="btn btn-danger"
+                            onclick="rejectRequest('${member.id}')">
+                            رفض
+                        </button>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function renderStudents(students) {
+        const box = document.getElementById("studentsList");
+
+        if (!students.length) {
+            box.innerHTML = '<div class="empty">لا يوجد طلاب مقبولون في حلقاتك حتى الآن.</div>';
+            return;
+        }
+
+        box.innerHTML = circlesData.map(circle => {
+            const circleStudents = students.filter(
+                member => member.circle_id === circle.id
+            );
+
+            if (!circleStudents.length) return "";
+
+            return `
+                <div style="margin-bottom:20px;">
+                    <h3 style="color:var(--green);font-size:16px;margin-bottom:10px;">
+                        ${escapeHTML(circle.name)}
+                    </h3>
+
+                    <div class="student-list">
+                        ${circleStudents.map(member => {
+                            const profile = member.profiles || {};
+
+                            return `
+                                <div class="student-item">
+                                    <strong>${escapeHTML(profile.full_name || "طالب")}</strong>
+                                    <span>${escapeHTML(profile.email || "")}</span>
+                                    <span>${escapeHTML(profile.phone || "")}</span>
+                                </div>
+                            `;
+                        }).join("")}
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    document.getElementById("createCircleForm")
+        .addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const button = document.getElementById("createBtn");
+        button.disabled = true;
+        button.textContent = "جاري إنشاء الحلقة...";
+
+        try {
+            const name = document.getElementById("circleName").value.trim();
+            const level = document.getElementById("circleLevel").value;
+            const description =
+                document.getElementById("circleDescription").value.trim();
+
+            const maxStudents =
+                Number(document.getElementById("maxStudents").value);
+
+            if (!name || !level || !Number.isInteger(maxStudents) ||
+                maxStudents < 1 || maxStudents > 500) {
+                throw new Error("راجع بيانات الحلقة والحد الأقصى للطلاب.");
+            }
+
+            const { error } = await db.from("circles").insert({
+                teacher_id: currentUser.id,
+                name: name,
+                description: description || null,
+                level: level,
+                max_students: maxStudents,
+                is_active: true
+            });
+
+            if (error) throw error;
+
+            this.reset();
+            document.getElementById("maxStudents").value = 20;
+
+            showMessage("تم إنشاء الحلقة بنجاح.");
+
+            await loadDashboard();
+
+        } catch (error) {
+            console.error(error);
+            showMessage("لم يتم إنشاء الحلقة: " + error.message, "error");
+        } finally {
+            button.disabled = false;
+            button.textContent = "+ إنشاء الحلقة";
+        }
+    });
+
+    async function acceptRequest(memberId) {
+        if (!confirm("هل تريد قبول هذا الطالب في الحلقة؟")) return;
+
+        try {
+            const member = membersData.find(item => item.id === memberId);
+
+            if (!member) throw new Error("لم يتم العثور على طلب الانضمام.");
+
+            const circle = circlesData.find(
+                item => item.id === member.circle_id
+            );
+
+            if (!circle) throw new Error("الحلقة غير موجودة.");
+
+            const activeCount = membersData.filter(item =>
+                item.circle_id === circle.id &&
+                item.member_status === "active"
+            ).length;
+
+            if (activeCount >= circle.max_students) {
+                throw new Error("وصلت الحلقة إلى الحد الأقصى للطلاب.");
+            }
+
+            const { error } = await db.from("circle_members")
+                .update({ member_status: "active" })
+                .eq("id", memberId)
+                .eq("circle_id", circle.id);
+
+            if (error) throw error;
+
+            showMessage("تم قبول الطالب بنجاح.");
+            await loadDashboard();
+
+        } catch (error) {
+            console.error(error);
+            showMessage("تعذر قبول الطالب: " + error.message, "error");
+        }
+    }
+
+    async function rejectRequest(memberId) {
+        if (!confirm("هل تريد رفض الطلب وحذف طلب الانضمام؟")) return;
+
+        try {
+            const member = membersData.find(item => item.id === memberId);
+
+            if (!member) throw new Error("لم يتم العثور على الطلب.");
+
+            const { error } = await db.from("circle_members")
+                .delete()
+                .eq("id", memberId)
+                .eq("circle_id", member.circle_id);
+
+            if (error) throw error;
+
+            showMessage("تم رفض طلب الانضمام.");
+            await loadDashboard();
+
+        } catch (error) {
+            console.error(error);
+            showMessage("تعذر رفض الطلب: " + error.message, "error");
+        }
+    }
+
+    async function logout() {
+        const { error } = await db.auth.signOut();
+
+        if (error) {
+            alert("تعذر تسجيل الخروج: " + error.message);
+            return;
+        }
+
+        location.href = "login.html";
+    }
+
+    initialize();
+</script></body>
+</html>
