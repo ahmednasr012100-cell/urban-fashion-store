@@ -1,0 +1,1113 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#145c45"><title>التسميع الذاتي | رِفْقَة</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+    :root {
+        --green: #145c45;
+        --green-dark: #0d4031;
+        --green-light: #e9f4ef;
+        --gold: #c49a43;
+        --gold-light: #f8f1df;
+        --bg: #f7f8f4;
+        --white: #ffffff;
+        --text: #24352e;
+        --muted: #7b8982;
+        --border: #e5eae5;
+        --red: #c64d4d;
+        --shadow: 0 8px 30px rgba(20, 92, 69, .07);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Cairo', sans-serif;
+    }
+
+    button, input, select, textarea {
+        font-family: inherit;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    .topbar {
+        background: var(--green-dark);
+        color: white;
+        padding: 17px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .brand {
+        font-size: 22px;
+        font-weight: 800;
+    }
+
+    .brand span {
+        color: #e1bd70;
+    }
+
+    .topbar a {
+        color: white;
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+    .container {
+        width: min(1050px, 92%);
+        margin: 30px auto;
+    }
+
+    .welcome {
+        background: linear-gradient(120deg, #145c45, #26785c);
+        color: white;
+        border-radius: 20px;
+        padding: 28px;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 22px;
+    }
+
+    .welcome::after {
+        content: "۞";
+        position: absolute;
+        left: 20px;
+        top: -35px;
+        font-size: 150px;
+        color: rgba(255,255,255,.07);
+    }
+
+    .welcome h1 {
+        margin: 0 0 8px;
+        font-size: 27px;
+    }
+
+    .welcome p {
+        margin: 0;
+        color: #e2eee8;
+        font-size: 14px;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-bottom: 22px;
+    }
+
+    .stat {
+        background: white;
+        padding: 18px;
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        text-align: center;
+    }
+
+    .stat strong {
+        display: block;
+        color: var(--green);
+        font-size: 27px;
+    }
+
+    .stat span {
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 18px;
+        padding: 24px;
+        margin-bottom: 22px;
+        box-shadow: var(--shadow);
+    }
+
+    .section-title {
+        color: var(--green-dark);
+        font-size: 19px;
+        font-weight: 800;
+        margin: 0 0 18px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+    }
+
+    .field label {
+        display: block;
+        margin-bottom: 7px;
+        font-weight: 700;
+        font-size: 13px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        outline: none;
+        background: #fcfdfb;
+        color: var(--text);
+        font-size: 14px;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+        border-color: var(--green);
+    }
+
+    .field textarea {
+        resize: vertical;
+        min-height: 85px;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 17px;
+    }
+
+    .btn {
+        border: none;
+        border-radius: 10px;
+        padding: 12px 19px;
+        font-size: 14px;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-primary {
+        background: var(--green);
+        color: white;
+    }
+
+    .btn-gold {
+        background: var(--gold);
+        color: white;
+    }
+
+    .btn-light {
+        background: var(--green-light);
+        color: var(--green);
+    }
+
+    .btn-danger {
+        background: #faeeee;
+        color: var(--red);
+    }
+
+    .btn:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .message {
+        padding: 12px 15px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        font-size: 13px;
+        display: none;
+    }
+
+    .message.error {
+        display: block;
+        background: #fff0f0;
+        color: #a93232;
+    }
+
+    .message.success {
+        display: block;
+        background: #eaf7ef;
+        color: #17603f;
+    }
+
+    .message.info {
+        display: block;
+        background: #eef4fa;
+        color: #315a80;
+    }
+
+    .quran-box {
+        background: #fffdf7;
+        border: 1px solid #eee3c6;
+        border-radius: 16px;
+        padding: 20px;
+        margin-top: 20px;
+    }
+
+    .quran-heading {
+        text-align: center;
+        color: var(--green);
+        font-weight: 800;
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    .quran-note {
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 18px;
+    }
+
+    .ayah {
+        font-family: 'Amiri', serif;
+        font-size: 25px;
+        line-height: 2.2;
+        text-align: justify;
+        padding: 12px 8px;
+        border-bottom: 1px solid #eee9da;
+    }
+
+    .ayah:last-child {
+        border-bottom: none;
+    }
+
+    .ayah-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 29px;
+        height: 29px;
+        margin-right: 5px;
+        border-radius: 50%;
+        background: var(--gold-light);
+        color: #96712c;
+        font-family: 'Cairo', sans-serif;
+        font-size: 12px;
+        vertical-align: middle;
+    }
+
+    .ayah.hidden-text {
+        color: transparent;
+        background: #edf1ec;
+        border-radius: 9px;
+        user-select: none;
+        margin: 7px 0;
+        min-height: 65px;
+    }
+
+    .ayah.hidden-text .ayah-number {
+        color: #96712c;
+    }
+
+    .ayah-actions {
+        text-align: left;
+        margin-top: 5px;
+    }
+
+    .reveal-one {
+        border: none;
+        background: transparent;
+        color: var(--green);
+        font-family: 'Cairo', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .progress-area {
+        margin-top: 18px;
+    }
+
+    .progress-info {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 7px;
+    }
+
+    .progress {
+        background: #e8eee9;
+        height: 9px;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        width: 0%;
+        height: 100%;
+        background: var(--gold);
+        transition: .3s;
+    }
+
+    .evaluation {
+        display: none;
+        margin-top: 20px;
+        border-top: 1px solid var(--border);
+        padding-top: 20px;
+    }
+
+    .rating {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin-top: 9px;
+    }
+
+    .rating button {
+        width: 43px;
+        height: 43px;
+        border: 1px solid var(--border);
+        background: white;
+        border-radius: 10px;
+        font-size: 16px;
+    }
+
+    .rating button.active {
+        background: var(--gold-light);
+        border-color: var(--gold);
+        color: #96712c;
+    }
+
+    .history-item {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .history-item strong {
+        color: var(--green);
+        display: block;
+        font-size: 14px;
+    }
+
+    .history-item small {
+        color: var(--muted);
+        font-size: 11px;
+    }
+
+    .history-rating {
+        background: var(--gold-light);
+        color: #96712c;
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .empty {
+        text-align: center;
+        color: var(--muted);
+        padding: 25px 10px;
+        font-size: 13px;
+    }
+
+    .footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+        padding: 20px;
+    }
+
+    @media(max-width: 650px) {
+        .container {
+            margin: 18px auto;
+        }
+
+        .welcome {
+            padding: 22px;
+        }
+
+        .welcome h1 {
+            font-size: 22px;
+        }
+
+        .stats {
+            gap: 8px;
+        }
+
+        .stat {
+            padding: 13px 5px;
+        }
+
+        .stat strong {
+            font-size: 22px;
+        }
+
+        .stat span {
+            font-size: 10px;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .card {
+            padding: 17px;
+        }
+
+        .ayah {
+            font-size: 23px;
+        }
+
+        .history-item {
+            align-items: flex-start;
+        }
+    }
+</style>
+
+</head><body><header class="topbar">
+    <div class="brand">رِفْقَة <span>|</span></div>
+    <a href="student.html">العودة إلى لوحة الطالب ←</a>
+</header><main class="container"><section class="welcome">
+    <h1>التسميع الذاتي 📖</h1>
+    <p>اختبر حفظك، واسترجع آيات القرآن الكريم، وتابع تقدمك في رحلة الحفظ.</p>
+</section>
+
+<section class="stats">
+    <div class="stat">
+        <strong id="totalSessions">0</strong>
+        <span>جلسات التسميع</span>
+    </div>
+
+    <div class="stat">
+        <strong id="totalMistakes">0</strong>
+        <span>إجمالي الأخطاء</span>
+    </div>
+
+    <div class="stat">
+        <strong id="averageRating">—</strong>
+        <span>متوسط التقييم</span>
+    </div>
+</section>
+
+<section class="card">
+    <h2 class="section-title">ابدأ جلسة تسميع جديدة</h2>
+
+    <div id="mainMessage" class="message"></div>
+
+    <div class="form-grid">
+
+        <div class="field">
+            <label for="surahSelect">اختر السورة</label>
+            <select id="surahSelect" disabled>
+                <option value="">جاري تحميل السور...</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="fromAyah">من آية</label>
+            <input type="number" id="fromAyah" min="1" value="1">
+        </div>
+
+        <div class="field">
+            <label for="toAyah">إلى آية</label>
+            <input type="number" id="toAyah" min="1" value="5">
+        </div>
+
+    </div>
+
+    <div class="form-actions">
+        <button class="btn btn-primary" id="loadBtn" disabled>
+            تحميل الآيات
+        </button>
+    </div>
+
+    <div id="quranArea" style="display:none;">
+
+        <div class="quran-box">
+
+            <div class="quran-heading" id="quranTitle"></div>
+
+            <div class="quran-note">
+                اقرأ الآيات جيدًا، ثم أخفِ النص وحاول التسميع من حفظك.
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary" id="hideAllBtn">
+                    إخفاء جميع الآيات
+                </button>
+
+                <button class="btn btn-light" id="showAllBtn">
+                    كشف جميع الآيات
+                </button>
+            </div>
+
+            <div id="ayahList"></div>
+
+            <div class="progress-area">
+                <div class="progress-info">
+                    <span>الآيات التي تم كشفها</span>
+                    <span id="progressText">0 / 0</span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="evaluation" id="evaluation">
+
+                <h3 class="section-title">تقييم جلسة التسميع</h3>
+
+                <div class="field">
+                    <label for="mistakesCount">عدد الأخطاء</label>
+                    <input type="number" id="mistakesCount" min="0" value="0">
+                </div>
+
+                <div class="field" style="margin-top:15px;">
+                    <label>قيّم مستوى حفظك من 1 إلى 5</label>
+
+                    <div class="rating" id="ratingButtons">
+                        <button type="button" data-rating="1">1</button>
+                        <button type="button" data-rating="2">2</button>
+                        <button type="button" data-rating="3">3</button>
+                        <button type="button" data-rating="4">4</button>
+                        <button type="button" data-rating="5">5</button>
+                    </div>
+                </div>
+
+                <div class="field" style="margin-top:15px;">
+                    <label for="sessionNotes">ملاحظات على التسميع</label>
+                    <textarea id="sessionNotes" placeholder="اكتب الآيات التي تحتاج إلى مراجعة أو الملاحظات التي تفيدك..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-gold" id="saveBtn">
+                        حفظ نتيجة التسميع
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h2 class="section-title">سجل جلسات التسميع</h2>
+
+    <div id="historyMessage" class="message"></div>
+
+    <div id="historyList">
+        <div class="empty">جاري تحميل السجل...</div>
+    </div>
+</section>
+
+<div class="footer">
+    رِفْقَة القرآن.. حفظٌ وإتقانٌ وصحبة.
+</div>
+
+</main><script>
+    // إعدادات Supabase
+    const SUPABASE_URL = "https://evhnudqapxuvhlipests.supabase.co";
+
+    const SUPABASE_KEY = "sb_publishable_-eXUvDdoBqlda9wz0mtNHw_4FIoHzt6";
+
+    const db = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+    // مصدر القرآن الكريم
+    const QURAN_API = "https://api.alquran.cloud/v1";
+
+    let currentUser = null;
+    let surahs = [];
+    let currentAyahs = [];
+    let selectedRating = null;
+    let currentSurah = null;
+    let isSaving = false;
+
+    const $ = id => document.getElementById(id);
+
+    function showMessage(elementId, message, type = "info") {
+        const box = $(elementId);
+        box.textContent = message;
+        box.className = "message " + type;
+    }
+
+    function clearMessage(elementId) {
+        const box = $(elementId);
+        box.textContent = "";
+        box.className = "message";
+    }
+
+    function localDate() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    // التحقق من تسجيل الدخول
+    async function checkUser() {
+        const { data, error } = await db.auth.getUser();
+
+        if (error || !data.user) {
+            window.location.href = "login.html";
+            return false;
+        }
+
+        currentUser = data.user;
+        return true;
+    }
+
+    // تحميل قائمة السور
+    async function loadSurahs() {
+        try {
+            const response = await fetch(`${QURAN_API}/surah`);
+
+            if (!response.ok) {
+                throw new Error("تعذر الاتصال بمصدر القرآن.");
+            }
+
+            const result = await response.json();
+
+            if (result.code !== 200 || !Array.isArray(result.data)) {
+                throw new Error("تعذر تحميل قائمة السور.");
+            }
+
+            surahs = result.data;
+
+            const select = $("surahSelect");
+            select.innerHTML = '<option value="">اختر السورة</option>';
+
+            surahs.forEach(surah => {
+                const option = document.createElement("option");
+                option.value = surah.number;
+                option.textContent =
+                    `${surah.number}. ${surah.name} (${surah.numberOfAyahs} آية)`;
+
+                select.appendChild(option);
+            });
+
+            select.disabled = false;
+            $("loadBtn").disabled = false;
+
+        } catch (error) {
+            showMessage("mainMessage", error.message, "error");
+        }
+    }
+
+    // تحميل آيات السورة
+    async function loadAyahs() {
+        clearMessage("mainMessage");
+
+        const surahNumber = Number($("surahSelect").value);
+        const from = Number($("fromAyah").value);
+        const to = Number($("toAyah").value);
+
+        if (!surahNumber) {
+            showMessage("mainMessage", "من فضلك اختر السورة أولًا.", "error");
+            return;
+        }
+
+        const surah = surahs.find(item => item.number === surahNumber);
+
+        if (!surah || !Number.isInteger(from) ||
+            !Number.isInteger(to) || from < 1 ||
+            to < from || to > surah.numberOfAyahs) {
+
+            showMessage("mainMessage", "تأكد من صحة أرقام الآيات ونطاق السورة.", "error");
+            return;
+        }
+
+        if (to - from > 99) {
+            showMessage("mainMessage", "اختر 100 آية كحد أقصى في الجلسة الواحدة.", "error");
+            return;
+        }
+
+        const button = $("loadBtn");
+        button.disabled = true;
+        button.textContent = "جاري تحميل الآيات...";
+
+        try {
+            const response = await fetch(
+                `${QURAN_API}/surah/${surahNumber}/quran-uthmani`
+            );
+
+            if (!response.ok) {
+                throw new Error("تعذر تحميل نص السورة.");
+            }
+
+            const result = await response.json();
+
+            if (result.code !== 200 || !result.data ||
+                !Array.isArray(result.data.ayahs)) {
+                throw new Error("استجابة مصدر القرآن غير مكتملة.");
+            }
+
+            currentAyahs = result.data.ayahs.filter(ayah =>
+                ayah.numberInSurah >= from &&
+                ayah.numberInSurah <= to
+            );
+
+            if (currentAyahs.length !== to - from + 1) {
+                throw new Error("لم يتم تحميل جميع الآيات المطلوبة.");
+            }
+
+            currentSurah = surah;
+
+            $("quranTitle").textContent =
+                `${surah.name} | من الآية ${from} إلى ${to}`;
+
+            $("quranArea").style.display = "block";
+            $("evaluation").style.display = "none";
+
+            $("mistakesCount").value = 0;
+            $("sessionNotes").value = "";
+            selectedRating = null;
+
+            document.querySelectorAll("#ratingButtons button")
+                .forEach(button => button.classList.remove("active"));
+
+            renderAyahs(false);
+            updateProgress();
+
+            $("quranArea").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        } catch (error) {
+            showMessage("mainMessage", error.message, "error");
+        } finally {
+            button.disabled = false;
+            button.textContent = "تحميل الآيات";
+        }
+    }
+
+    // عرض الآيات
+    function renderAyahs(hidden) {
+        const list = $("ayahList");
+        list.innerHTML = "";
+
+        currentAyahs.forEach(ayah => {
+            const item = document.createElement("div");
+            item.className = "ayah" + (hidden ? " hidden-text" : "");
+            item.dataset.number = ayah.numberInSurah;
+            item.dataset.revealed = hidden ? "false" : "true";
+
+            const text = document.createElement("span");
+            text.className = "ayah-text";
+            text.textContent = ayah.text;
+
+            const number = document.createElement("span");
+            number.className = "ayah-number";
+            number.textContent = ayah.numberInSurah;
+
+            const actions = document.createElement("div");
+            actions.className = "ayah-actions";
+
+            const toggle = document.createElement("button");
+            toggle.type = "button";
+            toggle.className = "reveal-one";
+            toggle.textContent = hidden ? "كشف الآية" : "إخفاء الآية";
+
+            toggle.addEventListener("click", () => {
+                const isRevealed = item.dataset.revealed === "true";
+                setAyahVisibility(item, !isRevealed);
+            });
+
+            item.appendChild(text);
+            item.appendChild(number);
+            actions.appendChild(toggle);
+            item.appendChild(actions);
+
+            list.appendChild(item);
+        });
+    }
+
+    // إظهار أو إخفاء آية
+    function setAyahVisibility(item, visible) {
+        item.dataset.revealed = visible ? "true" : "false";
+
+        item.classList.toggle("hidden-text", !visible);
+
+        const button = item.querySelector(".reveal-one");
+        button.textContent = visible ? "إخفاء الآية" : "كشف الآية";
+
+        updateProgress();
+    }
+
+    // إخفاء الكل
+    function hideAll() {
+        document.querySelectorAll("#ayahList .ayah").forEach(item => {
+            setAyahVisibility(item, false);
+        });
+
+        $("evaluation").style.display = "none";
+    }
+
+    // كشف الكل
+    function showAll() {
+        document.querySelectorAll("#ayahList .ayah").forEach(item => {
+            setAyahVisibility(item, true);
+        });
+
+        $("evaluation").style.display = "block";
+    }
+
+    // تحديث التقدم
+    function updateProgress() {
+        const total = currentAyahs.length;
+
+        const revealed = document.querySelectorAll(
+            '#ayahList .ayah[data-revealed="true"]'
+        ).length;
+
+        const percentage = total ? (revealed / total) * 100 : 0;
+
+        $("progressText").textContent = `${revealed} / ${total}`;
+        $("progressFill").style.width = percentage + "%";
+
+        if (total > 0 && revealed === total) {
+            $("evaluation").style.display = "block";
+        }
+    }
+
+    // اختيار التقييم
+    function setupRating() {
+        document.querySelectorAll("#ratingButtons button").forEach(button => {
+            button.addEventListener("click", () => {
+                selectedRating = Number(button.dataset.rating);
+
+                document.querySelectorAll("#ratingButtons button")
+                    .forEach(item => item.classList.remove("active"));
+
+                button.classList.add("active");
+            });
+        });
+    }
+
+    // حفظ جلسة التسميع
+    async function saveSession() {
+        if (isSaving) return;
+
+        clearMessage("mainMessage");
+
+        if (!currentUser) {
+            showMessage("mainMessage", "انتهت جلسة تسجيل الدخول. سجل الدخول مرة أخرى.", "error");
+            return;
+        }
+
+        if (!currentAyahs.length || !currentSurah) {
+            showMessage("mainMessage", "حمّل الآيات أولًا.", "error");
+            return;
+        }
+
+        const allRevealed = document.querySelectorAll(
+            '#ayahList .ayah[data-revealed="true"]'
+        ).length === currentAyahs.length;
+
+        if (!allRevealed) {
+            showMessage("mainMessage", "اكشف جميع الآيات قبل حفظ نتيجة التسميع.", "error");
+            return;
+        }
+
+        if (selectedRating === null) {
+            showMessage("mainMessage", "اختر تقييمًا لمستوى حفظك.", "error");
+            return;
+        }
+
+        const mistakes = Number($("mistakesCount").value);
+
+        if (!Number.isInteger(mistakes) || mistakes < 0) {
+            showMessage("mainMessage", "عدد الأخطاء يجب أن يكون صفرًا أو أكثر.", "error");
+            return;
+        }
+
+        const notes = $("sessionNotes").value.trim();
+
+        const firstAyah = currentAyahs[0].numberInSurah;
+        const lastAyah = currentAyahs[currentAyahs.length - 1].numberInSurah;
+
+        const session = {
+            user_id: currentUser.id,
+            surah_number: currentSurah.number,
+            from_ayah: firstAyah,
+            to_ayah: lastAyah,
+            rating: selectedRating,
+            mistakes_count: mistakes,
+            notes: notes || null,
+            session_date: new Date().toISOString()
+        };
+
+        const saveButton = $("saveBtn");
+
+        isSaving = true;
+        saveButton.disabled = true;
+        saveButton.textContent = "جاري الحفظ...";
+
+        try {
+            const { error } = await db
+                .from("self_recitation_sessions")
+                .insert(session);
+
+            if (error) throw error;
+
+            showMessage(
+                "mainMessage",
+                "تم حفظ جلسة التسميع بنجاح. بارك الله في حفظك!",
+                "success"
+            );
+
+            await loadHistory();
+
+        } catch (error) {
+            console.error(error);
+
+            showMessage(
+                "mainMessage",
+                "تعذر حفظ الجلسة: " + (error.message || "خطأ غير معروف"),
+                "error"
+            );
+
+        } finally {
+            isSaving = false;
+            saveButton.disabled = false;
+            saveButton.textContent = "حفظ نتيجة التسميع";
+        }
+    }
+
+    // تحميل سجل الجلسات
+    async function loadHistory() {
+        const list = $("historyList");
+
+        try {
+            const { data, error } = await db
+                .from("self_recitation_sessions")
+                .select("*")
+                .eq("user_id", currentUser.id)
+                .order("session_date", { ascending: false })
+                .limit(50);
+
+            if (error) throw error;
+
+            const sessions = data || [];
+
+            $("totalSessions").textContent = sessions.length;
+
+            const mistakes = sessions.reduce(
+                (sum, item) => sum + (Number(item.mistakes_count) || 0),
+                0
+            );
+
+            $("totalMistakes").textContent = mistakes;
+
+            const rated = sessions.filter(item => item.rating !== null);
+
+            const average = rated.length
+                ? rated.reduce((sum, item) => sum + Number(item.rating), 0) / rated.length
+                : null;
+
+            $("averageRating").textContent =
+                average === null ? "—" : average.toFixed(1) + "/5";
+
+            if (!sessions.length) {
+                list.innerHTML = '<div class="empty">لم تسجل أي جلسة تسميع حتى الآن. ابدأ أول جلسة!</div>';
+                return;
+            }
+
+            list.innerHTML = "";
+
+            sessions.forEach(session => {
+                const surah = surahs.find(
+                    item => item.number === session.surah_number
+                );
+
+                const surahName = surah ? surah.name : "السورة " + session.surah_number;
+
+                const date = new Date(session.session_date).toLocaleDateString("ar-EG");
+
+                const item = document.createElement("div");
+                item.className = "history-item";
+
+                const details = document.createElement("div");
+
+                const title = document.createElement("strong");
+                title.textContent = surahName;
+
+                const info = document.createElement("small");
+                info.textContent =
+                    `الآيات ${session.from_ayah} - ${session.to_ayah} | ${date} | الأخطاء: ${session.mistakes_count}`;
+
+                details.appendChild(title);
+                details.appendChild(info);
+
+                const rating = document.createElement("span");
+                rating.className = "history-rating";
+                rating.textContent = `التقييم: ${session.rating}/5`;
+
+                item.appendChild(details);
+                item.appendChild(rating);
+
+                list.appendChild(item);
+            });
+
+        } catch (error) {
+            console.error(error);
+
+            list.innerHTML = '<div class="empty">تعذر تحميل سجل التسميع. حاول تحديث الصفحة.</div>';
+        }
+    }
+
+    // تشغيل الصفحة
+    async function init() {
+        const loggedIn = await checkUser();
+
+        if (!loggedIn) return;
+
+        setupRating();
+
+        await Promise.all([
+            loadSurahs(),
+            loadHistory()
+        ]);
+
+        $("loadBtn").addEventListener("click", loadAyahs);
+        $("hideAllBtn").addEventListener("click", hideAll);
+        $("showAllBtn").addEventListener("click", showAll);
+        $("saveBtn").addEventListener("click", saveSession);
+
+        $("surahSelect").addEventListener("change", () => {
+            const number = Number($("surahSelect").value);
+            const surah = surahs.find(item => item.number === number);
+
+            if (surah) {
+                $("fromAyah").value = 1;
+                $("toAyah").value = Math.min(5, surah.numberOfAyahs);
+                $("fromAyah").max = surah.numberOfAyahs;
+                $("toAyah").max = surah.numberOfAyahs;
+            }
+        });
+    }
+
+    init();
+</script></body>
+</html>
