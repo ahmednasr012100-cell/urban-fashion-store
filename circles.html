@@ -1,0 +1,875 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#145c45">
+    <title>الحلقات القرآنية | رِفْقَة</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+    :root {
+        --green: #145c45;
+        --dark: #0d4232;
+        --light: #e9f4ef;
+        --gold: #c69b45;
+        --bg: #f5f7f5;
+        --white: #fff;
+        --text: #25352e;
+        --muted: #78877f;
+        --border: #e5ebe7;
+        --shadow: 0 6px 22px rgba(22, 62, 37, .07);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Cairo', sans-serif;
+    }
+
+    button, input, select {
+        font-family: inherit;
+    }
+
+    header {
+        background:
+            radial-gradient(circle at 10% 20%, #ffffff12, transparent 30%),
+            linear-gradient(120deg, var(--dark), var(--green));
+        color: white;
+        padding: 22px 17px 65px;
+    }
+
+    .header-inner {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .brand {
+        font-size: 23px;
+        font-weight: 800;
+    }
+
+    .brand span {
+        color: #e8c77d;
+    }
+
+    .back {
+        color: white;
+        text-decoration: none;
+        border: 1px solid #ffffff55;
+        border-radius: 10px;
+        padding: 8px 13px;
+        font-size: 12px;
+        transition: .2s;
+    }
+
+    .back:hover {
+        background: #ffffff18;
+    }
+
+    .hero {
+        margin-top: 35px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+        margin: 0 0 8px;
+    }
+
+    .hero p {
+        margin: 0;
+        font-size: 14px;
+        color: #d7e9df;
+        line-height: 1.9;
+    }
+
+    main {
+        max-width: 1100px;
+        margin: -35px auto 45px;
+        padding: 0 16px;
+    }
+
+    .intro-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 17px;
+        padding: 17px;
+        margin-bottom: 20px;
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        gap: 13px;
+    }
+
+    .intro-icon {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        background: var(--light);
+        font-size: 24px;
+    }
+
+    .intro-card h3 {
+        margin: 0 0 4px;
+        font-size: 14px;
+        color: var(--dark);
+    }
+
+    .intro-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .search-box {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 17px;
+        padding: 18px;
+        box-shadow: var(--shadow);
+        margin-bottom: 24px;
+    }
+
+    .filters {
+        display: grid;
+        grid-template-columns: 1fr 220px;
+        gap: 12px;
+    }
+
+    .field label {
+        display: block;
+        font-weight: 700;
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        font-size: 13px;
+        outline: none;
+        background: #fbfcfb;
+        color: var(--text);
+    }
+
+    input:focus, select:focus {
+        border-color: var(--green);
+        box-shadow: 0 0 0 3px #145c4510;
+    }
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+        margin: 0;
+        color: var(--dark);
+    }
+
+    .heading-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .count {
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .refresh-btn {
+        border: 1px solid var(--border);
+        background: white;
+        color: var(--green);
+        border-radius: 9px;
+        padding: 7px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .refresh-btn:disabled {
+        opacity: .5;
+        cursor: wait;
+    }
+
+    .circles-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px;
+    }
+
+    .circle-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 0 4px 15px #163e2509;
+        transition: .2s;
+        min-width: 0;
+    }
+
+    .circle-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+    }
+
+    .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .circle-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 15px;
+        display: grid;
+        place-items: center;
+        background: var(--light);
+        font-size: 26px;
+    }
+
+    .level-badge {
+        background: #fff7e7;
+        color: #926a19;
+        border-radius: 20px;
+        padding: 6px 11px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .circle-card h3 {
+        font-size: 18px;
+        margin: 0 0 7px;
+        color: var(--dark);
+        overflow-wrap: anywhere;
+    }
+
+    .description {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.9;
+        min-height: 48px;
+        margin: 0 0 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 17px;
+    }
+
+    .detail {
+        background: #f3f6f3;
+        color: #56675d;
+        border-radius: 20px;
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+
+    .join-btn {
+        width: 100%;
+        border: 0;
+        padding: 12px;
+        border-radius: 11px;
+        background: var(--green);
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .join-btn:hover:not(:disabled) {
+        background: var(--dark);
+    }
+
+    .join-btn:disabled {
+        cursor: not-allowed;
+        opacity: .85;
+    }
+
+    .join-btn.pending {
+        background: #fff1d5;
+        color: #926a19;
+    }
+
+    .join-btn.active {
+        background: #e3f3e8;
+        color: #24663d;
+    }
+
+    .join-btn.suspended {
+        background: #fbe7e7;
+        color: #a53e3e;
+    }
+
+    .empty {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 17px;
+        padding: 40px 15px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 2;
+        grid-column: 1 / -1;
+    }
+
+    .empty-icon {
+        font-size: 42px;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .message {
+        display: none;
+        padding: 13px 15px;
+        border-radius: 11px;
+        margin-bottom: 16px;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .message.success {
+        display: block;
+        background: #e5f5e9;
+        color: #24663d;
+    }
+
+    .message.error {
+        display: block;
+        background: #fbe7e7;
+        color: #a53e3e;
+    }
+
+    .message.info {
+        display: block;
+        background: #e8f1fa;
+        color: #285b86;
+    }
+
+    .loading {
+        text-align: center;
+        padding: 40px 15px;
+        color: var(--green);
+        font-weight: 700;
+        grid-column: 1 / -1;
+    }
+
+    .spinner {
+        display: inline-block;
+        width: 17px;
+        height: 17px;
+        border: 2px solid #ffffff70;
+        border-top-color: white;
+        border-radius: 50%;
+        vertical-align: middle;
+        animation: spin .7s linear infinite;
+        margin-left: 6px;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    footer {
+        text-align: center;
+        color: var(--muted);
+        padding: 22px 15px;
+        font-size: 12px;
+    }
+
+    @media(max-width: 650px) {
+        .circles-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .filters {
+            grid-template-columns: 1fr;
+        }
+
+        .hero h1 {
+            font-size: 23px;
+        }
+
+        .brand {
+            font-size: 20px;
+        }
+
+        .section-heading h2 {
+            font-size: 16px;
+        }
+
+        .circle-card {
+            padding: 17px;
+        }
+    }
+</style>
+
+</head><body><header>
+    <div class="header-inner">    <div class="topbar">
+        <div class="brand">رِفْقَة <span>| RIFQAH</span></div>
+        <a href="student.html" class="back">لوحة الطالب ←</a>
+    </div>
+
+    <div class="hero">
+        <h1>الحلقات القرآنية 🌿</h1>
+        <p>اختر رفقة تعينك على حفظ كتاب الله وإتقانه.</p>
+    </div>
+
+</div>
+
+</header><main><div id="message" class="message" role="status" aria-live="polite"></div>
+
+<div class="intro-card">
+    <div class="intro-icon">📖</div>
+    <div>
+        <h3>رحلتك مع القرآن تبدأ برفقة صالحة</h3>
+        <p>استكشف الحلقات المتاحة، واختر الحلقة المناسبة لمستواك، ثم أرسل طلب الانضمام وانتظر موافقة المعلم.</p>
+    </div>
+</div>
+
+<div class="search-box">
+
+    <div class="filters">
+
+        <div class="field">
+            <label for="searchInput">ابحث عن حلقة</label>
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="اكتب اسم الحلقة أو وصفها..."
+            >
+        </div>
+
+        <div class="field">
+            <label for="levelFilter">تصفية حسب المستوى</label>
+            <select id="levelFilter">
+                <option value="">كل المستويات</option>
+            </select>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="section-heading">
+    <h2>الحلقات المتاحة</h2>
+
+    <div class="heading-actions">
+        <span class="count" id="circlesCount">0 حلقة</span>
+        <button class="refresh-btn" id="refreshBtn" type="button">
+            ↻ تحديث
+        </button>
+    </div>
+</div>
+
+<div id="loading" class="loading">
+    جاري تحميل الحلقات...
+</div>
+
+<div id="circlesGrid" class="circles-grid" style="display:none;"></div>
+
+</main><footer>
+    رِفْقَة | رفقة القرآن.. حفظٌ وإتقانٌ وصحبة.
+</footer><script>
+    const SUPABASE_URL = "https://evhnudqapxuvhlipests.supabase.co";
+
+    const SUPABASE_KEY = "sb_publishable_-eXUvDdoBqlda9wz0mtNHw_4FIoHzt6";
+
+    const db = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+    let currentUser = null;
+    let allCircles = [];
+    let memberships = {};
+    let pendingRequests = new Set();
+
+    const grid = document.getElementById("circlesGrid");
+    const loading = document.getElementById("loading");
+    const searchInput = document.getElementById("searchInput");
+    const levelFilter = document.getElementById("levelFilter");
+    const messageBox = document.getElementById("message");
+    const refreshBtn = document.getElementById("refreshBtn");
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
+    function showMessage(message, type) {
+        messageBox.textContent = message;
+        messageBox.className = "message " + type;
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    function hideMessage() {
+        messageBox.textContent = "";
+        messageBox.className = "message";
+    }
+
+    async function initialize() {
+        try {
+            const { data: { user }, error } = await db.auth.getUser();
+
+            if (error || !user) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            currentUser = user;
+            await loadData();
+
+        } catch (error) {
+            loading.textContent = "حدث خطأ أثناء الاتصال. حاول تحديث الصفحة.";
+        }
+    }
+
+    async function loadData() {
+        hideMessage();
+
+        loading.style.display = "block";
+        loading.textContent = "جاري تحميل الحلقات...";
+        grid.style.display = "none";
+        refreshBtn.disabled = true;
+
+        try {
+            const [circlesResult, membershipsResult] = await Promise.all([
+
+                db
+                    .from("circles")
+                    .select("id, name, description, level, max_students, teacher_id, created_at")
+                    .eq("is_active", true)
+                    .order("created_at", { ascending: false }),
+
+                db
+                    .from("circle_members")
+                    .select("circle_id, member_status")
+                    .eq("user_id", currentUser.id)
+
+            ]);
+
+            if (circlesResult.error) {
+                throw new Error("تعذر تحميل الحلقات. حاول مرة أخرى.");
+            }
+
+            if (membershipsResult.error) {
+                throw new Error("تعذر تحميل طلبات الانضمام. حاول مرة أخرى.");
+            }
+
+            allCircles = circlesResult.data || [];
+            memberships = {};
+
+            (membershipsResult.data || []).forEach(item => {
+                memberships[item.circle_id] = item.member_status;
+            });
+
+            updateLevelFilter();
+
+            loading.style.display = "none";
+            grid.style.display = "grid";
+
+            applyFilters();
+
+        } catch (error) {
+            loading.style.display = "block";
+            loading.textContent = error.message || "حدث خطأ أثناء تحميل البيانات.";
+
+            grid.style.display = "none";
+
+        } finally {
+            refreshBtn.disabled = false;
+        }
+    }
+
+    function updateLevelFilter() {
+        const currentValue = levelFilter.value;
+
+        const levels = [
+            ...new Set(
+                allCircles
+                    .map(circle => circle.level)
+                    .filter(level => level && level.trim())
+            )
+        ];
+
+        levelFilter.innerHTML =
+            '<option value="">كل المستويات</option>' +
+            levels.map(level => `
+                <option value="${escapeHTML(level)}">
+                    ${escapeHTML(level)}
+                </option>
+            `).join("");
+
+        if (levels.includes(currentValue)) {
+            levelFilter.value = currentValue;
+        }
+    }
+
+    function applyFilters() {
+        const searchValue = searchInput.value.trim().toLowerCase();
+        const selectedLevel = levelFilter.value;
+
+        const filtered = allCircles.filter(circle => {
+
+            const name = (circle.name || "").toLowerCase();
+            const description = (circle.description || "").toLowerCase();
+            const level = (circle.level || "").toLowerCase();
+
+            const matchesSearch =
+                name.includes(searchValue) ||
+                description.includes(searchValue) ||
+                level.includes(searchValue);
+
+            const matchesLevel =
+                !selectedLevel || circle.level === selectedLevel;
+
+            return matchesSearch && matchesLevel;
+        });
+
+        renderCircles(filtered);
+    }
+
+    function renderCircles(circles) {
+
+        document.getElementById("circlesCount").textContent =
+            circles.length + " من " + allCircles.length + " حلقة";
+
+        if (!circles.length) {
+            grid.innerHTML = `
+                <div class="empty">
+                    <span class="empty-icon">🔍</span>
+                    لا توجد حلقات تطابق بحثك.
+                    <br>
+                    جرّب تغيير كلمات البحث أو اختيار مستوى آخر.
+                </div>
+            `;
+            return;
+        }
+
+        grid.innerHTML = circles.map(circle => {
+
+            const status = memberships[circle.id];
+
+            let buttonText = "طلب الانضمام";
+            let buttonClass = "";
+            let disabled = "";
+
+            if (status === "pending") {
+                buttonText = "طلبك قيد الانتظار";
+                buttonClass = "pending";
+                disabled = "disabled";
+            } else if (status === "active") {
+                buttonText = "✓ أنت عضو في الحلقة";
+                buttonClass = "active";
+                disabled = "disabled";
+            } else if (status === "suspended") {
+                buttonText = "العضوية موقوفة";
+                buttonClass = "suspended";
+                disabled = "disabled";
+            }
+
+            if (pendingRequests.has(circle.id)) {
+                buttonText = "جاري إرسال الطلب...";
+                disabled = "disabled";
+            }
+
+            const description = circle.description ||
+                "حلقة قرآنية تهدف إلى حفظ القرآن الكريم ومراجعته.";
+
+            const level = circle.level || "غير محدد";
+
+            const capacity = circle.max_students
+                ? escapeHTML(circle.max_students) + " طالب"
+                : "غير محدد";
+
+            return `
+                <article class="circle-card">
+
+                    <div class="card-top">
+                        <div class="circle-icon">📖</div>
+                        <span class="level-badge">
+                            ${escapeHTML(level)}
+                        </span>
+                    </div>
+
+                    <h3>${escapeHTML(circle.name)}</h3>
+
+                    <p class="description">
+                        ${escapeHTML(description)}
+                    </p>
+
+                    <div class="details">
+
+                        <span class="detail">
+                            👥 الحد الأقصى: ${capacity}
+                        </span>
+
+                        <span class="detail">
+                            🕌 بإشراف معلم مسجل
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="join-btn ${buttonClass}"
+                        data-circle-id="${escapeHTML(circle.id)}"
+                        ${disabled}
+                        type="button"
+                    >
+                        ${buttonText}
+                    </button>
+
+                </article>
+            `;
+
+        }).join("");
+    }
+
+    async function requestJoin(circleId) {
+
+        hideMessage();
+
+        if (!currentUser) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        if (pendingRequests.has(circleId)) {
+            return;
+        }
+
+        const existingStatus = memberships[circleId];
+
+        if (existingStatus) {
+            showMessage(
+                "لديك بالفعل عضوية أو طلب سابق لهذه الحلقة.",
+                "error"
+            );
+            return;
+        }
+
+        const circle = allCircles.find(item => item.id === circleId);
+
+        if (!circle) {
+            showMessage("الحلقة غير موجودة.", "error");
+            return;
+        }
+
+        pendingRequests.add(circleId);
+        applyFilters();
+
+        try {
+            const { error } = await db
+                .from("circle_members")
+                .insert({
+                    circle_id: circleId,
+                    user_id: currentUser.id,
+                    member_status: "pending"
+                });
+
+            if (error) {
+
+                if (error.code === "23505") {
+                    showMessage(
+                        "سبق لك إرسال طلب لهذه الحلقة.",
+                        "info"
+                    );
+                } else {
+                    showMessage(
+                        "تعذر إرسال الطلب. حاول مرة أخرى.",
+                        "error"
+                    );
+                }
+
+                await loadData();
+                return;
+            }
+
+            memberships[circleId] = "pending";
+
+            applyFilters();
+
+            showMessage(
+                "تم إرسال طلب الانضمام بنجاح. انتظر موافقة المعلم.",
+                "success"
+            );
+
+        } catch (error) {
+            showMessage(
+                "حدث خطأ أثناء إرسال الطلب. تحقق من اتصال الإنترنت.",
+                "error"
+            );
+
+        } finally {
+            pendingRequests.delete(circleId);
+            applyFilters();
+        }
+    }
+
+    grid.addEventListener("click", function(event) {
+        const button = event.target.closest(".join-btn");
+
+        if (!button || button.disabled) {
+            return;
+        }
+
+        const circleId = button.dataset.circleId;
+
+        if (circleId) {
+            requestJoin(circleId);
+        }
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+    levelFilter.addEventListener("change", applyFilters);
+
+    refreshBtn.addEventListener("click", loadData);
+
+    initialize();
+</script></body>
+</html>
