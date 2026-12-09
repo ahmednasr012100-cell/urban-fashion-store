@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#145c45"><title>إنجازي اليومي | رِفْقَة</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Cairo", sans-serif;
+        background: #f5f8f5;
+        color: #24352e;
+        min-height: 100vh;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    header {
+        background: #145c45;
+        color: white;
+        padding: 18px 6%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .logo {
+        color: white;
+        font-size: 23px;
+        font-weight: 900;
+    }
+
+    .logo span {
+        color: #d8bd7e;
+    }
+
+    .back {
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    main {
+        max-width: 700px;
+        margin: 45px auto;
+        padding: 0 16px;
+    }
+
+    .intro {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .intro .icon {
+        font-size: 48px;
+        margin-bottom: 10px;
+    }
+
+    .intro h1 {
+        color: #145c45;
+        font-size: 27px;
+        font-weight: 900;
+    }
+
+    .intro p {
+        color: #718078;
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        border: 1px solid #e7ece8;
+        box-shadow: 0 10px 35px rgba(15,60,45,.06);
+    }
+
+    .date-box {
+        background: #edf5ef;
+        color: #145c45;
+        padding: 13px;
+        border-radius: 10px;
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: 800;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        font-size: 14px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    input, textarea {
+        width: 100%;
+        border: 1px solid #e1e9e3;
+        background: #fcfdfb;
+        border-radius: 10px;
+        padding: 13px;
+        font-family: inherit;
+        font-size: 14px;
+        outline: none;
+    }
+
+    input:focus, textarea:focus {
+        border-color: #145c45;
+        box-shadow: 0 0 0 3px rgba(20,92,69,.08);
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .hint {
+        color: #829087;
+        font-size: 11px;
+        margin-top: 6px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        border: none;
+        border-radius: 11px;
+        padding: 15px;
+        background: #145c45;
+        color: white;
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 900;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+    .submit-btn:hover {
+        background: #0d3d30;
+    }
+
+    .submit-btn:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+    }
+
+    #message {
+        display: none;
+        padding: 13px;
+        border-radius: 10px;
+        margin-bottom: 18px;
+        font-size: 13px;
+        line-height: 1.8;
+        text-align: center;
+    }
+
+    #message.success {
+        display: block;
+        background: #effaf3;
+        color: #198754;
+        border: 1px solid #ccebd6;
+    }
+
+    #message.error {
+        display: block;
+        background: #fff0f0;
+        color: #dc3545;
+        border: 1px solid #ffd5d5;
+    }
+
+    .note {
+        margin-top: 20px;
+        text-align: center;
+        color: #829087;
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    @media(max-width: 500px) {
+        .card {
+            padding: 22px 17px;
+        }
+
+        .intro h1 {
+            font-size: 23px;
+        }
+
+        main {
+            margin: 30px auto;
+        }
+    }
+</style>
+
+</head><body><header>
+    <a href="/urban-fashion-store/index.html" class="logo">
+        رِفْقَة <span>| RIFQAH</span>
+    </a><a href="/urban-fashion-store/student.html" class="back">
+    العودة إلى لوحة الطالب ←
+</a>
+
+</header><main><div class="intro">
+    <div class="icon">📖</div>
+    <h1>إنجازي اليومي</h1>
+    <p>سجّل إنجازك اليوم، فكل آية تحفظها خطوة نحو هدفك.</p>
+</div>
+
+<div class="card">
+
+    <div class="date-box" id="todayDate">
+        تاريخ اليوم
+    </div>
+
+    <div id="message"></div>
+
+    <form id="dailyLogForm">
+
+        <div class="form-group">
+            <label for="memorization">عدد آيات الحفظ الجديدة</label>
+            <input
+                type="number"
+                id="memorization"
+                min="0"
+                max="10000"
+                value="0"
+                required>
+            <p class="hint">عدد الآيات التي حفظتها اليوم.</p>
+        </div>
+
+        <div class="form-group">
+            <label for="revision">عدد آيات المراجعة</label>
+            <input
+                type="number"
+                id="revision"
+                min="0"
+                max="10000"
+                value="0"
+                required>
+            <p class="hint">عدد الآيات التي راجعتها اليوم.</p>
+        </div>
+
+        <div class="form-group">
+            <label for="minutes">مدة الدراسة بالدقائق</label>
+            <input
+                type="number"
+                id="minutes"
+                min="0"
+                max="1440"
+                value="0"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="notes">ملاحظات اليوم</label>
+            <textarea
+                id="notes"
+                maxlength="1000"
+                placeholder="اكتب ما تريد تذكره عن إنجازك اليوم..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+            حفظ إنجاز اليوم
+        </button>
+
+    </form>
+
+    <p class="note">
+        سيتم حفظ إنجازك في حسابك الشخصي، ولن يتم تسجيله باسم مستخدم آخر.
+    </p>
+
+</div>
+
+</main><script>
+    // إعدادات الاتصال بقاعدة البيانات
+    const SUPABASE_URL =
+        "https://evhnudqapxuvhlipests.supabase.co";
+
+    const SUPABASE_ANON_KEY =
+        "sb_publishable_-eXUvDdoBqlda9wz0mtNHw_4FIoHzt6";
+
+    const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+
+    const form = document.getElementById("dailyLogForm");
+    const message = document.getElementById("message");
+    const submitBtn = document.getElementById("submitBtn");
+
+    // الحصول على التاريخ المحلي
+    function getLocalDate() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    document.getElementById("todayDate").textContent =
+        "تاريخ اليوم: " + getLocalDate();
+
+    // عرض الرسائل
+    function showMessage(text, type) {
+        message.textContent = text;
+        message.className = type;
+    }
+
+    // التأكد من تسجيل الدخول
+    let currentUser = null;
+
+    async function checkLogin() {
+        const { data, error } =
+            await supabaseClient.auth.getUser();
+
+        if (error || !data.user) {
+            window.location.replace(
+                "/urban-fashion-store/login.html"
+            );
+            return false;
+        }
+
+        currentUser = data.user;
+        return true;
+    }
+
+    // حفظ الإنجاز اليومي
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        if (!currentUser) {
+            showMessage(
+                "انتهت جلسة تسجيل الدخول. سجّل الدخول مرة أخرى.",
+                "error"
+            );
+            return;
+        }
+
+        const memorization = Number(
+            document.getElementById("memorization").value
+        );
+
+        const revision = Number(
+            document.getElementById("revision").value
+        );
+
+        const minutes = Number(
+            document.getElementById("minutes").value
+        );
+
+        const notes = document.getElementById("notes").value.trim();
+
+        if (
+            !Number.isInteger(memorization) ||
+            !Number.isInteger(revision) ||
+            !Number.isInteger(minutes) ||
+            memorization < 0 ||
+            revision < 0 ||
+            minutes < 0 ||
+            memorization > 10000 ||
+            revision > 10000 ||
+            minutes > 1440
+        ) {
+            showMessage(
+                "تأكد من إدخال أرقام صحيحة وغير سالبة.",
+                "error"
+            );
+            return;
+        }
+
+        if (
+            memorization === 0 &&
+            revision === 0 &&
+            minutes === 0
+        ) {
+            showMessage(
+                "سجّل إنجازًا واحدًا على الأقل قبل الحفظ.",
+                "error"
+            );
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "جارٍ حفظ الإنجاز...";
+
+        try {
+            const { error } = await supabaseClient
+                .from("daily_logs")
+                .insert({
+                    user_id: currentUser.id,
+                    log_date: getLocalDate(),
+                    memorization_ayahs: memorization,
+                    revision_ayahs: revision,
+                    study_minutes: minutes,
+                    notes: notes || null
+                });
+
+            if (error) {
+                throw error;
+            }
+
+            showMessage(
+                "تم حفظ إنجازك اليومي بنجاح. بارك الله في جهدك! 🌿",
+                "success"
+            );
+
+            form.reset();
+
+            document.getElementById("memorization").value = 0;
+            document.getElementById("revision").value = 0;
+            document.getElementById("minutes").value = 0;
+
+        } catch (error) {
+            console.error("Daily Log Error:", error);
+
+            showMessage(
+                "تعذر حفظ الإنجاز: " + error.message,
+                "error"
+            );
+
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "حفظ إنجاز اليوم";
+        }
+    });
+
+    // بدء الصفحة
+    checkLogin();
+</script></body>
+              </html>
