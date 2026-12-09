@@ -1,0 +1,865 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#145c45">
+    <title>جلسات التسميع | رِفْقَة</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+    :root {
+        --green: #145c45;
+        --dark: #0c4030;
+        --light: #eaf4ef;
+        --gold: #c69b45;
+        --bg: #f7f8f4;
+        --text: #263b32;
+        --muted: #84928a;
+        --border: #e6ebe6;
+        --red: #c94b4b;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Cairo', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+    }
+
+    button, input, select, textarea {
+        font-family: inherit;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    header {
+        background: var(--green);
+        color: white;
+        padding: 16px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .brand {
+        font-size: 22px;
+        font-weight: 800;
+    }
+
+    .brand span {
+        color: #e6c47d;
+    }
+
+    header a {
+        text-decoration: none;
+        color: white;
+        background: rgba(255,255,255,.12);
+        padding: 8px 13px;
+        border-radius: 9px;
+        font-size: 13px;
+    }
+
+    .container {
+        width: 92%;
+        max-width: 1050px;
+        margin: 30px auto;
+    }
+
+    .welcome {
+        margin-bottom: 22px;
+    }
+
+    .welcome h1 {
+        color: var(--dark);
+        font-size: 25px;
+        margin-bottom: 5px;
+    }
+
+    .welcome p {
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .section {
+        background: white;
+        padding: 23px;
+        border-radius: 17px;
+        border: 1px solid var(--border);
+        box-shadow: 0 5px 22px rgba(20,92,69,.06);
+        margin-bottom: 22px;
+    }
+
+    .section h2 {
+        font-size: 19px;
+        color: var(--green);
+        margin-bottom: 18px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .field {
+        margin-bottom: 12px;
+    }
+
+    .full {
+        grid-column: 1 / -1;
+    }
+
+    label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #fcfdfb;
+        outline: none;
+        color: var(--text);
+        font-size: 14px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        border-color: var(--green);
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 90px;
+    }
+
+    .btn {
+        border: 0;
+        border-radius: 10px;
+        padding: 11px 19px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .primary {
+        background: var(--green);
+        color: white;
+    }
+
+    .primary:hover {
+        background: var(--dark);
+    }
+
+    .btn:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+    }
+
+    .message {
+        display: none;
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        font-size: 13px;
+    }
+
+    .success {
+        display: block;
+        color: #17633e;
+        background: #e8f6ed;
+    }
+
+    .error {
+        display: block;
+        color: #a52d2d;
+        background: #fdeaea;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .stat {
+        background: white;
+        padding: 17px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+    }
+
+    .stat p {
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .stat strong {
+        display: block;
+        color: var(--green);
+        font-size: 26px;
+        margin-top: 5px;
+    }
+
+    .session-card {
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        padding: 16px;
+        margin-bottom: 12px;
+        background: #fff;
+    }
+
+    .session-card h3 {
+        color: var(--green);
+        font-size: 16px;
+        margin-bottom: 7px;
+    }
+
+    .session-card p {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 4px 0;
+    }
+
+    .rating {
+        color: #b88727;
+        font-weight: 800;
+    }
+
+    .empty {
+        text-align: center;
+        color: var(--muted);
+        padding: 25px 10px;
+        font-size: 13px;
+    }
+
+    .loading {
+        text-align: center;
+        padding: 50px 15px;
+        color: var(--green);
+    }
+
+    .footer {
+        text-align: center;
+        padding: 25px;
+        font-size: 12px;
+        color: var(--muted);
+    }
+
+    @media(max-width:650px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .full {
+            grid-column: auto;
+        }
+
+        .stats {
+            grid-template-columns: 1fr;
+        }
+
+        .section {
+            padding: 17px;
+        }
+
+        .welcome h1 {
+            font-size: 21px;
+        }
+    }
+</style>
+
+</head><body><header>
+    <div class="brand">رِفْقَة <span>| جلسات التسميع</span></div>
+    <a href="teacher.html">العودة إلى لوحة المعلم</a>
+</header><div class="container" id="mainContent" style="display:none;"><div class="welcome">
+    <h1>تسجيل جلسة تسميع جديدة 🌿</h1>
+    <p>سجّل أداء الطالب وتقييمه وملاحظاتك لمتابعة تقدمه في حفظ القرآن الكريم.</p>
+</div>
+
+<div id="message" class="message"></div>
+
+<div class="stats">
+    <div class="stat">
+        <p>إجمالي الجلسات</p>
+        <strong id="totalSessions">0</strong>
+    </div>
+
+    <div class="stat">
+        <p>الجلسات المكتملة</p>
+        <strong id="completedSessions">0</strong>
+    </div>
+
+    <div class="stat">
+        <p>إجمالي الأخطاء المسجلة</p>
+        <strong id="totalMistakes">0</strong>
+    </div>
+</div>
+
+<section class="section">
+    <h2>بيانات جلسة التسميع</h2>
+
+    <form id="sessionForm">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label for="circleSelect">الحلقة</label>
+                <select id="circleSelect" required>
+                    <option value="">جاري تحميل الحلقات...</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="studentSelect">الطالب</label>
+                <select id="studentSelect" required disabled>
+                    <option value="">اختر الحلقة أولًا</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="surahSelect">السورة</label>
+                <select id="surahSelect" required>
+                    <option value="">جاري تحميل السور...</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="fromAyah">من الآية</label>
+                <input id="fromAyah" type="number" min="1" required>
+            </div>
+
+            <div class="field">
+                <label for="toAyah">إلى الآية</label>
+                <input id="toAyah" type="number" min="1" required>
+            </div>
+
+            <div class="field">
+                <label for="mistakes">عدد الأخطاء</label>
+                <input id="mistakes" type="number" min="0" value="0" required>
+            </div>
+
+            <div class="field">
+                <label for="rating">تقييم الحفظ</label>
+                <select id="rating" required>
+                    <option value="">اختر التقييم</option>
+                    <option value="5">5 - ممتاز</option>
+                    <option value="4">4 - جيد جدًا</option>
+                    <option value="3">3 - جيد</option>
+                    <option value="2">2 - يحتاج إلى تحسين</option>
+                    <option value="1">1 - يحتاج إلى متابعة</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="status">حالة الجلسة</label>
+                <select id="status" required>
+                    <option value="completed">مكتملة</option>
+                    <option value="scheduled">مجدولة</option>
+                    <option value="cancelled">ملغاة</option>
+                </select>
+            </div>
+
+            <div class="field full">
+                <label for="notes">ملاحظات المعلم</label>
+                <textarea id="notes"
+                    placeholder="اكتب ملاحظاتك حول الحفظ والتجويد والأخطاء..."></textarea>
+            </div>
+
+        </div>
+
+        <button class="btn primary" id="saveBtn" type="submit">
+            حفظ جلسة التسميع
+        </button>
+
+    </form>
+</section>
+
+<section class="section">
+    <h2>سجل جلسات التسميع</h2>
+
+    <div class="field">
+        <label for="historyFilter">تصفية حسب الحلقة</label>
+        <select id="historyFilter">
+            <option value="all">جميع الحلقات</option>
+        </select>
+    </div>
+
+    <div id="historyList">
+        <div class="empty">جاري تحميل السجل...</div>
+    </div>
+</section>
+
+</div><div class="loading" id="loading">
+    جاري التحقق من الحساب وتحميل البيانات...
+</div><footer class="footer">
+    رِفْقَة القرآن.. حفظٌ وإتقانٌ وصحبة.
+</footer><script>
+    const SUPABASE_URL = "https://evhnudqapxuvhlipests.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_-eXUvDdoBqlda9wz0mtNHw_4FIoHzt6";
+
+    const db = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+    const QURAN_API = "https://api.alquran.cloud/v1";
+
+    let currentUser = null;
+    let circles = [];
+    let sessions = [];
+    let surahs = [];
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    function showMessage(message, type = "success") {
+        const box = document.getElementById("message");
+        box.textContent = message;
+        box.className = "message " + type;
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        setTimeout(() => {
+            box.className = "message";
+        }, 5000);
+    }
+
+    async function initialize() {
+        try {
+            const { data: authData, error: authError } =
+                await db.auth.getUser();
+
+            if (authError || !authData.user) {
+                location.href = "login.html";
+                return;
+            }
+
+            currentUser = authData.user;
+
+            const { data: profile, error: profileError } =
+                await db.from("profiles")
+                    .select("account_type")
+                    .eq("id", currentUser.id)
+                    .single();
+
+            if (profileError) throw profileError;
+
+            if (!["teacher", "center_admin"].includes(profile.account_type)) {
+                document.getElementById("loading").textContent =
+                    "ليس لديك صلاحية الدخول إلى هذه الصفحة.";
+                return;
+            }
+
+            await loadSurahs();
+            await loadCircles();
+
+            document.getElementById("loading").style.display = "none";
+            document.getElementById("mainContent").style.display = "block";
+
+            await loadHistory();
+
+        } catch (error) {
+            console.error(error);
+            document.getElementById("loading").textContent =
+                "حدث خطأ أثناء تحميل الصفحة: " + error.message;
+        }
+    }
+
+    async function loadSurahs() {
+        const response = await fetch(QURAN_API + "/surah");
+
+        if (!response.ok) {
+            throw new Error("تعذر تحميل قائمة السور.");
+        }
+
+        const result = await response.json();
+
+        if (result.code !== 200 || !Array.isArray(result.data)) {
+            throw new Error("بيانات السور غير متاحة حاليًا.");
+        }
+
+        surahs = result.data;
+
+        const select = document.getElementById("surahSelect");
+
+        select.innerHTML =
+            '<option value="">اختر السورة</option>' +
+            surahs.map(surah => `
+                <option value="${surah.number}">
+                    ${escapeHTML(surah.name)}
+                    (${surah.numberOfAyahs} آية)
+                </option>
+            `).join("");
+    }
+
+    async function loadCircles() {
+        const { data, error } = await db.from("circles")
+            .select("id,name")
+            .eq("teacher_id", currentUser.id)
+            .eq("is_active", true)
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        circles = data || [];
+
+        const select = document.getElementById("circleSelect");
+        const filter = document.getElementById("historyFilter");
+
+        if (!circles.length) {
+            select.innerHTML = '<option value="">لا توجد حلقات نشطة</option>';
+            filter.innerHTML = '<option value="all">جميع الحلقات</option>';
+            return;
+        }
+
+        select.innerHTML =
+            '<option value="">اختر الحلقة</option>' +
+            circles.map(circle => `
+                <option value="${circle.id}">
+                    ${escapeHTML(circle.name)}
+                </option>
+            `).join("");
+
+        filter.innerHTML =
+            '<option value="all">جميع الحلقات</option>' +
+            circles.map(circle => `
+                <option value="${circle.id}">
+                    ${escapeHTML(circle.name)}
+                </option>
+            `).join("");
+    }
+
+    document.getElementById("circleSelect")
+        .addEventListener("change", loadStudents);
+
+    async function loadStudents() {
+        const circleId = document.getElementById("circleSelect").value;
+        const select = document.getElementById("studentSelect");
+
+        select.disabled = true;
+        select.innerHTML = '<option value="">جاري تحميل الطلاب...</option>';
+
+        if (!circleId) {
+            select.innerHTML = '<option value="">اختر الحلقة أولًا</option>';
+            return;
+        }
+
+        try {
+            const { data, error } = await db.from("circle_members")
+                .select(`
+                    user_id,
+                    profiles!circle_members_user_id_fkey (
+                        full_name,
+                        email
+                    )
+                `)
+                .eq("circle_id", circleId)
+                .eq("member_status", "active");
+
+            if (error) throw error;
+
+            if (!data || !data.length) {
+                select.innerHTML =
+                    '<option value="">لا يوجد طلاب مقبولون في الحلقة</option>';
+                return;
+            }
+
+            select.innerHTML =
+                '<option value="">اختر الطالب</option>' +
+                data.map(member => {
+                    const student = member.profiles || {};
+
+                    return `
+                        <option value="${member.user_id}">
+                            ${escapeHTML(student.full_name || "طالب")}
+                        </option>
+                    `;
+                }).join("");
+
+            select.disabled = false;
+
+        } catch (error) {
+            console.error(error);
+            select.innerHTML =
+                '<option value="">تعذر تحميل الطلاب</option>';
+            showMessage("تعذر تحميل الطلاب: " + error.message, "error");
+        }
+    }
+
+    document.getElementById("surahSelect")
+        .addEventListener("change", function() {
+            const surah = surahs.find(
+                item => item.number === Number(this.value)
+            );
+
+            const from = document.getElementById("fromAyah");
+            const to = document.getElementById("toAyah");
+
+            from.value = "";
+            to.value = "";
+
+            if (surah) {
+                from.max = surah.numberOfAyahs;
+                to.max = surah.numberOfAyahs;
+                from.placeholder = "من 1 إلى " + surah.numberOfAyahs;
+                to.placeholder = "من 1 إلى " + surah.numberOfAyahs;
+            } else {
+                from.removeAttribute("max");
+                to.removeAttribute("max");
+                from.placeholder = "";
+                to.placeholder = "";
+            }
+        });
+
+    document.getElementById("sessionForm")
+        .addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const button = document.getElementById("saveBtn");
+
+        button.disabled = true;
+        button.textContent = "جاري حفظ الجلسة...";
+
+        try {
+            const circleId =
+                document.getElementById("circleSelect").value;
+
+            const studentId =
+                document.getElementById("studentSelect").value;
+
+            const surahNumber =
+                Number(document.getElementById("surahSelect").value);
+
+            const fromAyah =
+                Number(document.getElementById("fromAyah").value);
+
+            const toAyah =
+                Number(document.getElementById("toAyah").value);
+
+            const mistakes =
+                Number(document.getElementById("mistakes").value);
+
+            const rating =
+                Number(document.getElementById("rating").value);
+
+            const status =
+                document.getElementById("status").value;
+
+            const notes =
+                document.getElementById("notes").value.trim();
+
+            const surah = surahs.find(
+                item => item.number === surahNumber
+            );
+
+            if (!circleId || !studentId || !surah) {
+                throw new Error("اختر الحلقة والطالب والسورة.");
+            }
+
+            if (
+                !Number.isInteger(fromAyah) ||
+                !Number.isInteger(toAyah) ||
+                fromAyah < 1 ||
+                toAyah < fromAyah ||
+                toAyah > surah.numberOfAyahs
+            ) {
+                throw new Error("تأكد من صحة نطاق الآيات.");
+            }
+
+            if (!Number.isInteger(mistakes) || mistakes < 0) {
+                throw new Error("عدد الأخطاء يجب أن يكون صفرًا أو أكثر.");
+            }
+
+            if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+                throw new Error("اختر تقييمًا صحيحًا من 1 إلى 5.");
+            }
+
+            if (!["scheduled", "completed", "cancelled"].includes(status)) {
+                throw new Error("حالة الجلسة غير صحيحة.");
+            }
+
+            const { error } = await db.from("recitation_sessions")
+                .insert({
+                    circle_id: circleId,
+                    student_id: studentId,
+                    teacher_id: currentUser.id,
+                    surah_number: surahNumber,
+                    from_ayah: fromAyah,
+                    to_ayah: toAyah,
+                    mistakes_count: mistakes,
+                    rating: rating,
+                    notes: notes || null,
+                    status: status
+                });
+
+            if (error) throw error;
+
+            this.reset();
+
+            document.getElementById("studentSelect").disabled = true;
+            document.getElementById("studentSelect").innerHTML =
+                '<option value="">اختر الحلقة أولًا</option>';
+
+            document.getElementById("fromAyah").removeAttribute("max");
+            document.getElementById("toAyah").removeAttribute("max");
+
+            showMessage("تم حفظ جلسة التسميع بنجاح.");
+
+            await loadHistory();
+
+        } catch (error) {
+            console.error(error);
+            showMessage("لم يتم حفظ الجلسة: " + error.message, "error");
+        } finally {
+            button.disabled = false;
+            button.textContent = "حفظ جلسة التسميع";
+        }
+    });
+
+    async function loadHistory() {
+        const box = document.getElementById("historyList");
+
+        box.innerHTML = '<div class="empty">جاري تحميل السجل...</div>';
+
+        try {
+            const { data, error } = await db.from("recitation_sessions")
+                .select(`
+                    id,
+                    circle_id,
+                    student_id,
+                    surah_number,
+                    from_ayah,
+                    to_ayah,
+                    session_date,
+                    rating,
+                    mistakes_count,
+                    notes,
+                    status,
+                    profiles!recitation_sessions_student_id_fkey (
+                        full_name
+                    ),
+                    circles (
+                        name
+                    )
+                `)
+                .eq("teacher_id", currentUser.id)
+                .order("session_date", { ascending: false })
+                .limit(100);
+
+            if (error) throw error;
+
+            sessions = data || [];
+
+            updateStats();
+            renderHistory();
+
+        } catch (error) {
+            console.error(error);
+            box.innerHTML =
+                '<div class="empty">تعذر تحميل سجل التسميع.</div>';
+
+            showMessage("تعذر تحميل سجل الجلسات: " + error.message, "error");
+        }
+    }
+
+    function updateStats() {
+        document.getElementById("totalSessions").textContent =
+            sessions.length;
+
+        document.getElementById("completedSessions").textContent =
+            sessions.filter(session => session.status === "completed").length;
+
+        document.getElementById("totalMistakes").textContent =
+            sessions.reduce(
+                (total, session) => total + Number(session.mistakes_count || 0),
+                0
+            );
+    }
+
+    function renderHistory() {
+        const box = document.getElementById("historyList");
+        const filter = document.getElementById("historyFilter").value;
+
+        const filtered = filter === "all"
+            ? sessions
+            : sessions.filter(session => session.circle_id === filter);
+
+        if (!filtered.length) {
+            box.innerHTML =
+                '<div class="empty">لا توجد جلسات تسميع مسجلة حتى الآن.</div>';
+            return;
+        }
+
+        const statusNames = {
+            completed: "مكتملة",
+            scheduled: "مجدولة",
+            cancelled: "ملغاة"
+        };
+
+        box.innerHTML = filtered.map(session => {
+            const student = session.profiles || {};
+            const circle = session.circles || {};
+
+            const surah = surahs.find(
+                item => item.number === session.surah_number
+            );
+
+            const date = session.session_date
+                ? new Date(session.session_date).toLocaleString("ar-EG")
+                : "غير محدد";
+
+            return `
+                <article class="session-card">
+                    <h3>${escapeHTML(student.full_name || "طالب")}</h3>
+
+                    <p>الحلقة: ${escapeHTML(circle.name || "غير معروفة")}</p>
+
+                    <p>السورة: ${escapeHTML(surah?.name || session.surah_number)}</p>
+
+                    <p>الآيات: من ${session.from_ayah} إلى ${session.to_ayah}</p>
+
+                    <p>عدد الأخطاء: ${session.mistakes_count ?? 0}</p>
+
+                    <p class="rating">التقييم: ${session.rating ?? "غير محدد"} / 5</p>
+
+                    <p>الحالة: ${escapeHTML(statusNames[session.status] || session.status)}</p>
+
+                    <p>التاريخ: ${escapeHTML(date)}</p>
+
+                    ${session.notes ? `
+                        <p>ملاحظات المعلم: ${escapeHTML(session.notes)}</p>
+                    ` : ""}
+                </article>
+            `;
+        }).join("");
+    }
+
+    document.getElementById("historyFilter")
+        .addEventListener("change", renderHistory);
+
+    initialize();
+</script></body>
+</html>
