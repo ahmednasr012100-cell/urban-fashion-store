@@ -1,0 +1,1012 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#145c45"><title>الإشعارات | رِفْقَة</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+    :root {
+        --primary: #145c45;
+        --primary-dark: #0d3d30;
+        --secondary: #c5a45e;
+        --background: #f5f8f5;
+        --white: #ffffff;
+        --text: #24352e;
+        --muted: #78877f;
+        --border: #e7ece8;
+        --shadow: 0 5px 25px rgba(15, 60, 45, 0.06);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Cairo", sans-serif;
+        background: var(--background);
+        color: var(--text);
+    }
+
+    button, a {
+        font-family: inherit;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    .layout {
+        min-height: 100vh;
+        display: flex;
+    }
+
+    /* القائمة الجانبية */
+
+    .sidebar {
+        width: 250px;
+        background: var(--primary-dark);
+        color: white;
+        padding: 25px 17px;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+    }
+
+    .brand {
+        font-size: 24px;
+        font-weight: 900;
+        text-align: center;
+        padding-bottom: 25px;
+        border-bottom: 1px solid #ffffff20;
+    }
+
+    .brand span {
+        color: var(--secondary);
+    }
+
+    .sidebar-title {
+        color: #a9c5b8;
+        font-size: 12px;
+        margin: 25px 10px 12px;
+    }
+
+    .sidebar-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .menu-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border-radius: 10px;
+        color: #d9e8df;
+        font-size: 13px;
+        transition: .3s;
+    }
+
+    .menu-item:hover,
+    .menu-item.active {
+        background: #ffffff1c;
+        color: white;
+    }
+
+    .menu-item.action-link {
+        background: #c5a45e;
+        color: #0d3d30;
+        font-weight: 800;
+    }
+
+    .menu-item.circles-link {
+        background: #ffffff12;
+        border: 1px solid #c5a45e80;
+        color: #f0dcae;
+        font-weight: 800;
+    }
+
+    .menu-item.notifications-link {
+        border: 1px solid #c5a45e;
+        color: #f0dcae;
+        font-weight: 800;
+    }
+
+    .sidebar-bottom {
+        margin-top: auto;
+        padding-top: 20px;
+        border-top: 1px solid #ffffff20;
+    }
+
+    .home-link {
+        display: block;
+        padding: 10px;
+        color: #d9e8df;
+        font-size: 13px;
+    }
+
+    .logout-btn {
+        width: 100%;
+        border: none;
+        background: #ffffff15;
+        color: white;
+        padding: 12px;
+        border-radius: 9px;
+        font-size: 13px;
+        margin-top: 10px;
+    }
+
+    .logout-btn:hover {
+        background: #ffffff28;
+    }
+
+    /* المحتوى الرئيسي */
+
+    .main {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .topbar {
+        background: white;
+        padding: 17px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .topbar h2 {
+        font-size: 19px;
+        color: var(--primary-dark);
+    }
+
+    .user-area {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .user-avatar {
+        width: 43px;
+        height: 43px;
+        border-radius: 50%;
+        background: #e8f2eb;
+        color: var(--primary);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .user-info strong {
+        display: block;
+        font-size: 13px;
+        color: var(--primary-dark);
+    }
+
+    .user-info span {
+        color: var(--muted);
+        font-size: 11px;
+    }
+
+    .content {
+        padding: 30px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .page-heading {
+        margin-bottom: 25px;
+    }
+
+    .page-heading h1 {
+        color: var(--primary-dark);
+        font-size: 25px;
+        margin-bottom: 7px;
+    }
+
+    .page-heading p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    /* الملخص */
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 20px;
+        border-radius: 13px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+    }
+
+    .stat-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        background: #edf5ef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+        margin-bottom: 12px;
+    }
+
+    .stat-card h3 {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+    }
+
+    .stat-card p {
+        font-size: 25px;
+        font-weight: 900;
+        color: var(--primary);
+        margin-top: 4px;
+    }
+
+    /* الفلاتر */
+
+    .toolbar {
+        background: white;
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        margin-bottom: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        border: 1px solid var(--border);
+        background: white;
+        color: var(--muted);
+        padding: 9px 15px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 700;
+        transition: .3s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+    }
+
+    .refresh-btn {
+        border: 1px solid var(--border);
+        background: white;
+        color: var(--primary);
+        padding: 9px 15px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .refresh-btn:hover {
+        background: #edf5ef;
+    }
+
+    .refresh-btn:disabled {
+        opacity: .6;
+        cursor: wait;
+    }
+
+    /* قائمة الإشعارات */
+
+    .notifications-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .notification-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        padding: 19px;
+        display: flex;
+        gap: 15px;
+        align-items: flex-start;
+        box-shadow: var(--shadow);
+        transition: .3s;
+    }
+
+    .notification-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .notification-card.unread {
+        border-right: 4px solid var(--secondary);
+        background: #fffefa;
+    }
+
+    .notification-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: #edf5ef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        flex-shrink: 0;
+    }
+
+    .notification-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .notification-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 7px;
+    }
+
+    .notification-title {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--primary-dark);
+    }
+
+    .notification-message {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 2;
+        overflow-wrap: anywhere;
+    }
+
+    .notification-date {
+        font-size: 10px;
+        color: #9aa69f;
+        margin-top: 9px;
+    }
+
+    .unread-badge {
+        background: #fff4d9;
+        color: #987638;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .read-badge {
+        background: #edf5ef;
+        color: var(--primary);
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .empty-state {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        text-align: center;
+        padding: 50px 20px;
+        color: var(--muted);
+        line-height: 2.2;
+        font-size: 13px;
+    }
+
+    .empty-icon {
+        font-size: 45px;
+        margin-bottom: 12px;
+    }
+
+    .notice {
+        padding: 13px;
+        background: #fff9eb;
+        border: 1px solid #f1e4c5;
+        border-radius: 10px;
+        color: #856b35;
+        font-size: 12px;
+        line-height: 1.9;
+        margin-bottom: 18px;
+        display: none;
+    }
+
+    .footer {
+        text-align: center;
+        padding: 25px;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .loading {
+        position: fixed;
+        inset: 0;
+        background: var(--background);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        color: var(--primary);
+        font-weight: 800;
+        padding: 20px;
+        text-align: center;
+    }
+
+    @media(max-width: 1050px) {
+        .stats-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media(max-width: 700px) {
+        .layout {
+            flex-direction: column;
+        }
+
+        .sidebar {
+            width: 100%;
+            padding: 13px;
+        }
+
+        .brand {
+            padding-bottom: 10px;
+            font-size: 21px;
+        }
+
+        .sidebar-title,
+        .sidebar-bottom {
+            display: none;
+        }
+
+        .sidebar-menu {
+            flex-direction: row;
+            overflow-x: auto;
+            padding-top: 10px;
+            scrollbar-width: thin;
+        }
+
+        .menu-item {
+            flex-shrink: 0;
+            padding: 9px 12px;
+            font-size: 11px;
+        }
+
+        .topbar {
+            padding: 14px;
+        }
+
+        .topbar h2 {
+            font-size: 15px;
+        }
+
+        .content {
+            padding: 17px;
+        }
+
+        .page-heading h1 {
+            font-size: 21px;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .stat-card {
+            padding: 15px;
+        }
+
+        .stat-card p {
+            font-size: 21px;
+        }
+
+        .toolbar {
+            padding: 13px;
+        }
+
+        .filters {
+            width: 100%;
+        }
+
+        .filter-btn {
+            flex: 1;
+            padding: 9px 7px;
+            font-size: 11px;
+        }
+
+        .refresh-btn {
+            width: 100%;
+        }
+
+        .notification-card {
+            padding: 14px;
+            gap: 10px;
+        }
+
+        .notification-icon {
+            width: 39px;
+            height: 39px;
+            font-size: 19px;
+        }
+    }
+
+    @media(max-width: 380px) {
+        .user-info {
+            display: none;
+        }
+    }
+</style>
+
+</head><body><div class="loading" id="loading">
+    جاري التحقق من حسابك وتحميل الإشعارات...
+</div><div class="layout" id="app" style="display:none;"><aside class="sidebar">
+
+    <div class="brand">
+        رِفْقَة <span>| RIFQAH</span>
+    </div>
+
+    <p class="sidebar-title">القائمة الرئيسية</p>
+
+    <nav class="sidebar-menu">
+
+        <a href="/urban-fashion-store/student.html" class="menu-item">
+            🏠 الرئيسية
+        </a>
+
+        <a href="/urban-fashion-store/circles.html" class="menu-item circles-link">
+            🕌 استكشف الحلقات
+        </a>
+
+        <a href="/urban-fashion-store/plans.html" class="menu-item">
+            📖 خطط الحفظ
+        </a>
+
+        <a href="/urban-fashion-store/tasks.html" class="menu-item">
+            🔄 المهام اليومية
+        </a>
+
+        <a href="/urban-fashion-store/daily-log.html" class="menu-item action-link">
+            ✍️ تسجيل إنجازي
+        </a>
+
+        <a href="/urban-fashion-store/notifications.html" class="menu-item active notifications-link">
+            🔔 الإشعارات
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <a href="/urban-fashion-store/index.html" class="home-link">
+            ↩ العودة إلى الموقع
+        </a>
+
+        <button class="logout-btn" id="logoutBtn">
+            تسجيل الخروج
+        </button>
+
+    </div>
+
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+
+        <h2>الإشعارات</h2>
+
+        <div class="user-area">
+            <div class="user-avatar" id="userAvatar">ط</div>
+
+            <div class="user-info">
+                <strong id="userName">الطالب</strong>
+                <span>طالب حفظ القرآن</span>
+            </div>
+        </div>
+
+    </header>
+
+    <div class="content">
+
+        <section class="page-heading">
+            <h1>🔔 مركز الإشعارات</h1>
+            <p>
+                تابع آخر التنبيهات والتحديثات المتعلقة برحلتك في حفظ القرآن الكريم.
+            </p>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">🔔</div>
+                <h3>إجمالي الإشعارات</h3>
+                <p id="totalCount">—</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🟡</div>
+                <h3>غير المقروءة</h3>
+                <p id="unreadCount">—</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <h3>المقروءة</h3>
+                <p id="readCount">—</p>
+            </div>
+
+        </section>
+
+        <div id="pageMessage" class="notice"></div>
+
+        <section class="toolbar">
+
+            <div class="filters">
+
+                <button class="filter-btn active" data-filter="all">
+                    الكل
+                </button>
+
+                <button class="filter-btn" data-filter="unread">
+                    غير المقروءة
+                </button>
+
+                <button class="filter-btn" data-filter="read">
+                    المقروءة
+                </button>
+
+            </div>
+
+            <button class="refresh-btn" id="refreshBtn">
+                ↻ تحديث الإشعارات
+            </button>
+
+        </section>
+
+        <section class="notifications-container" id="notificationsList">
+
+            <div class="empty-state">
+                جاري تحميل الإشعارات...
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer class="footer">
+        رِفْقَة | رفقة القرآن.. حفظٌ وإتقانٌ وصحبة.
+    </footer>
+
+</main>
+
+</div><script>
+const SUPABASE_URL = "https://evhnudqapxuvhlipests.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_-eXUvDdoBqlda9wz0mtNHw_4FIoHzt6";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+const numberFormat = number =>
+    new Intl.NumberFormat("ar-EG").format(number || 0);
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function formatDate(date) {
+    if (!date) return "تاريخ غير محدد";
+
+    const parsedDate = new Date(date);
+
+    if (Number.isNaN(parsedDate.getTime())) {
+        return "تاريخ غير محدد";
+    }
+
+    return parsedDate.toLocaleString("ar-EG", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+function showMessage(message) {
+    $("pageMessage").textContent = message;
+    $("pageMessage").style.display = "block";
+}
+
+function hideMessage() {
+    $("pageMessage").style.display = "none";
+}
+
+let currentUser = null;
+let allNotifications = [];
+let currentFilter = "all";
+let isLoading = false;
+
+async function checkUser() {
+    try {
+        const {
+            data: { user },
+            error
+        } = await supabaseClient.auth.getUser();
+
+        if (error || !user) {
+            window.location.replace("/urban-fashion-store/login.html");
+            return;
+        }
+
+        currentUser = user;
+
+        $("loading").style.display = "none";
+        $("app").style.display = "flex";
+
+        await loadProfile();
+        await loadNotifications();
+
+    } catch (error) {
+        console.error("Authentication Error:", error);
+
+        $("loading").textContent =
+            "حدث خطأ أثناء التحقق من الحساب. أعد تحميل الصفحة.";
+    }
+}
+
+async function loadProfile() {
+    const { data, error } = await supabaseClient
+        .from("profiles")
+        .select("full_name")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+    if (error) {
+        console.error("Profile Error:", error);
+    }
+
+    const name =
+        data?.full_name ||
+        currentUser.user_metadata?.full_name ||
+        currentUser.email?.split("@")[0] ||
+        "صاحب القرآن";
+
+    $("userName").textContent = name;
+    $("userAvatar").textContent = name.trim().charAt(0) || "ط";
+}
+
+async function loadNotifications() {
+    if (!currentUser || isLoading) return;
+
+    isLoading = true;
+    hideMessage();
+
+    $("refreshBtn").disabled = true;
+    $("refreshBtn").textContent = "جارٍ التحديث...";
+
+    try {
+        const { data, error } = await supabaseClient
+            .from("notifications")
+            .select("id, title, message, notification_type, is_read, created_at")
+            .eq("user_id", currentUser.id)
+            .order("created_at", { ascending: false })
+            .limit(500);
+
+        if (error) throw error;
+
+        allNotifications = data || [];
+
+        updateStatistics();
+        renderNotifications();
+
+    } catch (error) {
+        console.error("Notifications Error:", error);
+
+        showMessage(
+            "تعذر تحميل الإشعارات. تحقق من اتصال الإنترنت وحاول مرة أخرى."
+        );
+
+        $("notificationsList").innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">⚠️</div>
+                تعذر تحميل الإشعارات حاليًا.
+                <br>
+                اضغط على زر التحديث للمحاولة مرة أخرى.
+            </div>
+        `;
+
+    } finally {
+        isLoading = false;
+        $("refreshBtn").disabled = false;
+        $("refreshBtn").textContent = "↻ تحديث الإشعارات";
+    }
+}
+
+function updateStatistics() {
+    const total = allNotifications.length;
+
+    const unread = allNotifications.filter(
+        item => !item.is_read
+    ).length;
+
+    const read = total - unread;
+
+    $("totalCount").textContent = numberFormat(total);
+    $("unreadCount").textContent = numberFormat(unread);
+    $("readCount").textContent = numberFormat(read);
+}
+
+function getNotificationIcon(type) {
+    const icons = {
+        general: "📢",
+        reminder: "⏰",
+        plan: "📖",
+        task: "📝",
+        circle: "🕌",
+        recitation: "🎧",
+        achievement: "🏆",
+        warning: "⚠️",
+        success: "✅"
+    };
+
+    return icons[type] || "🔔";
+}
+
+function renderNotifications() {
+    let filtered = [...allNotifications];
+
+    if (currentFilter === "unread") {
+        filtered = filtered.filter(item => !item.is_read);
+    }
+
+    if (currentFilter === "read") {
+        filtered = filtered.filter(item => item.is_read);
+    }
+
+    if (filtered.length === 0) {
+        let message = "لا توجد إشعارات حتى الآن.";
+
+        if (currentFilter === "unread") {
+            message = "رائع! لا توجد إشعارات غير مقروءة.";
+        }
+
+        if (currentFilter === "read") {
+            message = "لا توجد إشعارات مقروءة حتى الآن.";
+        }
+
+        $("notificationsList").innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">🔔</div>
+                ${message}
+            </div>
+        `;
+
+        return;
+    }
+
+    $("notificationsList").innerHTML = filtered.map(item => {
+        const unread = !item.is_read;
+
+        return `
+            <article class="notification-card ${unread ? "unread" : ""}">
+
+                <div class="notification-icon">
+                    ${getNotificationIcon(item.notification_type)}
+                </div>
+
+                <div class="notification-content">
+
+                    <div class="notification-header">
+
+                        <h3 class="notification-title">
+                            ${escapeHTML(item.title || "إشعار جديد")}
+                        </h3>
+
+                        <span class="${unread ? "unread-badge" : "read-badge"}">
+                            ${unread ? "غير مقروء" : "مقروء"}
+                        </span>
+
+                    </div>
+
+                    <p class="notification-message">
+                        ${escapeHTML(item.message || "لا يوجد محتوى لهذا الإشعار.")}
+                    </p>
+
+                    <div class="notification-date">
+                        🕒 ${formatDate(item.created_at)}
+                    </div>
+
+                </div>
+
+            </article>
+        `;
+    }).join("");
+}
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+    button.addEventListener("click", function() {
+        currentFilter = this.dataset.filter;
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+        renderNotifications();
+    });
+});
+
+$("refreshBtn").addEventListener("click", loadNotifications);
+
+$("logoutBtn").addEventListener("click", async function() {
+    if (!confirm("هل تريد تسجيل الخروج؟")) return;
+
+    this.disabled = true;
+    this.textContent = "جارٍ تسجيل الخروج...";
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        console.error("Logout Error:", error);
+
+        alert("تعذر تسجيل الخروج. حاول مرة أخرى.");
+
+        this.disabled = false;
+        this.textContent = "تسجيل الخروج";
+
+        return;
+    }
+
+    window.location.replace("/urban-fashion-store/login.html");
+});
+
+checkUser();
+</script></body>
+</html>
