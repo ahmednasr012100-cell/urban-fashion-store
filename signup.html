@@ -1,0 +1,739 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#145c45"><title>إنشاء حساب | رِفْقَة</title>
+
+<meta name="description"
+    content="أنشئ حسابك مجانًا على منصة رِفْقَة وابدأ رحلتك مع القرآن الكريم.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap"
+    rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+    :root {
+        --primary: #145c45;
+        --primary-dark: #0d3d30;
+        --secondary: #c5a45e;
+        --background: #f8faf6;
+        --white: #ffffff;
+        --text: #24352e;
+        --text-light: #718078;
+        --border: #e7ece8;
+        --danger: #dc3545;
+        --success: #198754;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Cairo", sans-serif;
+        background: var(--background);
+        color: var(--text);
+        min-height: 100vh;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    button,
+    input {
+        font-family: inherit;
+    }
+
+    .page-wrapper {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .header {
+        width: 100%;
+        padding: 18px 6%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+        color: var(--primary);
+        font-size: 25px;
+        font-weight: 900;
+    }
+
+    .logo span {
+        color: var(--secondary);
+    }
+
+    .back-link {
+        color: var(--primary);
+        font-size: 14px;
+        font-weight: 700;
+        transition: 0.3s;
+    }
+
+    .back-link:hover {
+        color: var(--secondary);
+    }
+
+    .main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 50px 20px;
+    }
+
+    .signup-container {
+        width: 100%;
+        max-width: 480px;
+        background: var(--white);
+        padding: 40px;
+        border-radius: 22px;
+        box-shadow: 0 12px 40px rgba(15, 60, 45, 0.07);
+        border: 1px solid var(--border);
+    }
+
+    .signup-heading {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .signup-icon {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 18px;
+        background: #edf5ef;
+        color: var(--primary);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+    }
+
+    .signup-heading h1 {
+        color: var(--primary-dark);
+        font-size: 28px;
+        font-weight: 900;
+        margin-bottom: 8px;
+    }
+
+    .signup-heading p {
+        color: var(--text-light);
+        font-size: 14px;
+    }
+
+    .form-group {
+        margin-bottom: 19px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text);
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    .form-group input {
+        width: 100%;
+        height: 52px;
+        padding: 0 15px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        outline: none;
+        font-size: 14px;
+        color: var(--text);
+        background: #fcfdfb;
+        transition: 0.3s;
+    }
+
+    .form-group input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(20, 92, 69, 0.08);
+        background: var(--white);
+    }
+
+    .form-group input::placeholder {
+        color: #a6b0aa;
+    }
+
+    .password-toggle {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--text-light);
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    .password-hint {
+        color: var(--text-light);
+        font-size: 11px;
+        margin-top: 6px;
+    }
+
+    .terms {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        margin: 20px 0;
+        font-size: 12px;
+        color: var(--text-light);
+    }
+
+    .terms input {
+        margin-top: 5px;
+        accent-color: var(--primary);
+    }
+
+    .terms a {
+        color: var(--primary);
+        font-weight: 700;
+    }
+
+    .submit-btn {
+        width: 100%;
+        height: 53px;
+        border: none;
+        border-radius: 10px;
+        background: var(--primary);
+        color: var(--white);
+        font-size: 16px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+
+    .submit-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .message {
+        display: none;
+        padding: 12px;
+        margin-bottom: 18px;
+        border-radius: 9px;
+        font-size: 13px;
+        text-align: center;
+        line-height: 1.8;
+    }
+
+    .message.error {
+        display: block;
+        background: #fff0f0;
+        color: var(--danger);
+        border: 1px solid #ffd5d5;
+    }
+
+    .message.success {
+        display: block;
+        background: #effaf3;
+        color: var(--success);
+        border: 1px solid #ccebd6;
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 25px;
+        font-size: 13px;
+        color: var(--text-light);
+    }
+
+    .login-link a {
+        color: var(--primary);
+        font-weight: 800;
+    }
+
+    .footer {
+        padding: 20px;
+        text-align: center;
+        color: var(--text-light);
+        font-size: 12px;
+        border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 500px) {
+        .header {
+            padding: 15px 5%;
+        }
+
+        .logo {
+            font-size: 21px;
+        }
+
+        .signup-container {
+            padding: 28px 20px;
+        }
+
+        .signup-heading h1 {
+            font-size: 24px;
+        }
+
+        .main {
+            padding: 30px 15px;
+        }
+    }
+</style>
+
+</head><body><div class="page-wrapper">
+
+    <header class="header">
+
+        <!-- رابط الصفحة الرئيسية بعد التصحيح -->
+        <a href="index.html" class="logo">
+            رِفْقَة <span>| RIFQAH</span>
+        </a>
+
+        <!-- رابط العودة بعد التصحيح -->
+        <a href="index.html" class="back-link">
+            ← العودة للرئيسية
+        </a>
+
+    </header>
+
+    <main class="main">
+
+        <div class="signup-container">
+
+            <div class="signup-heading">
+
+                <div class="signup-icon">📖</div>
+
+                <h1>انضم إلى رِفْقَة</h1>
+
+                <p>
+                    ابدأ رحلتك مع القرآن الكريم، خطوة بخطوة.
+                </p>
+
+            </div>
+
+            <div id="message" class="message"></div>
+
+            <form id="signupForm">
+
+                <div class="form-group">
+
+                    <label for="fullName">الاسم بالكامل</label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="اكتب اسمك بالكامل"
+                        required
+                        minlength="3"
+                        autocomplete="name">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">البريد الإلكتروني</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="example@email.com"
+                        required
+                        autocomplete="email">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">كلمة المرور</label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="أدخل كلمة مرور قوية"
+                            required
+                            minlength="8"
+                            autocomplete="new-password">
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="togglePassword">
+                            إظهار
+                        </button>
+
+                    </div>
+
+                    <p class="password-hint">
+                        يجب ألا تقل كلمة المرور عن 8 أحرف.
+                    </p>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">تأكيد كلمة المرور</label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="أعد كتابة كلمة المرور"
+                            required
+                            minlength="8"
+                            autocomplete="new-password">
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="toggleConfirmPassword">
+                            إظهار
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="terms">
+
+                    <input
+                        type="checkbox"
+                        id="agreeTerms"
+                        required>
+
+                    <label for="agreeTerms">
+                        أوافق على شروط الاستخدام وسياسة الخصوصية الخاصة بمنصة رِفْقَة.
+                    </label>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                    id="submitBtn">
+
+                    إنشاء حساب مجاني
+
+                </button>
+
+            </form>
+
+            <div class="login-link">
+
+                لديك حساب بالفعل؟
+
+                <a href="login.html">تسجيل الدخول</a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+
+        جميع الحقوق محفوظة ©
+        <span id="currentYear"></span>
+        رِفْقَة | RIFQAH
+
+    </footer>
+
+</div>
+
+<script>
+
+    // =====================================
+    // 1. SUPABASE CONFIGURATION
+    // =====================================
+
+    const SUPABASE_URL =
+        "https://evhnudqapxuvhlipests.supabase.co";
+
+    const SUPABASE_ANON_KEY =
+        "sb_publishable_-eXUvDdoBqlda9wz0mtNHw_4FIoHzt6";
+
+
+    // =====================================
+    // 2. INITIALIZE SUPABASE
+    // =====================================
+
+    const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+
+
+    // =====================================
+    // 3. ELEMENTS
+    // =====================================
+
+    const signupForm = document.getElementById("signupForm");
+
+    const fullNameInput = document.getElementById("fullName");
+
+    const emailInput = document.getElementById("email");
+
+    const passwordInput = document.getElementById("password");
+
+    const confirmPasswordInput =
+        document.getElementById("confirmPassword");
+
+    const submitBtn = document.getElementById("submitBtn");
+
+    const messageBox = document.getElementById("message");
+
+
+    // =====================================
+    // 4. SHOW MESSAGE
+    // =====================================
+
+    function showMessage(text, type) {
+
+        messageBox.textContent = text;
+
+        messageBox.className = "message " + type;
+
+    }
+
+
+    // =====================================
+    // 5. PASSWORD VISIBILITY
+    // =====================================
+
+    function togglePasswordVisibility(inputId, buttonId) {
+
+        const input = document.getElementById(inputId);
+
+        const button = document.getElementById(buttonId);
+
+        if (input.type === "password") {
+
+            input.type = "text";
+
+            button.textContent = "إخفاء";
+
+        } else {
+
+            input.type = "password";
+
+            button.textContent = "إظهار";
+
+        }
+
+    }
+
+
+    document.getElementById("togglePassword")
+        .addEventListener("click", function () {
+
+            togglePasswordVisibility(
+                "password",
+                "togglePassword"
+            );
+
+        });
+
+
+    document.getElementById("toggleConfirmPassword")
+        .addEventListener("click", function () {
+
+            togglePasswordVisibility(
+                "confirmPassword",
+                "toggleConfirmPassword"
+            );
+
+        });
+
+
+    // =====================================
+    // 6. SIGNUP PROCESS
+    // =====================================
+
+    signupForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const fullName = fullNameInput.value.trim();
+
+        const email = emailInput.value.trim();
+
+        const password = passwordInput.value;
+
+        const confirmPassword = confirmPasswordInput.value;
+
+
+        if (fullName.length < 3) {
+
+            showMessage(
+                "من فضلك أدخل اسمًا صحيحًا.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (password.length < 8) {
+
+            showMessage(
+                "كلمة المرور يجب ألا تقل عن 8 أحرف.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (password !== confirmPassword) {
+
+            showMessage(
+                "كلمتا المرور غير متطابقتين.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        submitBtn.disabled = true;
+
+        submitBtn.textContent = "جارٍ إنشاء الحساب...";
+
+
+        try {
+
+            const { data, error } =
+                await supabaseClient.auth.signUp({
+
+                    email: email,
+
+                    password: password,
+
+                    options: {
+
+                        data: {
+                            full_name: fullName
+                        },
+
+                        emailRedirectTo:
+                            window.location.origin +
+                            window.location.pathname.replace(
+                                "signup.html",
+                                "login.html"
+                            )
+
+                    }
+
+                });
+
+
+            if (error) {
+                throw error;
+            }
+
+
+            if (data.user && !data.session) {
+
+                showMessage(
+                    "تم إنشاء الحساب بنجاح. راجع بريدك الإلكتروني لتأكيد الحساب قبل تسجيل الدخول.",
+                    "success"
+                );
+
+            } else {
+
+                showMessage(
+                    "تم إنشاء حسابك بنجاح. يمكنك الآن تسجيل الدخول.",
+                    "success"
+                );
+
+            }
+
+
+            signupForm.reset();
+
+        }
+
+        catch (error) {
+
+            console.error("Signup Error:", error);
+
+            let errorMessage =
+                "حدث خطأ أثناء إنشاء الحساب. حاول مرة أخرى.";
+
+            if (
+                error.message.toLowerCase().includes("already registered")
+            ) {
+
+                errorMessage =
+                    "هذا البريد الإلكتروني مسجل بالفعل.";
+
+            } else if (
+                error.message.toLowerCase().includes("password")
+            ) {
+
+                errorMessage =
+                    "كلمة المرور لا تستوفي شروط الأمان.";
+
+            } else if (
+                error.message.toLowerCase().includes("invalid email")
+            ) {
+
+                errorMessage =
+                    "البريد الإلكتروني غير صحيح.";
+
+            }
+
+            showMessage(errorMessage, "error");
+
+        }
+
+        finally {
+
+            submitBtn.disabled = false;
+
+            submitBtn.textContent = "إنشاء حساب مجاني";
+
+        }
+
+    });
+
+
+    // =====================================
+    // 7. CURRENT YEAR
+    // =====================================
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+</script>
+
+</body></html>
