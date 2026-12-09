@@ -1,0 +1,1626 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#145c45"><title>المهام اليومية | رِفْقَة</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+    :root {
+        --primary: #145c45;
+        --primary-dark: #0d3d30;
+        --gold: #c5a45e;
+        --background: #f5f8f5;
+        --white: #ffffff;
+        --text: #24352e;
+        --muted: #78877f;
+        --border: #e7ece8;
+        --danger: #b83232;
+        --success: #24763b;
+        --shadow: 0 5px 25px rgba(15, 60, 45, 0.06);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Cairo", sans-serif;
+        background: var(--background);
+        color: var(--text);
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+        font-family: inherit;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .layout {
+        min-height: 100vh;
+        display: flex;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+        width: 250px;
+        background: var(--primary-dark);
+        color: white;
+        padding: 25px 17px;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+    }
+
+    .brand {
+        font-size: 24px;
+        font-weight: 900;
+        text-align: center;
+        padding-bottom: 25px;
+        border-bottom: 1px solid #ffffff20;
+    }
+
+    .brand span {
+        color: var(--gold);
+    }
+
+    .sidebar-title {
+        color: #a9c5b8;
+        font-size: 12px;
+        margin: 25px 10px 12px;
+    }
+
+    .sidebar-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .menu-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border-radius: 10px;
+        color: #d9e8df;
+        font-size: 13px;
+        transition: .3s;
+    }
+
+    .menu-item:hover,
+    .menu-item.active {
+        background: #ffffff1c;
+        color: white;
+    }
+
+    .sidebar-bottom {
+        margin-top: auto;
+        padding-top: 20px;
+        border-top: 1px solid #ffffff20;
+    }
+
+    .home-link {
+        display: block;
+        padding: 10px;
+        color: #d9e8df;
+        font-size: 13px;
+    }
+
+    .logout-btn {
+        width: 100%;
+        border: none;
+        background: #ffffff15;
+        color: white;
+        padding: 12px;
+        border-radius: 9px;
+        font-size: 13px;
+        margin-top: 10px;
+    }
+
+    /* MAIN */
+
+    .main {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .topbar {
+        background: white;
+        padding: 17px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .topbar h2 {
+        font-size: 19px;
+        color: var(--primary-dark);
+    }
+
+    .user-area {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .user-avatar {
+        width: 43px;
+        height: 43px;
+        border-radius: 50%;
+        background: #e8f2eb;
+        color: var(--primary);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .user-info strong {
+        display: block;
+        font-size: 13px;
+        color: var(--primary-dark);
+    }
+
+    .user-info span {
+        color: var(--muted);
+        font-size: 11px;
+    }
+
+    /* CONTENT */
+
+    .content {
+        padding: 30px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .welcome {
+        background: linear-gradient(120deg, #145c45, #0d3d30);
+        color: white;
+        padding: 28px;
+        border-radius: 17px;
+        margin-bottom: 25px;
+    }
+
+    .welcome h1 {
+        font-size: 24px;
+        margin-bottom: 8px;
+    }
+
+    .welcome p {
+        color: #d8e9df;
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    /* STATS */
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid var(--border);
+        padding: 18px;
+        border-radius: 13px;
+        box-shadow: var(--shadow);
+    }
+
+    .stat-card span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+
+    .stat-card strong {
+        font-size: 25px;
+        color: var(--primary);
+    }
+
+    /* FORM */
+
+    .form-panel {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        margin-bottom: 30px;
+    }
+
+    .form-panel h2 {
+        font-size: 17px;
+        color: var(--primary-dark);
+        margin-bottom: 20px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 17px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .form-group.full {
+        grid-column: 1 / -1;
+    }
+
+    label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text);
+    }
+
+    input,
+    textarea,
+    select {
+        width: 100%;
+        border: 1px solid var(--border);
+        background: #fbfdfb;
+        padding: 12px;
+        border-radius: 9px;
+        outline: none;
+        font-size: 13px;
+        color: var(--text);
+        transition: .3s;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px #145c4510;
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 85px;
+    }
+
+    .submit-btn {
+        border: none;
+        background: var(--primary);
+        color: white;
+        padding: 13px 25px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 800;
+        margin-top: 20px;
+        transition: .3s;
+    }
+
+    .submit-btn:hover {
+        background: var(--primary-dark);
+    }
+
+    .submit-btn:disabled {
+        opacity: .6;
+        cursor: wait;
+    }
+
+    .message {
+        padding: 13px;
+        border-radius: 9px;
+        font-size: 12px;
+        line-height: 1.8;
+        margin-top: 15px;
+        display: none;
+        overflow-wrap: anywhere;
+    }
+
+    .message.success {
+        display: block;
+        background: #e9f6ed;
+        color: #24763b;
+        border: 1px solid #c9e8d1;
+    }
+
+    .message.error {
+        display: block;
+        background: #fff0f0;
+        color: #a52b2b;
+        border: 1px solid #f0cccc;
+    }
+
+    /* TASKS */
+
+    .tasks-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 17px;
+    }
+
+    .section-title {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--primary-dark);
+    }
+
+    .refresh-btn {
+        border: 1px solid var(--border);
+        background: white;
+        color: var(--primary);
+        padding: 9px 15px;
+        border-radius: 8px;
+        font-size: 12px;
+    }
+
+    .filter-select {
+        width: auto;
+        min-width: 130px;
+        padding: 8px 12px;
+    }
+
+    .tasks-list {
+        display: grid;
+        gap: 13px;
+    }
+
+    .task-card {
+        background: white;
+        padding: 20px;
+        border-radius: 13px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+    }
+
+    .task-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .task-title {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--primary-dark);
+    }
+
+    .task-plan {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 5px;
+    }
+
+    .badge {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .badge.pending {
+        background: #fff5df;
+        color: #99701c;
+    }
+
+    .badge.completed {
+        background: #e6f5e9;
+        color: var(--success);
+    }
+
+    .badge.skipped {
+        background: #fceaea;
+        color: var(--danger);
+    }
+
+    .task-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0;
+    }
+
+    .detail {
+        background: #f3f7f4;
+        color: var(--muted);
+        padding: 7px 10px;
+        border-radius: 7px;
+        font-size: 11px;
+    }
+
+    .task-notes {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+        margin-top: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .task-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+        padding-top: 13px;
+        border-top: 1px solid var(--border);
+    }
+
+    .action-btn {
+        border: none;
+        padding: 9px 13px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .complete-btn {
+        background: #e6f5e9;
+        color: var(--success);
+    }
+
+    .skip-btn {
+        background: #fff0f0;
+        color: var(--danger);
+    }
+
+    .pending-btn {
+        background: #fff5df;
+        color: #99701c;
+    }
+
+    .empty-state {
+        text-align: center;
+        color: var(--muted);
+        padding: 35px 10px;
+        font-size: 13px;
+        line-height: 2;
+        background: white;
+        border-radius: 13px;
+        border: 1px solid var(--border);
+    }
+
+    .footer {
+        text-align: center;
+        padding: 25px;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .loading {
+        position: fixed;
+        inset: 0;
+        background: var(--background);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        color: var(--primary);
+        font-weight: 800;
+        padding: 20px;
+        text-align: center;
+    }
+
+    @media(max-width: 900px) {
+        .stats-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media(max-width: 700px) {
+        .layout {
+            flex-direction: column;
+        }
+
+        .sidebar {
+            width: 100%;
+            padding: 13px;
+        }
+
+        .brand {
+            padding-bottom: 10px;
+            font-size: 21px;
+        }
+
+        .sidebar-title,
+        .sidebar-bottom {
+            display: none;
+        }
+
+        .sidebar-menu {
+            flex-direction: row;
+            overflow-x: auto;
+            padding-top: 10px;
+        }
+
+        .menu-item {
+            flex-shrink: 0;
+            padding: 9px 12px;
+            font-size: 11px;
+        }
+
+        .topbar {
+            padding: 14px;
+        }
+
+        .topbar h2 {
+            font-size: 15px;
+        }
+
+        .content {
+            padding: 17px;
+        }
+
+        .welcome {
+            padding: 23px 18px;
+        }
+
+        .welcome h1 {
+            font-size: 20px;
+        }
+
+        .form-panel {
+            padding: 18px;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group.full {
+            grid-column: auto;
+        }
+
+        .submit-btn {
+            width: 100%;
+        }
+
+        .stats-grid {
+            gap: 8px;
+        }
+
+        .stat-card {
+            padding: 12px 8px;
+        }
+
+        .stat-card span {
+            font-size: 10px;
+        }
+
+        .stat-card strong {
+            font-size: 21px;
+        }
+
+        .task-card {
+            padding: 15px;
+        }
+    }
+
+    @media(max-width: 380px) {
+        .user-info {
+            display: none;
+        }
+    }
+</style>
+
+</head><body><div class="loading" id="loading">
+    جاري التحقق من حسابك...
+</div>
+
+<div class="layout" id="app" style="display:none;">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            رِفْقَة <span>| RIFQAH</span>
+        </div>
+
+        <p class="sidebar-title">القائمة الرئيسية</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="/urban-fashion-store/student.html" class="menu-item">
+                🏠 الرئيسية
+            </a>
+
+            <a href="/urban-fashion-store/plans.html" class="menu-item">
+                📖 خطط الحفظ
+            </a>
+
+            <a href="/urban-fashion-store/tasks.html" class="menu-item active">
+                🔄 المهام اليومية
+            </a>
+
+            <a href="/urban-fashion-store/daily-log.html" class="menu-item">
+                ✍️ تسجيل إنجازي
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="/urban-fashion-store/index.html" class="home-link">
+                ↩ العودة إلى الموقع
+            </a>
+
+            <button class="logout-btn" id="logoutBtn">
+                تسجيل الخروج
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <h2>المهام اليومية</h2>
+
+            <div class="user-area">
+
+                <div class="user-avatar" id="userAvatar">ط</div>
+
+                <div class="user-info">
+                    <strong id="userName">الطالب</strong>
+                    <span>رحلتك مع القرآن</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="content">
+
+            <section class="welcome">
+
+                <h1>مهامك مع القرآن الكريم 📖</h1>
+
+                <p>
+                    نظّم حفظك ومراجعتك، واجعل لكل يوم هدفًا واضحًا.
+                    خطوة صغيرة كل يوم تصنع إنجازًا كبيرًا.
+                </p>
+
+            </section>
+
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <span>إجمالي المهام</span>
+                    <strong id="totalCount">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>المهام المكتملة</span>
+                    <strong id="completedCount">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>المهام المتبقية</span>
+                    <strong id="remainingCount">0</strong>
+                </div>
+
+            </section>
+
+
+            <section class="form-panel">
+
+                <h2>➕ إضافة مهمة جديدة</h2>
+
+                <form id="taskForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group full">
+
+                            <label for="planId">
+                                اختر خطة الحفظ *
+                            </label>
+
+                            <select id="planId" required>
+                                <option value="">جاري تحميل الخطط...</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="taskType">
+                                نوع المهمة *
+                            </label>
+
+                            <select id="taskType" required>
+
+                                <option value="memorization">حفظ جديد</option>
+                                <option value="revision">مراجعة</option>
+                                <option value="review">مراجعة عامة</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="taskDate">
+                                تاريخ تنفيذ المهمة *
+                            </label>
+
+                            <input
+                                type="date"
+                                id="taskDate"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="surahNumber">
+                                رقم السورة (1 - 114) *
+                            </label>
+
+                            <input
+                                type="number"
+                                id="surahNumber"
+                                min="1"
+                                max="114"
+                                step="1"
+                                placeholder="مثال: 78"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="fromAyah">
+                                من الآية *
+                            </label>
+
+                            <input
+                                type="number"
+                                id="fromAyah"
+                                min="1"
+                                step="1"
+                                placeholder="مثال: 1"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="toAyah">
+                                إلى الآية *
+                            </label>
+
+                            <input
+                                type="number"
+                                id="toAyah"
+                                min="1"
+                                step="1"
+                                placeholder="مثال: 10"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group full">
+
+                            <label for="notes">
+                                ملاحظات إضافية
+                            </label>
+
+                            <textarea
+                                id="notes"
+                                maxlength="1000"
+                                placeholder="اكتب أي ملاحظات تخص المهمة..."
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="submit-btn" id="saveBtn">
+                        إضافة المهمة
+                    </button>
+
+                    <div class="message" id="formMessage"></div>
+
+                </form>
+
+            </section>
+
+
+            <div class="tasks-header">
+
+                <h2 class="section-title">
+                    📚 قائمة مهامك
+                </h2>
+
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+
+                    <select id="filterStatus" class="filter-select">
+
+                        <option value="all">كل المهام</option>
+                        <option value="pending">قيد التنفيذ</option>
+                        <option value="completed">مكتملة</option>
+                        <option value="skipped">متخطاة</option>
+
+                    </select>
+
+                    <button class="refresh-btn" id="refreshBtn">
+                        ↻ تحديث
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <section id="tasksList" class="tasks-list">
+
+                <div class="empty-state">
+                    جاري تحميل المهام...
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <footer class="footer">
+            رِفْقَة | رفقة القرآن.. حفظٌ وإتقانٌ وصحبة.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    // =====================================
+    // 1. SUPABASE CONFIGURATION
+    // =====================================
+
+    const SUPABASE_URL =
+        "https://evhnudqapxuvhlipests.supabase.co";
+
+    const SUPABASE_ANON_KEY =
+        "sb_publishable_-eXUvDdoBqlda9wz0mtNHw_4FIoHzt6";
+
+    const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+
+
+    // =====================================
+    // 2. VARIABLES AND HELPERS
+    // =====================================
+
+    const $ = id => document.getElementById(id);
+
+    let currentUser = null;
+    let userPlans = [];
+    let allTasks = [];
+
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+
+    }
+
+    function getLocalDate() {
+
+        const now = new Date();
+
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+
+    }
+
+    function formatDate(date) {
+
+        if (!date) return "غير محدد";
+
+        const parts = date.split("-");
+
+        if (parts.length !== 3) return "غير محدد";
+
+        const safeDate = new Date(
+            Number(parts[0]),
+            Number(parts[1]) - 1,
+            Number(parts[2])
+        );
+
+        return safeDate.toLocaleDateString("ar-EG");
+
+    }
+
+    function showMessage(type, message) {
+
+        const element = $("formMessage");
+
+        element.className = "message " + type;
+        element.textContent = message;
+
+    }
+
+    function hideMessage() {
+
+        $("formMessage").className = "message";
+        $("formMessage").textContent = "";
+
+    }
+
+
+    // =====================================
+    // 3. AUTHENTICATION
+    // =====================================
+
+    async function checkUser() {
+
+        try {
+
+            const {
+                data: { user },
+                error
+            } = await supabaseClient.auth.getUser();
+
+            if (error || !user) {
+
+                window.location.replace(
+                    "/urban-fashion-store/login.html"
+                );
+
+                return;
+
+            }
+
+            currentUser = user;
+
+            await loadProfile();
+            await loadPlans();
+
+            $("loading").style.display = "none";
+            $("app").style.display = "flex";
+
+            await loadTasks();
+
+        } catch (error) {
+
+            console.error("Authentication Error:", error);
+
+            $("loading").textContent =
+                "حدث خطأ أثناء تحميل الصفحة: " + error.message;
+
+        }
+
+    }
+
+
+    // =====================================
+    // 4. PROFILE
+    // =====================================
+
+    async function loadProfile() {
+
+        const { data, error } = await supabaseClient
+            .from("profiles")
+            .select("full_name")
+            .eq("id", currentUser.id)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        const name =
+            data?.full_name ||
+            currentUser.user_metadata?.full_name ||
+            currentUser.email?.split("@")[0] ||
+            "صاحب القرآن";
+
+        $("userName").textContent = name;
+
+        $("userAvatar").textContent =
+            name.trim().charAt(0) || "ط";
+
+    }
+
+
+    // =====================================
+    // 5. LOAD USER PLANS
+    // =====================================
+
+    async function loadPlans() {
+
+        const { data, error } = await supabaseClient
+            .from("memorization_plans")
+            .select("id, title, status")
+            .eq("user_id", currentUser.id)
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        userPlans = data || [];
+
+        const select = $("planId");
+
+        if (userPlans.length === 0) {
+
+            select.innerHTML = `
+                <option value="">لا توجد خطط حفظ حتى الآن</option>
+            `;
+
+            $("saveBtn").disabled = true;
+
+            return;
+
+        }
+
+        $("saveBtn").disabled = false;
+
+        select.innerHTML = `
+            <option value="">اختر خطة الحفظ</option>
+
+            ${userPlans.map(plan => `
+
+                <option value="${escapeHTML(plan.id)}">
+                    ${escapeHTML(plan.title)}
+                </option>
+
+            `).join("")}
+        `;
+
+    }
+
+
+    // =====================================
+    // 6. CREATE TASK
+    // =====================================
+
+    $("taskForm").addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        hideMessage();
+
+        const planId = $("planId").value;
+        const taskType = $("taskType").value;
+        const taskDate = $("taskDate").value;
+
+        const surahNumber = Number($("surahNumber").value);
+        const fromAyah = Number($("fromAyah").value);
+        const toAyah = Number($("toAyah").value);
+
+        const notes = $("notes").value.trim();
+
+        if (!planId) {
+
+            showMessage("error", "اختر خطة الحفظ أولًا.");
+            return;
+
+        }
+
+        const selectedPlan = userPlans.find(
+            plan => String(plan.id) === String(planId)
+        );
+
+        if (!selectedPlan) {
+
+            showMessage("error", "خطة الحفظ المختارة غير صحيحة.");
+            return;
+
+        }
+
+        if (!["memorization", "revision", "review"].includes(taskType)) {
+
+            showMessage("error", "نوع المهمة غير صحيح.");
+            return;
+
+        }
+
+        if (!taskDate) {
+
+            showMessage("error", "حدد تاريخ تنفيذ المهمة.");
+            return;
+
+        }
+
+        if (
+            !Number.isInteger(surahNumber) ||
+            surahNumber < 1 ||
+            surahNumber > 114
+        ) {
+
+            showMessage(
+                "error",
+                "رقم السورة يجب أن يكون من 1 إلى 114."
+            );
+
+            return;
+
+        }
+
+        if (
+            !Number.isInteger(fromAyah) ||
+            !Number.isInteger(toAyah) ||
+            fromAyah < 1 ||
+            toAyah < fromAyah
+        ) {
+
+            showMessage(
+                "error",
+                "تأكد من صحة أرقام الآيات. يجب أن تكون الآية الأخيرة أكبر من أو تساوي الأولى."
+            );
+
+            return;
+
+        }
+
+        const saveBtn = $("saveBtn");
+
+        saveBtn.disabled = true;
+        saveBtn.textContent = "جارٍ حفظ المهمة...";
+
+        try {
+
+            const { error } = await supabaseClient
+                .from("plan_tasks")
+                .insert({
+
+                    plan_id: planId,
+                    user_id: currentUser.id,
+                    task_date: taskDate,
+                    task_type: taskType,
+                    surah_number: surahNumber,
+                    from_ayah: fromAyah,
+                    to_ayah: toAyah,
+                    status: "pending",
+                    notes: notes || null
+
+                });
+
+            if (error) throw error;
+
+            $("taskForm").reset();
+
+            $("taskDate").value = getLocalDate();
+
+            showMessage(
+                "success",
+                "تمت إضافة المهمة بنجاح إلى خطة الحفظ."
+            );
+
+            await loadTasks();
+
+        } catch (error) {
+
+            console.error("Create Task Error:", error);
+
+            showMessage(
+                "error",
+                "تعذر حفظ المهمة. التفاصيل: " + error.message
+            );
+
+        } finally {
+
+            saveBtn.disabled = userPlans.length === 0;
+            saveBtn.textContent = "إضافة المهمة";
+
+        }
+
+    });
+
+
+    // =====================================
+    // 7. LOAD TASKS
+    // =====================================
+
+    async function loadTasks() {
+
+        $("refreshBtn").disabled = true;
+        $("refreshBtn").textContent = "جارٍ التحديث...";
+
+        $("tasksList").innerHTML = `
+            <div class="empty-state">
+                جاري تحميل المهام...
+            </div>
+        `;
+
+        try {
+
+            const { data, error } = await supabaseClient
+                .from("plan_tasks")
+                .select(`
+                    id,
+                    plan_id,
+                    user_id,
+                    task_date,
+                    task_type,
+                    surah_number,
+                    from_ayah,
+                    to_ayah,
+                    status,
+                    notes,
+                    completed_at,
+                    created_at
+                `)
+                .eq("user_id", currentUser.id)
+                .order("task_date", { ascending: true })
+                .limit(200);
+
+            if (error) throw error;
+
+            allTasks = data || [];
+
+            updateStats();
+            renderTasks();
+
+        } catch (error) {
+
+            console.error("Load Tasks Error:", error);
+
+            $("tasksList").innerHTML = `
+                <div class="empty-state">
+                    تعذر تحميل المهام.
+                    <br>
+                    ${escapeHTML(error.message)}
+                </div>
+            `;
+
+        } finally {
+
+            $("refreshBtn").disabled = false;
+            $("refreshBtn").textContent = "↻ تحديث";
+
+        }
+
+    }
+
+
+    // =====================================
+    // 8. UPDATE STATISTICS
+    // =====================================
+
+    function updateStats() {
+
+        const total = allTasks.length;
+
+        const completed = allTasks.filter(
+            task => task.status === "completed"
+        ).length;
+
+        const remaining = allTasks.filter(
+            task => task.status === "pending"
+        ).length;
+
+        $("totalCount").textContent = total;
+        $("completedCount").textContent = completed;
+        $("remainingCount").textContent = remaining;
+
+    }
+
+
+    // =====================================
+    // 9. RENDER TASKS
+    // =====================================
+
+    function renderTasks() {
+
+        const filter = $("filterStatus").value;
+
+        const filteredTasks = filter === "all"
+            ? allTasks
+            : allTasks.filter(task => task.status === filter);
+
+        if (filteredTasks.length === 0) {
+
+            $("tasksList").innerHTML = `
+                <div class="empty-state">
+                    📖
+                    <br>
+                    لا توجد مهام في هذا القسم حتى الآن.
+                    <br>
+                    أضف مهمتك الأولى من النموذج بالأعلى.
+                </div>
+            `;
+
+            return;
+
+        }
+
+        const taskTypes = {
+            memorization: "حفظ جديد",
+            revision: "مراجعة",
+            review: "مراجعة عامة"
+        };
+
+        const statusNames = {
+            pending: "قيد التنفيذ",
+            completed: "مكتملة",
+            skipped: "متخطاة"
+        };
+
+        const planMap = new Map(
+            userPlans.map(plan => [
+                String(plan.id),
+                plan.title
+            ])
+        );
+
+        $("tasksList").innerHTML = filteredTasks.map(task => {
+
+            const planTitle =
+                planMap.get(String(task.plan_id)) || "خطة الحفظ";
+
+            let actions = "";
+
+            if (task.status === "pending") {
+
+                actions = `
+
+                    <button
+                        class="action-btn complete-btn"
+                        onclick="updateTaskStatus('${escapeHTML(task.id)}','completed')"
+                    >
+                        ✓ إكمال المهمة
+                    </button>
+
+                    <button
+                        class="action-btn skip-btn"
+                        onclick="updateTaskStatus('${escapeHTML(task.id)}','skipped')"
+                    >
+                        ✕ تخطي المهمة
+                    </button>
+
+                `;
+
+            } else {
+
+                actions = `
+
+                    <button
+                        class="action-btn pending-btn"
+                        onclick="updateTaskStatus('${escapeHTML(task.id)}','pending')"
+                    >
+                        ↻ إعادة إلى قيد التنفيذ
+                    </button>
+
+                `;
+
+            }
+
+            return `
+
+                <article class="task-card">
+
+                    <div class="task-top">
+
+                        <div>
+
+                            <div class="task-title">
+                                📖 ${escapeHTML(taskTypes[task.task_type] || task.task_type)}
+                            </div>
+
+                            <div class="task-plan">
+                                الخطة: ${escapeHTML(planTitle)}
+                            </div>
+
+                        </div>
+
+                        <span class="badge ${escapeHTML(task.status)}">
+                            ${escapeHTML(statusNames[task.status] || task.status)}
+                        </span>
+
+                    </div>
+
+
+                    <div class="task-details">
+
+                        <span class="detail">
+                            السورة رقم: ${task.surah_number}
+                        </span>
+
+                        <span class="detail">
+                            من الآية: ${task.from_ayah}
+                        </span>
+
+                        <span class="detail">
+                            إلى الآية: ${task.to_ayah}
+                        </span>
+
+                        <span class="detail">
+                            الموعد: ${formatDate(task.task_date)}
+                        </span>
+
+                    </div>
+
+
+                    ${task.notes ? `
+
+                        <div class="task-notes">
+                            📝 ${escapeHTML(task.notes)}
+                        </div>
+
+                    ` : ""}
+
+
+                    <div class="task-actions">
+                        ${actions}
+                    </div>
+
+                </article>
+
+            `;
+
+        }).join("");
+
+    }
+
+
+    // =====================================
+    // 10. UPDATE TASK STATUS
+    // =====================================
+
+    async function updateTaskStatus(taskId, newStatus) {
+
+        const allowedStatuses = [
+            "pending",
+            "completed",
+            "skipped"
+        ];
+
+        if (!allowedStatuses.includes(newStatus)) return;
+
+        const task = allTasks.find(
+            item => String(item.id) === String(taskId)
+        );
+
+        if (!task) return;
+
+        if (
+            newStatus === "completed" &&
+            !confirm("هل أنجزت هذه المهمة بالفعل؟")
+        ) {
+            return;
+        }
+
+        if (
+            newStatus === "skipped" &&
+            !confirm("هل تريد تسجيل هذه المهمة كمتخطاة؟")
+        ) {
+            return;
+        }
+
+        try {
+
+            const completedAt = newStatus === "completed"
+                ? new Date().toISOString()
+                : null;
+
+            const { error } = await supabaseClient
+                .from("plan_tasks")
+                .update({
+
+                    status: newStatus,
+                    completed_at: completedAt
+
+                })
+                .eq("id", taskId)
+                .eq("user_id", currentUser.id);
+
+            if (error) throw error;
+
+            await loadTasks();
+
+        } catch (error) {
+
+            console.error("Update Task Error:", error);
+
+            alert(
+                "تعذر تحديث حالة المهمة: " + error.message
+            );
+
+        }
+
+    }
+
+
+    // =====================================
+    // 11. FILTER TASKS
+    // =====================================
+
+    $("filterStatus").addEventListener("change", renderTasks);
+
+    $("refreshBtn").addEventListener("click", loadTasks);
+
+
+    // =====================================
+    // 12. LOGOUT
+    // =====================================
+
+    $("logoutBtn").addEventListener("click", async function() {
+
+        if (!confirm("هل تريد تسجيل الخروج؟")) return;
+
+        this.disabled = true;
+        this.textContent = "جارٍ تسجيل الخروج...";
+
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+
+            alert("تعذر تسجيل الخروج. حاول مرة أخرى.");
+
+            this.disabled = false;
+            this.textContent = "تسجيل الخروج";
+
+            return;
+
+        }
+
+        window.location.replace(
+            "/urban-fashion-store/login.html"
+        );
+
+    });
+
+
+    // =====================================
+    // 13. INITIALIZATION
+    // =====================================
+
+    $("taskDate").value = getLocalDate();
+
+    checkUser();
+
+</script>
+
+</body></html>
