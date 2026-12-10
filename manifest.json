@@ -1,0 +1,29 @@
+{
+  "id": "/urban-fashion-store/",
+  "name": "رِفْقَة | رفقة القرآن",
+  "short_name": "رِفْقَة",
+  "description": "منصة رفقة القرآن الكريم للحفظ والمراجعة وإدارة الحلقات القرآنية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/urban-fashion-store/index.html",
+  "scope": "/urban-fashion-store/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8f7f2",
+  "theme_color": "#145c45",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
