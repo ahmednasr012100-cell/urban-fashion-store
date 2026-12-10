@@ -1,0 +1,924 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123c32">
+<title>إدارة المنصة | رِفْقَة</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+:root {
+    --green:#145c45;
+    --green-dark:#103d31;
+    --green-light:#e8f3ed;
+    --gold:#c59a45;
+    --bg:#f5f7f5;
+    --white:#fff;
+    --text:#20352d;
+    --muted:#829087;
+    --border:#e7ece8;
+    --red:#c74444;
+    --blue:#3977b8;
+    --shadow:0 5px 25px rgba(20,60,45,.06);
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+    font-family:'Cairo',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+button {font-family:inherit;cursor:pointer}
+
+.layout {
+    display:flex;
+    min-height:100vh;
+}
+
+.sidebar {
+    width:255px;
+    background:var(--green-dark);
+    color:white;
+    padding:25px 17px;
+    position:fixed;
+    top:0;
+    right:0;
+    bottom:0;
+    z-index:10;
+    display:flex;
+    flex-direction:column;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:5px 10px 30px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.brand-icon {
+    width:45px;
+    height:45px;
+    background:var(--gold);
+    color:white;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    font-size:24px;
+    font-weight:900;
+}
+
+.brand h2 {font-size:21px}
+.brand small {display:block;color:#b9d1c4;font-size:11px}
+
+.side-title {
+    color:#91b5a4;
+    font-size:11px;
+    margin:28px 12px 12px;
+}
+
+.nav-btn {
+    width:100%;
+    border:0;
+    background:transparent;
+    color:#d5e5dc;
+    padding:13px 14px;
+    border-radius:12px;
+    text-align:right;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:13px;
+    margin-bottom:5px;
+    transition:.2s;
+}
+
+.nav-btn:hover,.nav-btn.active {
+    background:rgba(255,255,255,.13);
+    color:white;
+}
+
+.nav-icon {font-size:19px;width:24px;text-align:center}
+
+.sidebar-bottom {margin-top:auto}
+
+.admin-profile {
+    border-top:1px solid rgba(255,255,255,.12);
+    padding:20px 8px 5px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.avatar {
+    width:38px;height:38px;
+    border-radius:50%;
+    background:var(--gold);
+    display:grid;
+    place-items:center;
+    font-weight:900;
+}
+
+.admin-profile strong {font-size:12px;display:block}
+.admin-profile small {font-size:10px;color:#b9d1c4}
+
+.logout {
+    width:100%;
+    border:1px solid rgba(255,255,255,.2);
+    color:white;
+    background:transparent;
+    border-radius:10px;
+    padding:10px;
+    margin-top:15px;
+}
+
+.main {
+    width:calc(100% - 255px);
+    margin-right:255px;
+    padding:30px;
+}
+
+.topbar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:28px;
+}
+
+.topbar h1 {font-size:25px;font-weight:900}
+.topbar p {font-size:12px;color:var(--muted);margin-top:4px}
+
+.refresh-btn {
+    background:white;
+    border:1px solid var(--border);
+    padding:10px 17px;
+    border-radius:11px;
+    color:var(--green);
+    font-weight:700;
+}
+
+.welcome {
+    background:linear-gradient(115deg,#123c32,#247455);
+    border-radius:20px;
+    padding:25px 28px;
+    color:white;
+    margin-bottom:25px;
+    position:relative;
+    overflow:hidden;
+}
+
+.welcome h2 {font-size:20px;margin-bottom:7px}
+.welcome p {font-size:12px;color:#d2e6dc;line-height:2}
+.welcome:after {
+    content:"رِفْقَة";
+    position:absolute;
+    left:25px;
+    bottom:-25px;
+    font-size:75px;
+    font-weight:900;
+    color:rgba(255,255,255,.07);
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:28px;
+}
+
+.stat {
+    background:white;
+    padding:20px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+}
+
+.stat-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:13px;
+}
+
+.stat-icon {
+    width:40px;height:40px;
+    display:grid;place-items:center;
+    border-radius:12px;
+    font-size:20px;
+}
+
+.stat small {color:var(--muted);font-size:11px}
+.stat h3 {font-size:27px;margin-top:5px}
+
+.icon-g {background:#e8f3ed}
+.icon-y {background:#fff5df}
+.icon-b {background:#eaf2fb}
+.icon-r {background:#fcecec}
+
+.tabs {
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+    overflow-x:auto;
+}
+
+.tab {
+    white-space:nowrap;
+    background:white;
+    border:1px solid var(--border);
+    padding:11px 20px;
+    border-radius:12px;
+    font-size:12px;
+    font-weight:700;
+    color:#63746a;
+}
+
+.tab.active {
+    background:var(--green);
+    color:white;
+    border-color:var(--green);
+}
+
+.section {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:17px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+}
+
+.section-head {
+    padding:20px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--border);
+    gap:10px;
+}
+
+.section-head h2 {font-size:16px}
+.section-head p {font-size:11px;color:var(--muted);margin-top:4px}
+
+.count {
+    background:var(--green-light);
+    color:var(--green);
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:800;
+}
+
+.table-wrap {overflow-x:auto}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:750px;
+}
+
+th {
+    background:#fafcfb;
+    color:#819087;
+    font-size:11px;
+    font-weight:700;
+    padding:14px 17px;
+    text-align:right;
+    white-space:nowrap;
+}
+
+td {
+    padding:15px 17px;
+    border-top:1px solid #f0f3f0;
+    font-size:12px;
+    vertical-align:middle;
+}
+
+td strong {font-size:12px}
+.subtext {display:block;color:var(--muted);font-size:10px;margin-top:4px}
+
+.badge {
+    display:inline-block;
+    border-radius:20px;
+    padding:5px 10px;
+    font-size:10px;
+    font-weight:800;
+}
+
+.pending {background:#fff3d9;color:#a97819}
+.approved {background:#e4f5e9;color:#25834c}
+.rejected {background:#fde9e9;color:#bf4545}
+
+.actions {display:flex;gap:6px;white-space:nowrap}
+
+.action-btn {
+    border:0;
+    padding:7px 11px;
+    border-radius:8px;
+    font-size:10px;
+    font-weight:800;
+}
+
+.approve-btn {background:#e6f5eb;color:#25834c}
+.reject-btn {background:#fdeaea;color:#c74444}
+
+.action-btn:disabled {opacity:.5;cursor:not-allowed}
+
+.empty {
+    text-align:center;
+    padding:50px 15px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.empty span {display:block;font-size:35px;margin-bottom:10px}
+
+.loading {
+    text-align:center;
+    padding:35px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.message {
+    display:none;
+    padding:13px 16px;
+    border-radius:10px;
+    margin-bottom:18px;
+    font-size:12px;
+    line-height:1.8;
+}
+
+.message.error {display:block;background:#fdeaea;color:#b33d3d}
+.message.success {display:block;background:#e7f5eb;color:#267849}
+
+.mobile-menu {display:none}
+
+@media(max-width:1000px) {
+    .stats {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        width:260px;
+        transform:translateX(100%);
+        transition:.25s;
+    }
+
+    .sidebar.open {transform:translateX(0)}
+
+    .main {
+        width:100%;
+        margin:0;
+        padding:20px 14px;
+    }
+
+    .mobile-menu {
+        display:block;
+        border:0;
+        background:var(--green);
+        color:white;
+        width:40px;height:40px;
+        border-radius:10px;
+        font-size:20px;
+    }
+
+    .topbar {justify-content:flex-start}
+    .topbar h1 {font-size:19px}
+    .topbar .refresh-btn {margin-right:auto;padding:9px 11px;font-size:11px}
+
+    .welcome {padding:22px 18px}
+    .welcome h2 {font-size:17px}
+    .welcome p {font-size:11px}
+
+    .stats {gap:10px}
+    .stat {padding:14px}
+    .stat h3 {font-size:23px}
+    .stat small {font-size:10px}
+
+    .section-head {padding:16px}
+}
+</style></head><body><div class="layout"><aside class="sidebar" id="sidebar"><div class="brand">
+    <div class="brand-icon">ر</div>
+    <div>
+        <h2>رِفْقَة</h2>
+        <small>إدارة المنصة</small>
+    </div>
+</div>
+
+<div class="side-title">القائمة الرئيسية</div>
+
+<button class="nav-btn active" onclick="showTab('all',this)">
+    <span class="nav-icon">▦</span> نظرة عامة
+</button>
+
+<button class="nav-btn" onclick="showTab('centers',this)">
+    <span class="nav-icon">🏢</span> طلبات المراكز
+</button>
+
+<button class="nav-btn" onclick="showTab('teachers',this)">
+    <span class="nav-icon">👨‍🏫</span> طلبات المعلمين
+</button>
+
+<div class="sidebar-bottom">
+    <div class="admin-profile">
+        <div class="avatar">م</div>
+        <div>
+            <strong id="adminName">مدير المنصة</strong>
+            <small>Platform Admin</small>
+        </div>
+    </div>
+
+    <button class="logout" onclick="logout()">تسجيل الخروج ↗</button>
+</div>
+
+</aside><main class="main"><header class="topbar">
+    <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+
+    <div>
+        <h1>لوحة إدارة رِفْقَة</h1>
+        <p>إدارة طلبات المراكز والمعلمين ومتابعة الاعتمادات.</p>
+    </div>
+
+    <button class="refresh-btn" onclick="loadDashboard()">↻ تحديث البيانات</button>
+</header>
+
+<div id="message" class="message"></div>
+
+<section class="welcome">
+    <h2>مرحبًا بك في لوحة إدارة المنصة 🌿</h2>
+    <p>من هنا يمكنك مراجعة طلبات الانضمام واعتماد المراكز القرآنية والمعلمين.</p>
+</section>
+
+<section class="stats">
+
+    <div class="stat">
+        <div class="stat-top">
+            <small>إجمالي طلبات المراكز</small>
+            <div class="stat-icon icon-g">🏢</div>
+        </div>
+        <h3 id="centerTotal">—</h3>
+    </div>
+
+    <div class="stat">
+        <div class="stat-top">
+            <small>طلبات المراكز المعلقة</small>
+            <div class="stat-icon icon-y">⏳</div>
+        </div>
+        <h3 id="centerPending">—</h3>
+    </div>
+
+    <div class="stat">
+        <div class="stat-top">
+            <small>إجمالي طلبات المعلمين</small>
+            <div class="stat-icon icon-b">👨‍🏫</div>
+        </div>
+        <h3 id="teacherTotal">—</h3>
+    </div>
+
+    <div class="stat">
+        <div class="stat-top">
+            <small>طلبات المعلمين المعلقة</small>
+            <div class="stat-icon icon-r">📋</div>
+        </div>
+        <h3 id="teacherPending">—</h3>
+    </div>
+
+</section>
+
+<div class="tabs">
+    <button class="tab active" onclick="showTab('all',this)">كل الطلبات</button>
+    <button class="tab" onclick="showTab('centers',this)">طلبات المراكز</button>
+    <button class="tab" onclick="showTab('teachers',this)">طلبات المعلمين</button>
+</div>
+
+<section class="section" id="centersSection">
+
+    <div class="section-head">
+        <div>
+            <h2>طلبات تسجيل المراكز</h2>
+            <p>مراجعة بيانات المراكز المقدمة للاعتماد.</p>
+        </div>
+        <span class="count" id="centerCount">0 طلب</span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>اسم المركز</th>
+                    <th>مقدم الطلب</th>
+                    <th>المدينة</th>
+                    <th>رقم التواصل</th>
+                    <th>تاريخ الطلب</th>
+                    <th>الحالة</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+            <tbody id="centersBody">
+                <tr><td colspan="7" class="loading">جارٍ تحميل الطلبات...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<section class="section" id="teachersSection" style="margin-top:22px">
+
+    <div class="section-head">
+        <div>
+            <h2>طلبات اعتماد المعلمين</h2>
+            <p>مراجعة حسابات المستخدمين الراغبين في العمل كمعلمين.</p>
+        </div>
+        <span class="count" id="teacherCount">0 طلب</span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>اسم المعلم</th>
+                    <th>البريد الإلكتروني</th>
+                    <th>تاريخ الطلب</th>
+                    <th>الحالة</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+            <tbody id="teachersBody">
+                <tr><td colspan="5" class="loading">جارٍ تحميل الطلبات...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+</main>
+</div><script>
+const SUPABASE_URL = 'https://evhnudqapxuvhlipests.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_-eXUvDdoBqlda9wz0mtNHw_4FIoHzt6';
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let centerRequests = [];
+let teacherRequests = [];
+let busy = false;
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#039;'
+    })[char]);
+}
+
+function formatDate(value) {
+    if (!value) return '—';
+
+    return new Date(value).toLocaleDateString('ar-EG', {
+        year:'numeric',
+        month:'short',
+        day:'numeric'
+    });
+}
+
+function statusBadge(status) {
+    const labels = {
+        pending:'قيد المراجعة',
+        approved:'تمت الموافقة',
+        rejected:'مرفوض'
+    };
+
+    return `<span class="badge ${escapeHTML(status)}">${labels[status] || 'غير معروف'}</span>`;
+}
+
+function showMessage(text,type='success') {
+    const box = document.getElementById('message');
+
+    box.textContent = text;
+    box.className = 'message ' + type;
+
+    window.scrollTo({top:0,behavior:'smooth'});
+
+    setTimeout(() => {
+        box.className = 'message';
+    },5000);
+}
+
+function showTab(tab,button) {
+    document.querySelectorAll('.tab').forEach(item => item.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(item => item.classList.remove('active'));
+
+    if (button) button.classList.add('active');
+
+    if (tab === 'all') {
+        document.getElementById('centersSection').style.display = 'block';
+        document.getElementById('teachersSection').style.display = 'block';
+    }
+
+    if (tab === 'centers') {
+        document.getElementById('centersSection').style.display = 'block';
+        document.getElementById('teachersSection').style.display = 'none';
+    }
+
+    if (tab === 'teachers') {
+        document.getElementById('centersSection').style.display = 'none';
+        document.getElementById('teachersSection').style.display = 'block';
+    }
+
+    document.getElementById('sidebar').classList.remove('open');
+}
+
+function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+}
+
+async function checkAdmin() {
+    const {data:{user},error} = await db.auth.getUser();
+
+    if (error || !user) {
+        window.location.href = 'login.html';
+        return false;
+    }
+
+    const {data:profile,error:profileError} = await db
+        .from('profiles')
+        .select('full_name,account_type')
+        .eq('id',user.id)
+        .single();
+
+    if (profileError || !profile || profile.account_type !== 'platform_admin') {
+        document.body.innerHTML = `
+            <div style="min-height:100vh;display:grid;place-items:center;padding:20px;font-family:Cairo,sans-serif;text-align:center">
+                <div>
+                    <div style="font-size:55px">🔒</div>
+                    <h2>غير مصرح بالدخول</h2>
+                    <p style="color:#777;margin:12px 0">هذه الصفحة مخصصة لمدير المنصة فقط.</p>
+                    <button onclick="location.href='index.html'" style="padding:12px 22px;background:#145c45;color:white;border:0;border-radius:10px;font-family:inherit">العودة للرئيسية</button>
+                </div>
+            </div>
+        `;
+        return false;
+    }
+
+    document.getElementById('adminName').textContent = profile.full_name || 'مدير المنصة';
+
+    return true;
+}
+
+async function loadDashboard() {
+    if (busy) return;
+
+    busy = true;
+
+    document.getElementById('centersBody').innerHTML =
+        '<tr><td colspan="7" class="loading">جارٍ تحميل الطلبات...</td></tr>';
+
+    document.getElementById('teachersBody').innerHTML =
+        '<tr><td colspan="5" class="loading">جارٍ تحميل الطلبات...</td></tr>';
+
+    try {
+        const [centersResult,teachersResult] = await Promise.all([
+            db.from('center_requests').select('*').order('created_at',{ascending:false}),
+            db.from('teacher_requests').select('*').order('created_at',{ascending:false})
+        ]);
+
+        if (centersResult.error) throw centersResult.error;
+        if (teachersResult.error) throw teachersResult.error;
+
+        centerRequests = centersResult.data || [];
+        teacherRequests = teachersResult.data || [];
+
+        const userIds = [...new Set([
+            ...centerRequests.map(r => r.user_id),
+            ...teacherRequests.map(r => r.user_id)
+        ])];
+
+        let profilesMap = new Map();
+
+        if (userIds.length) {
+            const {data:profiles,error:profilesError} = await db
+                .from('profiles')
+                .select('id,full_name,email,phone')
+                .in('id',userIds);
+
+            if (profilesError) throw profilesError;
+
+            profilesMap = new Map((profiles || []).map(p => [p.id,p]));
+        }
+
+        renderCenters(profilesMap);
+        renderTeachers(profilesMap);
+        updateStats();
+
+    } catch(error) {
+        console.error(error);
+
+        showMessage(
+            'حدث خطأ أثناء تحميل البيانات: ' + (error.message || 'خطأ غير معروف'),
+            'error'
+        );
+
+        document.getElementById('centersBody').innerHTML =
+            '<tr><td colspan="7" class="empty">تعذر تحميل طلبات المراكز.</td></tr>';
+
+        document.getElementById('teachersBody').innerHTML =
+            '<tr><td colspan="5" class="empty">تعذر تحميل طلبات المعلمين.</td></tr>';
+
+    } finally {
+        busy = false;
+    }
+}
+
+function renderCenters(profilesMap) {
+    const body = document.getElementById('centersBody');
+
+    document.getElementById('centerCount').textContent =
+        centerRequests.length + ' طلب';
+
+    if (!centerRequests.length) {
+        body.innerHTML = `
+            <tr><td colspan="7">
+                <div class="empty"><span>🏢</span>لا توجد طلبات مراكز حتى الآن.</div>
+            </td></tr>`;
+        return;
+    }
+
+    body.innerHTML = centerRequests.map(request => {
+        const profile = profilesMap.get(request.user_id) || {};
+        const pending = request.status === 'pending';
+
+        return `
+        <tr>
+            <td>
+                <strong>${escapeHTML(request.center_name)}</strong>
+                <span class="subtext">${escapeHTML(request.description || 'لا يوجد وصف')}</span>
+                <span class="subtext">${escapeHTML(request.address || '')}</span>
+            </td>
+
+            <td>
+                <strong>${escapeHTML(profile.full_name || 'غير متوفر')}</strong>
+                <span class="subtext">${escapeHTML(profile.email || '')}</span>
+            </td>
+
+            <td>${escapeHTML(request.city)}</td>
+
+            <td>${escapeHTML(request.contact_phone)}</td>
+
+            <td>${formatDate(request.created_at)}</td>
+
+            <td>${statusBadge(request.status)}</td>
+
+            <td>
+                <div class="actions">
+                    ${pending ? `
+                        <button class="action-btn approve-btn"
+                            onclick="handleRequest('center','${request.id}','approve')">
+                            موافقة
+                        </button>
+                        <button class="action-btn reject-btn"
+                            onclick="handleRequest('center','${request.id}','reject')">
+                            رفض
+                        </button>
+                    ` : '—'}
+                </div>
+            </td>
+        </tr>`;
+    }).join('');
+}
+
+function renderTeachers(profilesMap) {
+    const body = document.getElementById('teachersBody');
+
+    document.getElementById('teacherCount').textContent =
+        teacherRequests.length + ' طلب';
+
+    if (!teacherRequests.length) {
+        body.innerHTML = `
+            <tr><td colspan="5">
+                <div class="empty"><span>👨‍🏫</span>لا توجد طلبات اعتماد معلمين حتى الآن.</div>
+            </td></tr>`;
+        return;
+    }
+
+    body.innerHTML = teacherRequests.map(request => {
+        const profile = profilesMap.get(request.user_id) || {};
+        const pending = request.status === 'pending';
+
+        return `
+        <tr>
+            <td>
+                <strong>${escapeHTML(profile.full_name || 'غير متوفر')}</strong>
+                <span class="subtext">معرّف الحساب: ${escapeHTML(request.user_id)}</span>
+            </td>
+
+            <td>${escapeHTML(profile.email || 'غير متوفر')}</td>
+
+            <td>${formatDate(request.created_at)}</td>
+
+            <td>${statusBadge(request.status)}</td>
+
+            <td>
+                <div class="actions">
+                    ${pending ? `
+                        <button class="action-btn approve-btn"
+                            onclick="handleRequest('teacher','${request.id}','approve')">
+                            موافقة
+                        </button>
+                        <button class="action-btn reject-btn"
+                            onclick="handleRequest('teacher','${request.id}','reject')">
+                            رفض
+                        </button>
+                    ` : '—'}
+                </div>
+            </td>
+        </tr>`;
+    }).join('');
+}
+
+function updateStats() {
+    document.getElementById('centerTotal').textContent = centerRequests.length;
+
+    document.getElementById('centerPending').textContent =
+        centerRequests.filter(r => r.status === 'pending').length;
+
+    document.getElementById('teacherTotal').textContent = teacherRequests.length;
+
+    document.getElementById('teacherPending').textContent =
+        teacherRequests.filter(r => r.status === 'pending').length;
+}
+
+async function handleRequest(type,id,action) {
+    if (busy) return;
+
+    const actionName = action === 'approve' ? 'الموافقة على' : 'رفض';
+
+    const typeName = type === 'center' ? 'طلب المركز' : 'طلب المعلم';
+
+    const confirmed = confirm(`هل أنت متأكد من ${actionName} ${typeName}؟`);
+
+    if (!confirmed) return;
+
+    busy = true;
+
+    try {
+        const functionName =
+            type === 'center'
+                ? (action === 'approve' ? 'approve_center_request' : 'reject_center_request')
+                : (action === 'approve' ? 'approve_teacher_request' : 'reject_teacher_request');
+
+        const {data,error} = await db.rpc(functionName,{
+            p_request_id:id
+        });
+
+        if (error) throw error;
+
+        if (data && data.success === false) {
+            throw new Error(data.message || 'تعذر تنفيذ الإجراء');
+        }
+
+        showMessage(
+            data?.message || 'تم تنفيذ الإجراء بنجاح.',
+            'success'
+        );
+
+        busy = false;
+        await loadDashboard();
+
+    } catch(error) {
+        console.error(error);
+
+        showMessage(
+            error.message || 'حدث خطأ أثناء تنفيذ الإجراء.',
+            'error'
+        );
+
+    } finally {
+        busy = false;
+    }
+}
+
+async function logout() {
+    const confirmed = confirm('هل تريد تسجيل الخروج؟');
+
+    if (!confirmed) return;
+
+    await db.auth.signOut();
+    window.location.href = 'login.html';
+}
+
+async function startApp() {
+    const isAdmin = await checkAdmin();
+
+    if (isAdmin) {
+        await loadDashboard();
+    }
+}
+
+startApp();
+</script></body>
+</html>
