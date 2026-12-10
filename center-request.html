@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#145c45">
+<title>طلب إنشاء مركز | رِفْقَة</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+    --primary:#145c45;
+    --dark:#0d3d30;
+    --gold:#c5a45e;
+    --bg:#f8faf6;
+    --text:#24352e;
+    --muted:#718078;
+    --border:#e7ece8;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family:"Cairo",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+}
+
+.header {
+    background:white;
+    padding:17px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid var(--border);
+}
+
+.logo {
+    color:var(--primary);
+    font-size:23px;
+    font-weight:900;
+    text-decoration:none;
+}
+
+.logo span {
+    color:var(--gold);
+}
+
+.back {
+    color:var(--primary);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+}
+
+main {
+    padding:40px 15px;
+    display:flex;
+    justify-content:center;
+}
+
+.container {
+    width:100%;
+    max-width:650px;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    border:1px solid var(--border);
+    box-shadow:0 10px 35px rgba(15,60,45,.06);
+}
+
+.heading {
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.icon {
+    width:70px;
+    height:70px;
+    margin:0 auto 15px;
+    border-radius:20px;
+    background:#edf5ef;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+}
+
+.heading h1 {
+    color:var(--dark);
+    font-size:25px;
+    font-weight:900;
+}
+
+.heading p {
+    color:var(--muted);
+    font-size:13px;
+    margin-top:8px;
+    line-height:1.9;
+}
+
+.info {
+    background:#f1f7f3;
+    color:var(--dark);
+    border:1px solid #dcebe1;
+    padding:14px;
+    border-radius:11px;
+    font-size:12px;
+    line-height:2;
+    margin-bottom:22px;
+}
+
+.form-group {
+    margin-bottom:18px;
+}
+
+label {
+    display:block;
+    font-size:13px;
+    font-weight:800;
+    margin-bottom:8px;
+}
+
+input, textarea {
+    width:100%;
+    padding:13px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    outline:none;
+    font-family:inherit;
+    font-size:14px;
+    background:#fcfdfb;
+}
+
+input:focus, textarea:focus {
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(20,92,69,.08);
+}
+
+textarea {
+    resize:vertical;
+    min-height:100px;
+}
+
+button {
+    width:100%;
+    height:52px;
+    background:var(--primary);
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+button:hover {
+    background:var(--dark);
+}
+
+button:disabled {
+    opacity:.6;
+    cursor:not-allowed;
+}
+
+.message {
+    display:none;
+    padding:13px;
+    margin-bottom:18px;
+    border-radius:10px;
+    font-size:13px;
+    line-height:1.9;
+}
+
+.error {
+    display:block;
+    color:#b42318;
+    background:#fff0f0;
+    border:1px solid #ffd5d5;
+}
+
+.success {
+    display:block;
+    color:#146c43;
+    background:#effaf3;
+    border:1px solid #ccebd6;
+}
+
+.status-box {
+    display:none;
+    padding:18px;
+    margin-top:20px;
+    background:#f8faf6;
+    border:1px solid var(--border);
+    border-radius:12px;
+    text-align:center;
+    line-height:2;
+    font-size:13px;
+}
+
+footer {
+    text-align:center;
+    padding:20px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+@media(max-width:500px) {
+    .container {
+        padding:25px 18px;
+    }
+
+    .heading h1 {
+        font-size:22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="/urban-fashion-store/index.html" class="logo">
+        رِفْقَة <span>| RIFQAH</span>
+    </a>
+
+    <a href="/urban-fashion-store/index.html" class="back">
+        العودة للرئيسية ←
+    </a>
+</header>
+
+<main>
+<div class="container">
+
+    <div class="heading">
+        <div class="icon">🕌</div>
+        <h1>انضم إلى مراكز رِفْقَة</h1>
+        <p>قدّم طلب تسجيل مركزك القرآني، وسنراجع بياناتك قبل تفعيل حساب إدارة المركز.</p>
+    </div>
+
+    <div class="info">
+        📌 بعد إرسال الطلب، ستتم مراجعته من إدارة منصة رِفْقَة.
+        لن تحصل على صلاحيات مدير المركز إلا بعد الموافقة.
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <form id="requestForm">
+
+        <div class="form-group">
+            <label for="centerName">اسم المركز القرآني *</label>
+            <input id="centerName" type="text"
+                placeholder="مثال: مركز نور القرآن"
+                required minlength="3">
+        </div>
+
+        <div class="form-group">
+            <label for="city">المحافظة / المدينة *</label>
+            <input id="city" type="text"
+                placeholder="مثال: الإسكندرية"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="address">عنوان المركز</label>
+            <input id="address" type="text"
+                placeholder="المنطقة والشارع">
+        </div>
+
+        <div class="form-group">
+            <label for="phone">رقم هاتف للتواصل *</label>
+            <input id="phone" type="tel"
+                placeholder="01xxxxxxxxx"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="description">نبذة عن المركز</label>
+            <textarea id="description"
+                placeholder="اكتب نبذة مختصرة عن المركز وأنشطته..."></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn">
+            إرسال طلب الانضمام
+        </button>
+
+    </form>
+
+    <div id="statusBox" class="status-box"></div>
+
+</div>
+</main>
+
+<footer>
+    جميع الحقوق محفوظة © <span id="year"></span> رِفْقَة | RIFQAH
+</footer>
+
+<script>
+const SUPABASE_URL =
+    "https://evhnudqapxuvhlipests.supabase.co";
+
+const SUPABASE_ANON_KEY =
+    "sb_publishable_-eXUvDdoBqlda9wz0mtNHw_4FIoHzt6";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+const form = document.getElementById("requestForm");
+const message = document.getElementById("message");
+const statusBox = document.getElementById("statusBox");
+const submitBtn = document.getElementById("submitBtn");
+
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = "message " + type;
+}
+
+async function initializePage() {
+
+    const { data: { session }, error } =
+        await supabaseClient.auth.getSession();
+
+    if (error) {
+        showMessage("تعذر التحقق من تسجيل الدخول.", "error");
+        form.style.display = "none";
+        return;
+    }
+
+    if (!session) {
+        showMessage(
+            "يجب تسجيل الدخول أولاً حتى تتمكن من تقديم طلب إنشاء مركز.",
+            "error"
+        );
+
+        form.style.display = "none";
+
+        statusBox.style.display = "block";
+        statusBox.innerHTML =
+            '<a href="/urban-fashion-store/login.html" style="color:#145c45;font-weight:800">اضغط هنا لتسجيل الدخول</a>';
+
+        return;
+    }
+
+    // التأكد من وجود ملف المستخدم
+    const { data: profile, error: profileError } =
+        await supabaseClient
+            .from("profiles")
+            .select("id, account_type")
+            .eq("id", session.user.id)
+            .maybeSingle();
+
+    if (profileError || !profile) {
+        showMessage(
+            "تعذر العثور على بيانات حسابك. يرجى تسجيل الدخول مرة أخرى.",
+            "error"
+        );
+        form.style.display = "none";
+        return;
+    }
+
+    if (profile.account_type === "center_admin") {
+        showMessage(
+            "حسابك يمتلك بالفعل صلاحيات مدير مركز.",
+            "success"
+        );
+        form.style.display = "none";
+        return;
+    }
+
+    // فحص الطلب السابق
+    const { data: requests, error: requestError } =
+        await supabaseClient
+            .from("center_requests")
+            .select("id, status, center_name, created_at")
+            .eq("user_id", session.user.id)
+            .order("created_at", { ascending: false })
+            .limit(1);
+
+    if (requestError) {
+        console.error(requestError);
+        showMessage(
+            "تعذر التحقق من طلباتك السابقة. حاول مرة أخرى.",
+            "error"
+        );
+        form.style.display = "none";
+        return;
+    }
+
+    if (requests && requests.length > 0) {
+
+        const request = requests[0];
+
+        if (request.status === "pending") {
+            form.style.display = "none";
+            statusBox.style.display = "block";
+            statusBox.textContent =
+                "لديك طلب قيد المراجعة للمركز: " +
+                request.center_name +
+                ". يرجى انتظار رد إدارة رِفْقَة.";
+            return;
+        }
+
+        if (request.status === "approved") {
+            form.style.display = "none";
+            statusBox.style.display = "block";
+            statusBox.textContent =
+                "تمت الموافقة على طلبك السابق. إذا لم تظهر لك لوحة المركز، يرجى التواصل مع الإدارة.";
+            return;
+        }
+    }
+
+}
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const centerName =
+        document.getElementById("centerName").value.trim();
+
+    const city =
+        document.getElementById("city").value.trim();
+
+    const address =
+        document.getElementById("address").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const description =
+        document.getElementById("description").value.trim();
+
+    if (centerName.length < 3 || !city || !phone) {
+        showMessage("يرجى استكمال البيانات المطلوبة.", "error");
+        return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "جارٍ إرسال الطلب...";
+
+    try {
+
+        const { data: { session }, error: sessionError } =
+            await supabaseClient.auth.getSession();
+
+        if (sessionError || !session) {
+            throw new Error("انتهت جلسة تسجيل الدخول. سجل الدخول مرة أخرى.");
+        }
+
+        const { error } = await supabaseClient
+            .from("center_requests")
+            .insert({
+                user_id: session.user.id,
+                center_name: centerName,
+                city: city,
+                address: address || null,
+                contact_phone: phone,
+                description: description || null
+            });
+
+        if (error) {
+            if (
+                error.code === "23505" ||
+                (error.message || "").toLowerCase().includes("duplicate")
+            ) {
+                throw new Error(
+                    "لديك طلب سابق قيد المراجعة بالفعل."
+                );
+            }
+
+            throw error;
+        }
+
+        form.style.display = "none";
+        statusBox.style.display = "block";
+        statusBox.textContent =
+            "تم إرسال طلب مركزك بنجاح. ستتم مراجعته من إدارة رِفْقَة، ويمكنك متابعة حالة الطلب لاحقًا.";
+
+        showMessage("تم إرسال الطلب بنجاح.", "success");
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            error.message || "حدث خطأ أثناء إرسال الطلب.",
+            "error"
+        );
+
+    } finally {
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "إرسال طلب الانضمام";
+
+    }
+
+});
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+initializePage();
+</script>
+
+</body>
+</html>
