@@ -1,0 +1,720 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#145c45">
+<title>لوحة الطالب | رِفْقَة</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+:root {
+    --primary:#145c45;
+    --primary-dark:#0d3d30;
+    --secondary:#c5a45e;
+    --background:#f5f8f5;
+    --white:#fff;
+    --text:#24352e;
+    --muted:#78877f;
+    --border:#e7ece8;
+    --shadow:0 5px 25px rgba(15,60,45,.06);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Cairo",sans-serif;background:var(--background);color:var(--text)}
+button,a{font-family:inherit}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+.layout{min-height:100vh;display:flex}
+.sidebar{width:250px;background:var(--primary-dark);color:white;padding:25px 17px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{font-size:24px;font-weight:900;text-align:center;padding-bottom:25px;border-bottom:1px solid #ffffff20}
+.brand span{color:var(--secondary)}
+.sidebar-title{color:#a9c5b8;font-size:12px;margin:25px 10px 12px}
+.sidebar-menu{display:flex;flex-direction:column;gap:7px}
+.menu-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;color:#d9e8df;font-size:13px;transition:.3s}
+.menu-item:hover,.menu-item.active{background:#ffffff1c;color:white}
+.menu-item.action-link{background:#c5a45e;color:#0d3d30;font-weight:800}
+.menu-item.action-link:hover{background:#e0c47f}
+.menu-item.circles-link{background:#ffffff12;border:1px solid #c5a45e80;color:#f0dcae;font-weight:800}
+.menu-item.circles-link:hover{background:#ffffff25}
+.sidebar-bottom{margin-top:auto;padding-top:20px;border-top:1px solid #ffffff20}
+.home-link{display:block;padding:10px;color:#d9e8df;font-size:13px}
+.logout-btn{width:100%;border:none;background:#ffffff15;color:white;padding:12px;border-radius:9px;font-size:13px;margin-top:10px}
+.logout-btn:hover{background:#ffffff28}
+.main{flex:1;min-width:0}
+.topbar{background:white;padding:17px 30px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.topbar h2{font-size:19px;color:var(--primary-dark)}
+.user-area{display:flex;align-items:center;gap:12px}
+.user-avatar{width:43px;height:43px;border-radius:50%;background:#e8f2eb;color:var(--primary);display:flex;justify-content:center;align-items:center;font-size:20px;font-weight:800}
+.user-info strong{display:block;font-size:13px;color:var(--primary-dark)}
+.user-info span{color:var(--muted);font-size:11px}
+.content{padding:30px;max-width:1400px;margin:auto}
+.welcome{background:linear-gradient(120deg,#145c45,#0d3d30);color:white;padding:32px;border-radius:17px;margin-bottom:28px;position:relative;overflow:hidden}
+.welcome::after{content:"۞";position:absolute;left:20px;top:-50px;font-size:190px;color:#ffffff0c;pointer-events:none}
+.welcome h1{font-size:24px;margin-bottom:8px;position:relative;z-index:1}
+.welcome p{color:#d8e9df;font-size:13px;position:relative;z-index:1}
+.welcome-quote{font-family:"Amiri",serif;font-size:23px;margin-top:18px;color:#f0dcae;position:relative;z-index:1}
+.daily-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;z-index:2;margin-top:20px;background:var(--secondary);color:var(--primary-dark);padding:12px 22px;border-radius:10px;font-weight:800;font-size:13px;transition:.3s}
+.daily-action:hover{background:#e0c47f;transform:translateY(-2px)}
+.section-title{font-size:18px;font-weight:800;color:var(--primary-dark);margin-bottom:16px;margin-top:27px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.stat-card{background:white;padding:20px;border-radius:13px;border:1px solid var(--border);box-shadow:var(--shadow);transition:.3s;min-width:0}
+.stat-card:hover{transform:translateY(-3px)}
+.stat-icon{width:42px;height:42px;border-radius:11px;background:#edf5ef;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:12px}
+.stat-card h3{font-size:12px;color:var(--muted);font-weight:600}
+.stat-card p{font-size:23px;font-weight:900;color:var(--primary);margin-top:4px}
+.stat-card small{color:var(--muted);font-size:10px}
+.panels-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:white;border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow);min-width:0}
+.panel h3{font-size:15px;color:var(--primary-dark);margin-bottom:18px}
+.list-item{padding:13px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.list-item:last-child{border-bottom:none}
+.item-title{font-size:13px;font-weight:700;color:var(--text)}
+.item-description{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.8;overflow-wrap:anywhere}
+.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf5ef;color:var(--primary);font-size:10px;white-space:nowrap}
+.empty-state{text-align:center;color:var(--muted);padding:22px 8px;font-size:12px;line-height:2}
+.notification-dot{width:8px;height:8px;display:inline-block;background:var(--secondary);border-radius:50%;margin-left:5px}
+.notice{padding:12px;background:#fff9eb;border:1px solid #f1e4c5;border-radius:10px;color:#856b35;font-size:12px;line-height:1.9;margin-top:20px}
+.refresh-btn{border:1px solid var(--border);background:white;color:var(--primary);padding:9px 15px;border-radius:8px;font-size:12px;transition:.3s}
+.refresh-btn:hover{background:#edf5ef}
+.refresh-btn:disabled{opacity:.6;cursor:wait}
+.footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+.loading{position:fixed;inset:0;background:var(--background);display:flex;align-items:center;justify-content:center;z-index:1000;color:var(--primary);font-weight:800;padding:20px;text-align:center}
+.circles-banner{background:linear-gradient(120deg,#fffdf6,#f5eedc);border:1px solid #eadbb8;border-radius:15px;padding:22px;margin:25px 0;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.circles-banner h3{color:var(--primary-dark);font-size:16px;margin-bottom:6px}
+.circles-banner p{color:#756746;font-size:12px;line-height:1.9}
+.circles-button{display:inline-flex;align-items:center;justify-content:center;background:var(--primary);color:white;padding:11px 20px;border-radius:9px;font-size:12px;font-weight:800;white-space:nowrap;transition:.3s}
+.circles-button:hover{background:var(--primary-dark);transform:translateY(-2px)}
+.progress-panel{background:white;border:1px solid var(--border);border-radius:14px;padding:22px;margin-top:18px;box-shadow:var(--shadow)}
+.progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.progress-head h3{font-size:15px;color:var(--primary-dark)}
+.progress-number{font-size:20px;color:var(--primary);font-weight:900}
+.progress-track{height:13px;background:#edf1ed;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#145c45,#c5a45e);border-radius:20px;transition:width .6s}
+.progress-caption{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.8}
+.panel-link{font-size:11px;color:var(--primary);font-weight:800}
+.panel-link:hover{text-decoration:underline}
+@media(max-width:1050px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+.layout{flex-direction:column}
+.sidebar{width:100%;padding:13px}
+.brand{padding-bottom:10px;font-size:21px}
+.sidebar-title,.sidebar-bottom{display:none}
+.sidebar-menu{flex-direction:row;overflow-x:auto;padding-top:10px;scrollbar-width:thin}
+.menu-item{flex-shrink:0;padding:9px 12px;font-size:11px}
+.topbar{padding:14px}
+.topbar h2{font-size:15px}
+.content{padding:17px}
+.welcome{padding:23px 18px}
+.welcome h1{font-size:20px}
+.welcome-quote{font-size:20px}
+.stats-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+.stat-card{padding:15px}
+.stat-card p{font-size:20px}
+.panels-grid{grid-template-columns:1fr}
+.panel{padding:17px}
+.daily-action,.circles-button{width:100%}
+.circles-banner{padding:18px}
+}
+@media(max-width:380px){.user-info{display:none}.stats-grid{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="loading" id="loading">جاري التحقق من حسابك وتحميل بياناتك...</div><div class="layout" id="app" style="display:none;"><aside class="sidebar">
+    <div class="brand">رِفْقَة <span>| RIFQAH</span></div>
+    <p class="sidebar-title">القائمة الرئيسية</p><nav class="sidebar-menu">
+    <a href="/urban-fashion-store/student.html" class="menu-item active">🏠 الرئيسية</a>
+    <a href="/urban-fashion-store/circles.html" class="menu-item circles-link">🕌 استكشف الحلقات</a>
+    <a href="/urban-fashion-store/plans.html" class="menu-item">📖 خطط الحفظ</a>
+    <a href="/urban-fashion-store/tasks.html" class="menu-item">🔄 المهام اليومية</a>
+    <a href="/urban-fashion-store/daily-log.html" class="menu-item action-link">✍️ تسجيل إنجازي</a>
+    <a href="/urban-fashion-store/notifications.html" class="menu-item">🔔 الإشعارات</a>
+</nav>
+
+<div class="sidebar-bottom">
+    <a href="/urban-fashion-store/index.html" class="home-link">↩ العودة إلى الموقع</a>
+    <button class="logout-btn" id="logoutBtn">تسجيل الخروج</button>
+</div>
+
+</aside><main class="main"><header class="topbar">
+    <h2>لوحة الطالب</h2>
+    <div class="user-area">
+        <div class="user-avatar" id="userAvatar">ط</div>
+        <div class="user-info">
+            <strong id="userName">الطالب</strong>
+            <span>طالب حفظ القرآن</span>
+        </div>
+    </div>
+</header><div class="content"><section class="welcome">
+    <h1>أهلًا بك، <span id="welcomeName">يا صاحب القرآن</span></h1>
+    <p>ابدأ يومك مع كتاب الله، واجعل لك وردًا لا تتركه.</p>
+    <div class="welcome-quote">خيركم من تعلم القرآن وعلمه</div>
+    <a href="/urban-fashion-store/daily-log.html" class="daily-action">✍️ سجّل إنجازك اليومي</a>
+</section><section class="circles-banner">
+    <div>
+        <h3>🕌 انضم إلى رفقة أهل القرآن</h3>
+        <p>استكشف الحلقات القرآنية المتاحة، وتعرّف على الحلقات المناسبة لك، وأرسل طلب انضمام للمعلم.</p>
+    </div>
+    <a href="/urban-fashion-store/circles.html" class="circles-button">استكشف الحلقات ←</a>
+</section><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+    <h2 class="section-title" style="margin-top:0;">ملخص رحلتك</h2>
+    <button class="refresh-btn" id="refreshBtn">↻ تحديث البيانات</button>
+</div><section class="stats-grid"><div class="stat-card">
+    <div class="stat-icon">📖</div>
+    <h3>آيات الحفظ</h3>
+    <p id="memorizationCount">—</p>
+    <small>إجمالي الآيات المسجلة</small>
+</div>
+
+<div class="stat-card">
+    <div class="stat-icon">🔄</div>
+    <h3>آيات المراجعة</h3>
+    <p id="revisionCount">—</p>
+    <small>إجمالي الآيات المسجلة</small>
+</div>
+
+<div class="stat-card">
+    <div class="stat-icon">📚</div>
+    <h3>خطط الحفظ</h3>
+    <p id="plansCount">—</p>
+    <small>الخطط المحملة</small>
+</div>
+
+<div class="stat-card">
+    <div class="stat-icon">📝</div>
+    <h3>سجلات المراجعة</h3>
+    <p id="revisionLogsCount">—</p>
+    <small>عمليات المراجعة المسجلة</small>
+</div>
+
+<div class="stat-card">
+    <div class="stat-icon">🎧</div>
+    <h3>التسميع الذاتي</h3>
+    <p id="selfRecitationCount">—</p>
+    <small>جلسات التسميع المسجلة</small>
+</div>
+
+<div class="stat-card">
+    <div class="stat-icon">👨‍🏫</div>
+    <h3>جلسات المعلم</h3>
+    <p id="teacherRecitationCount">—</p>
+    <small>جلسات التسميع مع المعلم</small>
+</div>
+
+<div class="stat-card">
+    <div class="stat-icon">✅</div>
+    <h3>المهام المكتملة</h3>
+    <p id="completedTasksCount">—</p>
+    <small>مهام أنجزتها</small>
+</div>
+
+<div class="stat-card">
+    <div class="stat-icon">🔔</div>
+    <h3>إشعارات جديدة</h3>
+    <p id="unreadNotificationsCount">—</p>
+    <small>إشعارات لم تقرأها بعد</small>
+</div>
+
+</section><section class="progress-panel">
+    <div class="progress-head">
+        <h3>🌱 تقدمك في إنجاز المهام</h3>
+        <span class="progress-number" id="progressPercentage">0٪</span>
+    </div>
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+    <p class="progress-caption" id="progressCaption">جاري حساب تقدمك...</p>
+</section><div class="panels-grid" style="margin-top:18px;"><section class="panel">
+    <h3>📖 خطط الحفظ الخاصة بك</h3>
+    <div id="plansList"><div class="empty-state">جاري تحميل الخطط...</div></div>
+    <a class="panel-link" href="/urban-fashion-store/plans.html">عرض جميع الخطط ←</a>
+</section>
+
+<section class="panel">
+    <h3>📅 المهام القادمة</h3>
+    <div id="tasksList"><div class="empty-state">جاري تحميل المهام...</div></div>
+    <a class="panel-link" href="/urban-fashion-store/tasks.html">عرض جميع المهام ←</a>
+</section>
+
+<section class="panel">
+    <h3>🎧 آخر جلسات التسميع الذاتي</h3>
+    <div id="selfRecitationList"><div class="empty-state">جاري التحميل...</div></div>
+    <a class="panel-link" href="/urban-fashion-store/recitation.html">فتح التسميع الذاتي ←</a>
+</section>
+
+<section class="panel">
+    <h3>👨‍🏫 آخر جلسات التسميع مع المعلم</h3>
+    <div id="teacherRecitationList"><div class="empty-state">جاري التحميل...</div></div>
+    <a class="panel-link" href="/urban-fashion-store/teacher-recitation.html">صفحة جلسات التسميع ←</a>
+</section>
+
+<section class="panel">
+    <h3>🔔 آخر الإشعارات</h3>
+    <div id="notificationsList"><div class="empty-state">جاري تحميل الإشعارات...</div></div>
+    <a class="panel-link" href="/urban-fashion-store/notifications.html">عرض جميع الإشعارات ←</a>
+</section>
+
+<section class="panel">
+    <h3>🌱 رسالتنا لك</h3>
+    <p style="font-size:13px;line-height:2;color:var(--muted);">
+        رحلة حفظ القرآن تحتاج إلى الصبر والاستمرار. لا تستعجل الثمرة،
+        واجعل لك وردًا يوميًا تحافظ عليه، ولو كان قليلًا.
+    </p>
+    <div class="notice">الاستمرار على القليل خير من الانقطاع عن الكثير.</div>
+</section>
+
+</div><div id="pageMessage" class="notice" style="display:none;"></div></div><footer class="footer">رِفْقَة | رفقة القرآن.. حفظٌ وإتقانٌ وصحبة.</footer>
+</main>
+</div><script>
+const SUPABASE_URL = "https://evhnudqapxuvhlipests.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_-eXUvDdoBqlda9wz0mtNHw_4FIoHzt6";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+const numberFormat = number =>
+    new Intl.NumberFormat("ar-EG").format(number || 0);
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+function formatDate(date) {
+    if (!date) return "غير محدد";
+    const parsedDate = new Date(date);
+    if (Number.isNaN(parsedDate.getTime())) return "غير محدد";
+
+    return parsedDate.toLocaleDateString("ar-EG", {
+        year:"numeric",
+        month:"long",
+        day:"numeric"
+    });
+}
+
+function getLocalDate() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth()+1).padStart(2,"0");
+    const day = String(now.getDate()).padStart(2,"0");
+    return `${year}-${month}-${day}`;
+}
+
+function showPageMessage(message) {
+    $("pageMessage").textContent = message;
+    $("pageMessage").style.display = "block";
+}
+
+function hidePageMessage() {
+    $("pageMessage").style.display = "none";
+}
+
+let currentUser = null;
+let isLoadingDashboard = false;
+
+async function checkUser() {
+    try {
+        const {
+            data:{user},
+            error
+        } = await supabaseClient.auth.getUser();
+
+        if (error || !user) {
+            window.location.replace("/urban-fashion-store/login.html");
+            return;
+        }
+
+        currentUser = user;
+
+        $("loading").style.display = "none";
+        $("app").style.display = "flex";
+
+        await loadDashboard();
+
+    } catch(error) {
+        console.error("Authentication Error:",error);
+        $("loading").textContent =
+            "حدث خطأ أثناء التحقق من الحساب. أعد تحميل الصفحة.";
+    }
+}
+
+async function loadDashboard() {
+    if (!currentUser || isLoadingDashboard) return;
+
+    isLoadingDashboard = true;
+    hidePageMessage();
+
+    $("refreshBtn").disabled = true;
+    $("refreshBtn").textContent = "جارٍ التحديث...";
+
+    const jobs = [
+        loadProfile(),
+        loadDailyLogs(),
+        loadPlans(),
+        loadTasks(),
+        loadRevisionLogs(),
+        loadNotifications(),
+        loadSelfRecitations(),
+        loadTeacherRecitations(),
+        loadTaskProgress()
+    ];
+
+    try {
+        const results = await Promise.allSettled(jobs);
+        const failed = results.filter(result => result.status === "rejected");
+
+        if (failed.length) {
+            console.error("Dashboard partial errors:",failed);
+            showPageMessage(
+                "تم تحميل البيانات المتاحة، لكن تعذر تحميل بعض الإحصائيات. راجع اتصال الإنترنت أو صلاحيات قاعدة البيانات."
+            );
+        }
+    } finally {
+        isLoadingDashboard = false;
+        $("refreshBtn").disabled = false;
+        $("refreshBtn").textContent = "↻ تحديث البيانات";
+    }
+}
+
+async function loadProfile() {
+    const {data,error} = await supabaseClient
+        .from("profiles")
+        .select("full_name,email,account_type")
+        .eq("id",currentUser.id)
+        .maybeSingle();
+
+    if (error) throw error;
+
+    const name =
+        data?.full_name ||
+        currentUser.user_metadata?.full_name ||
+        currentUser.email?.split("@")[0] ||
+        "صاحب القرآن";
+
+    $("userName").textContent = name;
+    $("welcomeName").textContent = name;
+    $("userAvatar").textContent = name.trim().charAt(0) || "ط";
+}
+
+async function loadDailyLogs() {
+    const {data,error} = await supabaseClient
+        .from("daily_logs")
+        .select("memorization_ayahs,revision_ayahs")
+        .eq("user_id",currentUser.id)
+        .limit(1000);
+
+    if (error) throw error;
+
+    const logs = data || [];
+
+    const memorizationTotal = logs.reduce(
+        (sum,item)=>sum+Number(item.memorization_ayahs || 0),0
+    );
+
+    const revisionTotal = logs.reduce(
+        (sum,item)=>sum+Number(item.revision_ayahs || 0),0
+    );
+
+    $("memorizationCount").textContent = numberFormat(memorizationTotal);
+    $("revisionCount").textContent = numberFormat(revisionTotal);
+}
+
+async function loadPlans() {
+    const {data,error} = await supabaseClient
+        .from("memorization_plans")
+        .select("id,title,description,start_date,end_date,status")
+        .eq("user_id",currentUser.id)
+        .order("created_at",{ascending:false})
+        .limit(10);
+
+    if (error) throw error;
+
+    const plans = data || [];
+    $("plansCount").textContent = numberFormat(plans.length);
+
+    if (!plans.length) {
+        $("plansList").innerHTML =
+            '<div class="empty-state">لم تقم بإنشاء خطة حفظ حتى الآن.</div>';
+        return;
+    }
+
+    $("plansList").innerHTML = plans.map(plan=>`
+        <div class="list-item">
+            <div>
+                <div class="item-title">${escapeHTML(plan.title || "خطة حفظ")}</div>
+                <div class="item-description">${escapeHTML(plan.description || "لا يوجد وصف")}</div>
+                <div class="item-description">
+                    من ${formatDate(plan.start_date)} إلى ${formatDate(plan.end_date)}
+                </div>
+            </div>
+            <span class="badge">${escapeHTML(plan.status || "غير محدد")}</span>
+        </div>
+    `).join("");
+}
+
+async function loadTasks() {
+    const today = getLocalDate();
+
+    const {data,error} = await supabaseClient
+        .from("plan_tasks")
+        .select("id,task_date,task_type,surah_number,from_ayah,to_ayah,status,notes")
+        .eq("user_id",currentUser.id)
+        .gte("task_date",today)
+        .order("task_date",{ascending:true})
+        .limit(10);
+
+    if (error) throw error;
+
+    const tasks = data || [];
+
+    if (!tasks.length) {
+        $("tasksList").innerHTML =
+            '<div class="empty-state">لا توجد مهام قادمة مسجلة حاليًا.</div>';
+        return;
+    }
+
+    const taskNames = {
+        memorization:"حفظ",
+        revision:"مراجعة",
+        review:"مراجعة"
+    };
+
+    const statusNames = {
+        pending:"معلقة",
+        completed:"مكتملة",
+        skipped:"متروكة"
+    };
+
+    $("tasksList").innerHTML = tasks.map(task=>`
+        <div class="list-item">
+            <div>
+                <div class="item-title">${escapeHTML(taskNames[task.task_type] || task.task_type || "مهمة")}</div>
+                <div class="item-description">
+                    ${formatDate(task.task_date)}
+                    ${task.surah_number ? " • السورة رقم "+numberFormat(task.surah_number) : ""}
+                </div>
+                <div class="item-description">
+                    ${task.from_ayah != null && task.to_ayah != null
+                        ? "من الآية "+numberFormat(task.from_ayah)+" إلى "+numberFormat(task.to_ayah)
+                        : ""}
+                </div>
+            </div>
+            <span class="badge">${escapeHTML(statusNames[task.status] || task.status || "غير محدد")}</span>
+        </div>
+    `).join("");
+}
+
+async function loadRevisionLogs() {
+    const {count,error} = await supabaseClient
+        .from("revision_logs")
+        .select("id",{count:"exact",head:true})
+        .eq("user_id",currentUser.id);
+
+    if (error) throw error;
+
+    $("revisionLogsCount").textContent = numberFormat(count);
+}
+
+async function loadNotifications() {
+    const [listResult,countResult] = await Promise.all([
+        supabaseClient
+            .from("notifications")
+            .select("id,title,message,is_read,created_at")
+            .eq("user_id",currentUser.id)
+            .order("created_at",{ascending:false})
+            .limit(10),
+
+        supabaseClient
+            .from("notifications")
+            .select("id",{count:"exact",head:true})
+            .eq("user_id",currentUser.id)
+            .eq("is_read",false)
+    ]);
+
+    if (listResult.error) throw listResult.error;
+    if (countResult.error) throw countResult.error;
+
+    const notifications = listResult.data || [];
+
+    $("unreadNotificationsCount").textContent =
+        numberFormat(countResult.count);
+
+    if (!notifications.length) {
+        $("notificationsList").innerHTML =
+            '<div class="empty-state">لا توجد إشعارات حتى الآن.</div>';
+        return;
+    }
+
+    $("notificationsList").innerHTML = notifications.map(item=>`
+        <div class="list-item">
+            <div>
+                <div class="item-title">
+                    ${item.is_read ? "" : '<span class="notification-dot"></span>'}
+                    ${escapeHTML(item.title || "إشعار")}
+                </div>
+                <div class="item-description">${escapeHTML(item.message || "")}</div>
+                <div class="item-description">${formatDate(item.created_at)}</div>
+            </div>
+            <span class="badge">${item.is_read ? "مقروء" : "جديد"}</span>
+        </div>
+    `).join("");
+}
+
+async function loadSelfRecitations() {
+    const [countResult,listResult] = await Promise.all([
+        supabaseClient
+            .from("self_recitation_sessions")
+            .select("id",{count:"exact",head:true})
+            .eq("user_id",currentUser.id),
+
+        supabaseClient
+            .from("self_recitation_sessions")
+            .select("id,surah_number,from_ayah,to_ayah,rating,mistakes_count,session_date")
+            .eq("user_id",currentUser.id)
+            .order("session_date",{ascending:false})
+            .limit(5)
+    ]);
+
+    if (countResult.error) throw countResult.error;
+    if (listResult.error) throw listResult.error;
+
+    $("selfRecitationCount").textContent =
+        numberFormat(countResult.count);
+
+    const sessions = listResult.data || [];
+
+    if (!sessions.length) {
+        $("selfRecitationList").innerHTML =
+            '<div class="empty-state">لم تسجل جلسات تسميع ذاتي حتى الآن.</div>';
+        return;
+    }
+
+    $("selfRecitationList").innerHTML = sessions.map(session=>`
+        <div class="list-item">
+            <div>
+                <div class="item-title">السورة رقم ${numberFormat(session.surah_number)}</div>
+                <div class="item-description">
+                    الآيات ${numberFormat(session.from_ayah)} - ${numberFormat(session.to_ayah)}
+                </div>
+                <div class="item-description">
+                    ${formatDate(session.session_date)}
+                    • الأخطاء: ${numberFormat(session.mistakes_count)}
+                </div>
+            </div>
+            <span class="badge">
+                ${session.rating == null ? "بدون تقييم" : "التقييم "+numberFormat(session.rating)+"/5"}
+            </span>
+        </div>
+    `).join("");
+}
+
+async function loadTeacherRecitations() {
+    const [countResult,listResult] = await Promise.all([
+        supabaseClient
+            .from("recitation_sessions")
+            .select("id",{count:"exact",head:true})
+            .eq("student_id",currentUser.id),
+
+        supabaseClient
+            .from("recitation_sessions")
+            .select("id,surah_number,from_ayah,to_ayah,rating,mistakes_count,session_date,status")
+            .eq("student_id",currentUser.id)
+            .order("session_date",{ascending:false})
+            .limit(5)
+    ]);
+
+    if (countResult.error) throw countResult.error;
+    if (listResult.error) throw listResult.error;
+
+    $("teacherRecitationCount").textContent =
+        numberFormat(countResult.count);
+
+    const sessions = listResult.data || [];
+
+    if (!sessions.length) {
+        $("teacherRecitationList").innerHTML =
+            '<div class="empty-state">لا توجد جلسات مسجلة مع المعلم حتى الآن.</div>';
+        return;
+    }
+
+    $("teacherRecitationList").innerHTML = sessions.map(session=>`
+        <div class="list-item">
+            <div>
+                <div class="item-title">السورة رقم ${numberFormat(session.surah_number)}</div>
+                <div class="item-description">
+                    الآيات ${numberFormat(session.from_ayah)} - ${numberFormat(session.to_ayah)}
+                </div>
+                <div class="item-description">
+                    ${formatDate(session.session_date)}
+                    • الأخطاء: ${numberFormat(session.mistakes_count)}
+                </div>
+            </div>
+            <span class="badge">
+                ${session.rating == null ? "بدون تقييم" : "التقييم "+numberFormat(session.rating)+"/5"}
+            </span>
+        </div>
+    `).join("");
+}
+
+async function loadTaskProgress() {
+    const [totalResult,completedResult] = await Promise.all([
+        supabaseClient
+            .from("plan_tasks")
+            .select("id",{count:"exact",head:true})
+            .eq("user_id",currentUser.id),
+
+        supabaseClient
+            .from("plan_tasks")
+            .select("id",{count:"exact",head:true})
+            .eq("user_id",currentUser.id)
+            .eq("status","completed")
+    ]);
+
+    if (totalResult.error) throw totalResult.error;
+    if (completedResult.error) throw completedResult.error;
+
+    const total = totalResult.count || 0;
+    const completed = completedResult.count || 0;
+    const remaining = Math.max(0,total-completed);
+
+    const percentage = total > 0
+        ? Math.round((completed/total)*100)
+        : 0;
+
+    $("completedTasksCount").textContent = numberFormat(completed);
+    $("progressPercentage").textContent = numberFormat(percentage)+"٪";
+    $("progressBar").style.width = percentage+"%";
+
+    $("progressCaption").textContent = total > 0
+        ? `أنجزت ${numberFormat(completed)} من أصل ${numberFormat(total)} مهمة، والمتبقي ${numberFormat(remaining)} مهمة.`
+        : "لم تُضف مهام إلى خطتك بعد. ابدأ بإضافة مهامك اليومية.";
+}
+
+$("refreshBtn").addEventListener("click",loadDashboard);
+
+$("logoutBtn").addEventListener("click",async function() {
+    if (!confirm("هل تريد تسجيل الخروج؟")) return;
+
+    this.disabled = true;
+    this.textContent = "جارٍ تسجيل الخروج...";
+
+    const {error} = await supabaseClient.auth.signOut();
+
+    if (error) {
+        console.error("Logout Error:",error);
+        alert("تعذر تسجيل الخروج. حاول مرة أخرى.");
+        this.disabled = false;
+        this.textContent = "تسجيل الخروج";
+        return;
+    }
+
+    window.location.replace("/urban-fashion-store/login.html");
+});
+
+checkUser();
+</script></body>
+</html>
