@@ -1,0 +1,1845 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123c32">
+<title>إدارة المركز | رِفْقَة</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+:root {
+    --green:#145c45;
+    --dark:#103d32;
+    --gold:#c9a45c;
+    --bg:#f5f7f3;
+    --white:#fff;
+    --text:#20352d;
+    --muted:#78857d;
+    --border:#e7ece7;
+    --shadow:0 8px 30px rgba(16,61,50,.07);
+    --radius:18px;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    font-family:'Cairo',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+button,input,textarea,select {
+    font-family:inherit;
+}
+
+button {cursor:pointer;}
+
+.layout {
+    display:flex;
+    min-height:100vh;
+}
+
+.sidebar {
+    width:260px;
+    background:var(--dark);
+    color:white;
+    padding:28px 18px;
+    position:fixed;
+    right:0;
+    top:0;
+    bottom:0;
+    z-index:20;
+    overflow-y:auto;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:5px 8px 28px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.brand-icon {
+    width:45px;
+    height:45px;
+    border-radius:14px;
+    background:var(--gold);
+    color:var(--dark);
+    display:grid;
+    place-items:center;
+    font-size:23px;
+    font-weight:900;
+}
+
+.brand h2 {
+    font-size:21px;
+    font-weight:900;
+}
+
+.brand small {
+    color:#c5d7ce;
+    font-size:11px;
+}
+
+.nav-title {
+    color:#a8c1b4;
+    font-size:11px;
+    margin:28px 12px 12px;
+}
+
+.nav-link {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 14px;
+    border-radius:12px;
+    margin-bottom:7px;
+    color:#e0ebe4;
+    text-decoration:none;
+    font-size:13px;
+    transition:.2s;
+}
+
+.nav-link:hover,.nav-link.active {
+    background:rgba(255,255,255,.13);
+    color:white;
+}
+
+.nav-link.active {
+    border-right:3px solid var(--gold);
+}
+
+.nav-icon {font-size:18px;}
+
+.main {
+    width:calc(100% - 260px);
+    margin-right:260px;
+    padding:30px;
+}
+
+.topbar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:28px;
+    flex-wrap:wrap;
+}
+
+.topbar h1 {
+    font-size:24px;
+    font-weight:900;
+    color:var(--dark);
+}
+
+.topbar p {
+    font-size:13px;
+    color:var(--muted);
+    margin-top:4px;
+}
+
+.top-actions {
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+}
+
+.btn {
+    border:0;
+    border-radius:11px;
+    padding:10px 17px;
+    font-weight:700;
+    font-size:12px;
+    transition:.2s;
+}
+
+.btn:hover {transform:translateY(-2px);}
+
+.btn:disabled {
+    opacity:.6;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.btn-primary {background:var(--green);color:white;}
+.btn-light {background:white;color:var(--dark);border:1px solid var(--border);}
+.btn-gold {background:var(--gold);color:var(--dark);}
+.btn-danger {background:#fdebea;color:#a52c2c;border:1px solid #f5d5d2;}
+
+.hero {
+    background:linear-gradient(120deg,#103d32,#1b7052);
+    border-radius:22px;
+    padding:30px;
+    color:white;
+    position:relative;
+    overflow:hidden;
+    margin-bottom:24px;
+    box-shadow:var(--shadow);
+}
+
+.hero::after {
+    content:"۞";
+    position:absolute;
+    left:30px;
+    top:-45px;
+    font-size:180px;
+    opacity:.07;
+}
+
+.hero-content {position:relative;z-index:1;}
+
+.hero-label {
+    display:inline-block;
+    background:rgba(255,255,255,.14);
+    padding:6px 13px;
+    border-radius:30px;
+    font-size:11px;
+    margin-bottom:14px;
+}
+
+.hero h2 {
+    font-size:25px;
+    font-weight:900;
+    margin-bottom:8px;
+}
+
+.hero p {
+    color:#d7e9df;
+    font-size:13px;
+    max-width:550px;
+    line-height:2;
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    margin-bottom:24px;
+}
+
+.stat-card {
+    background:white;
+    padding:21px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    border:1px solid var(--border);
+}
+
+.stat-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.stat-icon {
+    width:43px;
+    height:43px;
+    display:grid;
+    place-items:center;
+    border-radius:13px;
+    background:#edf5ef;
+    font-size:21px;
+}
+
+.stat-card h3 {
+    font-size:27px;
+    color:var(--dark);
+    margin-top:15px;
+}
+
+.stat-card p {
+    color:var(--muted);
+    font-size:12px;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:20px;
+    align-items:start;
+}
+
+.card {
+    background:white;
+    border-radius:var(--radius);
+    padding:23px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--border);
+    margin-bottom:20px;
+}
+
+.card-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+.card-header h3 {
+    font-size:16px;
+    color:var(--dark);
+    font-weight:900;
+}
+
+.card-header p {
+    color:var(--muted);
+    font-size:11px;
+    margin-top:4px;
+}
+
+.form-group {margin-bottom:15px;}
+
+.form-group label {
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:7px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width:100%;
+    border:1px solid var(--border);
+    background:#fafcf9;
+    border-radius:11px;
+    padding:12px;
+    outline:none;
+    font-size:12px;
+    color:var(--text);
+    transition:.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color:var(--green);
+    background:white;
+}
+
+.form-group textarea {
+    resize:vertical;
+    min-height:85px;
+}
+
+.form-group select {
+    cursor:pointer;
+}
+
+.form-row {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.status {
+    display:inline-flex;
+    padding:5px 11px;
+    border-radius:30px;
+    font-size:11px;
+    font-weight:800;
+    white-space:nowrap;
+}
+
+.status.active {background:#e3f5e9;color:#18713e;}
+.status.inactive {background:#fce9e7;color:#b43c32;}
+.status.pending {background:#fff3d9;color:#936000;}
+.status.warning {background:#fff0df;color:#a45b13;}
+
+.center-info {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:20px;
+}
+
+.center-logo {
+    width:65px;
+    height:65px;
+    border-radius:16px;
+    background:#edf5ef;
+    display:grid;
+    place-items:center;
+    font-size:27px;
+    overflow:hidden;
+    flex-shrink:0;
+}
+
+.center-logo img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.center-info h4 {
+    font-size:16px;
+    color:var(--dark);
+    font-weight:900;
+}
+
+.center-info p {
+    font-size:11px;
+    color:var(--muted);
+    margin-top:4px;
+}
+
+.circle-list,.teacher-list {
+    display:flex;
+    flex-direction:column;
+    gap:13px;
+}
+
+.circle-item,.teacher-item {
+    padding:17px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    align-items:center;
+}
+
+.circle-item {
+    display:block;
+    transition:.2s;
+}
+
+.circle-item:hover {
+    border-color:#c5d9cc;
+    box-shadow:0 5px 16px rgba(16,61,50,.05);
+}
+
+.circle-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+    margin-bottom:12px;
+}
+
+.circle-item h4,.teacher-item h4 {
+    font-size:13px;
+    color:var(--dark);
+    margin-bottom:4px;
+}
+
+.circle-item p,.teacher-item p {
+    font-size:11px;
+    color:var(--muted);
+    overflow-wrap:anywhere;
+    line-height:1.9;
+}
+
+.circle-teacher {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    background:#f7faf7;
+    padding:10px;
+    border-radius:11px;
+    margin-bottom:12px;
+}
+
+.circle-teacher-icon {
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    background:#e8f2eb;
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+}
+
+.circle-metrics {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin-bottom:12px;
+}
+
+.metric {
+    background:#f7f9f6;
+    padding:10px 7px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.metric strong {
+    display:block;
+    color:var(--dark);
+    font-size:17px;
+    font-weight:900;
+}
+
+.metric span {
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:3px;
+}
+
+.progress-track {
+    width:100%;
+    height:8px;
+    background:#e9eee9;
+    border-radius:20px;
+    overflow:hidden;
+    margin:9px 0 5px;
+}
+
+.progress-fill {
+    height:100%;
+    background:linear-gradient(90deg,#145c45,#55a77b);
+    border-radius:20px;
+    transition:width .3s;
+}
+
+.progress-caption {
+    display:flex;
+    justify-content:space-between;
+    font-size:10px;
+    color:var(--muted);
+}
+
+.teacher-details {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-width:0;
+}
+
+.teacher-avatar {
+    width:43px;
+    height:43px;
+    flex-shrink:0;
+    border-radius:13px;
+    background:#edf5ef;
+    color:var(--green);
+    display:grid;
+    place-items:center;
+    font-size:19px;
+    font-weight:900;
+}
+
+.teacher-info {min-width:0;}
+.teacher-actions {flex-shrink:0;}
+
+.empty {
+    text-align:center;
+    padding:30px 15px;
+    color:var(--muted);
+}
+
+.empty-icon {
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.empty p {
+    font-size:12px;
+    line-height:2;
+}
+
+.message {
+    padding:12px 15px;
+    border-radius:11px;
+    font-size:12px;
+    margin-bottom:15px;
+    display:none;
+    line-height:1.8;
+    overflow-wrap:anywhere;
+}
+
+.message.success {display:block;background:#e4f5e9;color:#176b3c;}
+.message.error {display:block;background:#fdebea;color:#a52c2c;}
+
+.loading {
+    text-align:center;
+    color:var(--muted);
+    padding:25px;
+    font-size:12px;
+}
+
+.form-note {
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.9;
+    margin-top:7px;
+}
+
+.create-circle-box {
+    background:#f8fbf8;
+    border:1px solid #e4eee5;
+    border-radius:15px;
+    padding:18px;
+    margin-bottom:22px;
+}
+
+.create-circle-title {
+    color:var(--dark);
+    font-size:14px;
+    font-weight:900;
+    margin-bottom:5px;
+}
+
+.create-circle-subtitle {
+    color:var(--muted);
+    font-size:11px;
+    margin-bottom:17px;
+    line-height:1.8;
+}
+
+.footer {
+    text-align:center;
+    padding:20px;
+    color:var(--muted);
+    font-size:11px;
+}
+
+@media(max-width:1100px) {
+    .grid {grid-template-columns:1fr;}
+    .stats {grid-template-columns:repeat(2,1fr);}
+}
+
+@media(max-width:750px) {
+    .sidebar {
+        width:75px;
+        padding:20px 9px;
+    }
+
+    .brand {
+        justify-content:center;
+        padding:5px 0 22px;
+    }
+
+    .brand-text,.nav-title,.nav-text {display:none;}
+
+    .nav-link {
+        justify-content:center;
+        padding:13px 5px;
+    }
+
+    .nav-icon {font-size:20px;}
+
+    .main {
+        width:calc(100% - 75px);
+        margin-right:75px;
+        padding:18px 12px;
+    }
+
+    .topbar h1 {font-size:20px;}
+    .hero {padding:23px 18px;}
+    .hero h2 {font-size:21px;}
+
+    .stats {
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+    }
+
+    .stat-card {padding:15px;}
+    .stat-card h3 {font-size:23px;}
+    .card {padding:17px;}
+
+    .form-row {
+        grid-template-columns:1fr;
+        gap:0;
+    }
+
+    .teacher-item {align-items:flex-start;}
+
+    .teacher-actions .btn {
+        padding:8px;
+        font-size:10px;
+    }
+
+    .circle-metrics {gap:5px;}
+    .metric {padding:9px 4px;}
+    .metric strong {font-size:15px;}
+}
+
+@media(max-width:400px) {
+    .circle-top {flex-direction:column;}
+    .circle-top .status {align-self:flex-start;}
+}
+</style></head><body><div class="layout"><aside class="sidebar"><div class="brand">
+    <div class="brand-icon">ر</div>
+    <div class="brand-text">
+        <h2>رِفْقَة</h2>
+        <small>إدارة المراكز القرآنية</small>
+    </div>
+</div>
+
+<div class="nav-title">القائمة الرئيسية</div>
+
+<a href="center.html" class="nav-link active">
+    <span class="nav-icon">▦</span>
+    <span class="nav-text">لوحة المركز</span>
+</a>
+
+<a href="teacher.html" class="nav-link">
+    <span class="nav-icon">👨‍🏫</span>
+    <span class="nav-text">لوحة المعلم</span>
+</a>
+
+<a href="circles.html" class="nav-link">
+    <span class="nav-icon">📖</span>
+    <span class="nav-text">الحلقات</span>
+</a>
+
+<div class="nav-title">الحساب</div>
+
+<a href="index.html" class="nav-link">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-text">الصفحة الرئيسية</span>
+</a>
+
+<a href="#" class="nav-link" id="logoutBtn">
+    <span class="nav-icon">↪</span>
+    <span class="nav-text">تسجيل الخروج</span>
+</a>
+
+</aside><main class="main"><header class="topbar">
+    <div>
+        <h1>لوحة إدارة المركز</h1>
+        <p id="welcomeText">مرحبًا بك في إدارة مركزك القرآني</p>
+    </div><div class="top-actions">
+    <button class="btn btn-light" id="refreshBtn">↻ تحديث</button>
+</div>
+
+</header><section class="hero">
+    <div class="hero-content">
+        <span class="hero-label">لوحة مدير المركز</span>
+        <h2 id="heroTitle">إدارة مركزك القرآني</h2>
+        <p>
+            من هنا يمكنك إدارة بيانات مركزك ومعلميه ومتابعة الحلقات
+            والطلاب وتنظيم العمل التعليمي، في مكان واحد.
+        </p>
+    </div>
+</section><section class="stats"><div class="stat-card">
+    <div class="stat-top">
+        <span class="stat-icon">🏛️</span>
+        <span class="status active" id="centerStatus">جارٍ التحميل</span>
+    </div>
+    <h3 id="centerCount">0</h3>
+    <p>المراكز المسجلة باسمك</p>
+</div>
+
+<div class="stat-card">
+    <div class="stat-top">
+        <span class="stat-icon">📖</span>
+    </div>
+    <h3 id="circleCount">0</h3>
+    <p>الحلقات التابعة للمركز</p>
+</div>
+
+<div class="stat-card">
+    <div class="stat-top">
+        <span class="stat-icon">👥</span>
+    </div>
+    <h3 id="capacityCount">0</h3>
+    <p>السعة الاستيعابية للحلقات</p>
+</div>
+
+<div class="stat-card">
+    <div class="stat-top">
+        <span class="stat-icon">🎓</span>
+    </div>
+    <h3 id="studentCount">0</h3>
+    <p>الطلاب المقبولون في المركز</p>
+</div>
+
+</section><div class="grid"><div><section class="card"><div class="card-header">
+    <div>
+        <h3>بيانات المركز</h3>
+        <p>أدخل بيانات المركز أو عدّل بياناته الحالية.</p>
+    </div>
+</div>
+
+<div id="formMessage" class="message"></div>
+
+<form id="centerForm">
+
+    <div class="form-group">
+        <label for="centerName">اسم المركز *</label>
+        <input type="text" id="centerName"
+            placeholder="مثال: مركز أهل القرآن"
+            required maxlength="150">
+    </div>
+
+    <div class="form-group">
+        <label for="centerDescription">وصف المركز</label>
+        <textarea id="centerDescription"
+            placeholder="اكتب نبذة تعريفية عن المركز"></textarea>
+    </div>
+
+    <div class="form-row">
+
+        <div class="form-group">
+            <label for="centerCity">المدينة</label>
+            <input type="text" id="centerCity" placeholder="المدينة">
+        </div>
+
+        <div class="form-group">
+            <label for="centerAddress">العنوان</label>
+            <input type="text" id="centerAddress" placeholder="عنوان المركز">
+        </div>
+
+    </div>
+
+    <div class="form-group">
+        <label for="centerLogo">رابط شعار المركز</label>
+        <input type="url" id="centerLogo"
+            placeholder="https://example.com/logo.png">
+    </div>
+
+    <div class="form-group" id="activeGroup" style="display:none">
+        <label>
+            <input type="checkbox" id="centerActive" checked>
+            المركز نشط
+        </label>
+    </div>
+
+    <button type="submit" class="btn btn-primary" id="saveBtn">
+        إنشاء المركز
+    </button>
+
+</form>
+
+</section><!-- إدارة معلمي المركز --><section class="card"><div class="card-header">
+    <div>
+        <h3>👨‍🏫 إدارة معلمي المركز</h3>
+        <p>أضف المعلمين المسجلين في منصة رِفْقَة إلى مركزك.</p>
+    </div>
+    <span class="status active" id="teacherCount">0 معلم</span>
+</div>
+
+<div id="teacherMessage" class="message"></div>
+
+<form id="teacherForm">
+
+    <div class="form-group">
+        <label for="teacherEmail">البريد الإلكتروني للمعلم</label>
+        <input type="email" id="teacherEmail"
+            placeholder="teacher@example.com"
+            required autocomplete="email">
+    </div>
+
+    <button type="submit" class="btn btn-primary" id="addTeacherBtn">
+        + إضافة معلم للمركز
+    </button>
+
+</form>
+
+<div style="height:1px;background:var(--border);margin:22px 0"></div>
+
+<div class="card-header">
+    <div>
+        <h3>المعلمون المرتبطون بالمركز</h3>
+        <p>قائمة المعلمين الذين تمت إضافتهم إلى مركزك.</p>
+    </div>
+</div>
+
+<div id="teachersContainer">
+    <div class="loading">جارٍ تحميل المعلمين...</div>
+</div>
+
+</section><!-- إدارة حلقات المركز --><section class="card"><div class="card-header">
+    <div>
+        <h3>📖 إدارة حلقات المركز</h3>
+        <p>أنشئ الحلقات وأسندها إلى المعلمين وتابع الطلاب ونسب الإشغال.</p>
+    </div>
+    <span class="status active" id="circlesBadge">0 حلقة</span>
+</div>
+
+<div id="circlesMessage" class="message"></div>
+
+<!-- نموذج إنشاء حلقة -->
+
+<div class="create-circle-box">
+
+    <h4 class="create-circle-title">➕ إنشاء حلقة جديدة</h4>
+
+    <p class="create-circle-subtitle">
+        أنشئ حلقة تابعة لمركزك واختر المعلم المسؤول عنها.
+        لن تظهر في قائمة الاختيار إلا أسماء المعلمين المرتبطين بالمركز.
+    </p>
+
+    <div id="circleFormMessage" class="message"></div>
+
+    <form id="circleForm">
+
+        <div class="form-group">
+            <label for="circleName">اسم الحلقة *</label>
+            <input
+                type="text"
+                id="circleName"
+                placeholder="مثال: حلقة الفاروق لحفظ القرآن"
+                maxlength="150"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="circleTeacher">المعلم المسؤول *</label>
+            <select id="circleTeacher" required>
+                <option value="">جارٍ تحميل المعلمين...</option>
+            </select>
+            <p class="form-note">
+                يجب إضافة المعلم إلى المركز أولًا من قسم إدارة معلمي المركز.
+            </p>
+        </div>
+
+        <div class="form-group">
+            <label for="circleDescription">وصف الحلقة</label>
+            <textarea
+                id="circleDescription"
+                placeholder="اكتب وصفًا مختصرًا للحلقة وأهدافها"></textarea>
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="circleLevel">مستوى الحلقة</label>
+                <select id="circleLevel">
+                    <option value="">اختر المستوى</option>
+                    <option value="مبتدئ">مبتدئ</option>
+                    <option value="متوسط">متوسط</option>
+                    <option value="متقدم">متقدم</option>
+                    <option value="حفظ">حفظ</option>
+                    <option value="مراجعة">مراجعة</option>
+                    <option value="إتقان">إتقان</option>
+                    <option value="عام">عام</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="circleCapacity">الحد الأقصى للطلاب *</label>
+                <input
+                    type="number"
+                    id="circleCapacity"
+                    min="1"
+                    max="1000"
+                    value="20"
+                    required>
+            </div>
+
+        </div>
+
+        <button
+            type="submit"
+            class="btn btn-primary"
+            id="createCircleBtn">
+            + إنشاء الحلقة وإسنادها للمعلم
+        </button>
+
+    </form>
+
+</div>
+
+<div style="height:1px;background:var(--border);margin:22px 0"></div>
+
+<div class="card-header">
+    <div>
+        <h3>الحلقات التابعة للمركز</h3>
+        <p>الحلقات التي تم إنشاؤها وربطها بمركزك.</p>
+    </div>
+</div>
+
+<div id="circlesContainer">
+    <div class="loading">جارٍ تحميل الحلقات...</div>
+</div>
+
+</section></div><div><section class="card"><div class="card-header">
+    <div>
+        <h3>ملخص المركز</h3>
+        <p>بيانات المركز الحالي.</p>
+    </div>
+</div>
+
+<div class="center-info">
+
+    <div class="center-logo" id="logoPreview">🏛️</div>
+
+    <div>
+        <h4 id="previewName">لم يتم إنشاء مركز بعد</h4>
+        <p id="previewCity">أضف بيانات مركزك للبدء</p>
+    </div>
+
+</div>
+
+<div class="form-group">
+    <label>وصف المركز</label>
+    <p id="previewDescription"
+        style="font-size:12px;color:var(--muted);line-height:2">
+        لا يوجد وصف حتى الآن.
+    </p>
+</div>
+
+<div class="form-group">
+    <label>عنوان المركز</label>
+    <p id="previewAddress"
+        style="font-size:12px;color:var(--muted)">
+        غير محدد
+    </p>
+</div>
+
+</section><section class="card"><div class="card-header">
+    <div>
+        <h3>ملاحظات إدارية</h3>
+        <p>معلومات مهمة حول إدارة المركز.</p>
+    </div>
+</div>
+
+<div style="font-size:12px;line-height:2.2;color:var(--muted)">
+    <p>📌 تأكد من إدخال بيانات المركز بصورة صحيحة.</p>
+    <p>📌 يمكنك إضافة المعلمين المسجلين بالفعل في رِفْقَة.</p>
+    <p>📌 يمكنك إزالة المعلم من المركز دون حذف حسابه.</p>
+    <p>📌 يمكنك إنشاء حلقات وإسنادها لمعلمي المركز.</p>
+    <p>📌 عدد الطلاب يعرض العضويات النشطة فقط.</p>
+    <p>📌 طلبات الانضمام المعلقة لا تُحسب ضمن الطلاب المقبولين.</p>
+</div>
+
+</section></div>
+</div><footer class="footer">
+    رِفْقَة | رفقة القرآن.. حفظٌ وإتقانٌ وصحبة.
+</footer></main>
+</div><script>
+const SUPABASE_URL = 'https://evhnudqapxuvhlipests.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_-eXUvDdoBqlda9wz0mtNHw_4FIoHzt6';
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+let currentUser = null;
+let currentCenter = null;
+let centerTeachers = [];
+
+let saving = false;
+let addingTeacher = false;
+let creatingCircle = false;
+
+const $ = id => document.getElementById(id);
+
+function showMessage(text,type,elementId='formMessage') {
+    const box = $(elementId);
+    box.textContent = text;
+    box.className = 'message ' + type;
+}
+
+function clearMessage(elementId='formMessage') {
+    $(elementId).className = 'message';
+    $(elementId).textContent = '';
+}
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g,char => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#039;'
+    })[char]);
+}
+
+function resetStats() {
+    $('circleCount').textContent = '0';
+    $('capacityCount').textContent = '0';
+    $('studentCount').textContent = '0';
+    $('circlesBadge').textContent = '0 حلقة';
+}
+
+async function checkAuth() {
+
+    const {data:{user},error} = await db.auth.getUser();
+
+    if(error || !user) {
+        location.href = 'login.html';
+        return false;
+    }
+
+    currentUser = user;
+
+    const {data:profile,error:profileError} = await db
+        .from('profiles')
+        .select('full_name,account_type')
+        .eq('id',user.id)
+        .maybeSingle();
+
+    if(profileError) {
+        alert('تعذر قراءة بيانات الحساب: ' + profileError.message);
+        return false;
+    }
+
+    if(!profile || profile.account_type !== 'center_admin') {
+        alert('هذه الصفحة مخصصة لمدير المركز فقط.');
+        location.href = 'student.html';
+        return false;
+    }
+
+    $('welcomeText').textContent =
+        'مرحبًا ' + (profile.full_name || 'بك') +
+        '، يمكنك إدارة مركزك من هنا.';
+
+    return true;
+}
+
+async function loadCenters() {
+
+    const {data,error} = await db
+        .from('centers')
+        .select('*')
+        .eq('created_by',currentUser.id)
+        .order('created_at',{ascending:false});
+
+    if(error) {
+        showMessage('تعذر تحميل بيانات المركز: ' + error.message,'error');
+        return;
+    }
+
+    $('centerCount').textContent = data.length;
+
+    if(data.length === 0) {
+
+        currentCenter = null;
+        centerTeachers = [];
+
+        resetForm();
+        updateCenterPreview(null);
+        resetStats();
+
+        $('centerStatus').textContent = 'غير مسجل';
+        $('centerStatus').className = 'status inactive';
+        $('teacherCount').textContent = '0 معلم';
+
+        $('teachersContainer').innerHTML = `
+            <div class="empty">
+                <div class="empty-icon">👨‍🏫</div>
+                <p>أنشئ مركزك أولًا حتى تتمكن من إضافة المعلمين.</p>
+            </div>
+        `;
+
+        $('circleTeacher').innerHTML =
+            '<option value="">أنشئ المركز وأضف معلمًا أولًا</option>';
+
+        $('circleTeacher').disabled = true;
+        $('createCircleBtn').disabled = true;
+
+        $('circlesContainer').innerHTML = `
+            <div class="empty">
+                <div class="empty-icon">🏛️</div>
+                <p>لم تنشئ مركزًا حتى الآن.<br>
+                أدخل بيانات المركز من النموذج لبدء الإدارة.</p>
+            </div>
+        `;
+
+        $('heroTitle').textContent = 'إدارة مركزك القرآني';
+
+        return;
+    }
+
+    currentCenter = data[0];
+
+    fillForm(currentCenter);
+    updateCenterPreview(currentCenter);
+
+    $('centerStatus').textContent =
+        currentCenter.is_active ? 'نشط' : 'غير نشط';
+
+    $('centerStatus').className =
+        'status ' + (currentCenter.is_active ? 'active' : 'inactive');
+
+    $('heroTitle').textContent = currentCenter.name;
+
+    $('saveBtn').textContent = 'حفظ التعديلات';
+    $('activeGroup').style.display = 'block';
+
+    await loadTeachers();
+    await loadCircles();
+}
+
+function resetForm() {
+    $('centerForm').reset();
+    $('saveBtn').textContent = 'إنشاء المركز';
+    $('activeGroup').style.display = 'none';
+    $('heroTitle').textContent = 'إدارة مركزك القرآني';
+}
+
+function fillForm(center) {
+    $('centerName').value = center.name || '';
+    $('centerDescription').value = center.description || '';
+    $('centerCity').value = center.city || '';
+    $('centerAddress').value = center.address || '';
+    $('centerLogo').value = center.logo_url || '';
+    $('centerActive').checked = center.is_active !== false;
+}
+
+function updateCenterPreview(center) {
+
+    if(!center) {
+        $('previewName').textContent = 'لم يتم إنشاء مركز بعد';
+        $('previewCity').textContent = 'أضف بيانات مركزك للبدء';
+        $('previewDescription').textContent = 'لا يوجد وصف حتى الآن.';
+        $('previewAddress').textContent = 'غير محدد';
+        $('logoPreview').textContent = '🏛️';
+        return;
+    }
+
+    $('previewName').textContent = center.name;
+    $('previewCity').textContent = center.city || 'المدينة غير محددة';
+
+    $('previewDescription').textContent =
+        center.description || 'لا يوجد وصف للمركز.';
+
+    $('previewAddress').textContent =
+        center.address || 'العنوان غير محدد';
+
+    if(center.logo_url) {
+        $('logoPreview').innerHTML =
+            `<img src="${escapeHTML(center.logo_url)}"
+            alt="شعار المركز"
+            onerror="this.parentElement.textContent='🏛️'">`;
+    } else {
+        $('logoPreview').textContent = '🏛️';
+    }
+}
+
+/* تحميل حلقات المركز */
+
+async function loadCircles() {
+
+    if(!currentCenter) return;
+
+    $('circlesContainer').innerHTML =
+        '<div class="loading">جارٍ تحميل الحلقات...</div>';
+
+    clearMessage('circlesMessage');
+
+    const {data,error} = await db.rpc(
+        'get_center_circles',
+        {
+            p_center_id:currentCenter.id
+        }
+    );
+
+    if(error) {
+        $('circlesContainer').innerHTML = `
+            <div class="empty">
+                <div class="empty-icon">⚠️</div>
+                <p>تعذر تحميل حلقات المركز.</p>
+                <p>${escapeHTML(error.message)}</p>
+            </div>
+        `;
+        resetStats();
+        return;
+    }
+
+    const circles = data || [];
+
+    $('circleCount').textContent = circles.length;
+    $('circlesBadge').textContent = circles.length + ' حلقة';
+
+    const totalCapacity = circles.reduce(
+        (sum,circle) => sum + Number(circle.max_students || 0),
+        0
+    );
+
+    const totalStudents = circles.reduce(
+        (sum,circle) => sum + Number(circle.active_students || 0),
+        0
+    );
+
+    $('capacityCount').textContent = totalCapacity;
+    $('studentCount').textContent = totalStudents;
+
+    if(!circles.length) {
+
+        $('circlesContainer').innerHTML = `
+            <div class="empty">
+                <div class="empty-icon">📖</div>
+                <p>لا توجد حلقات مرتبطة بهذا المركز حتى الآن.</p>
+                <p>يمكنك إنشاء أول حلقة من النموذج الموجود بالأعلى.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    $('circlesContainer').innerHTML = `
+        <div class="circle-list">
+
+            ${circles.map(circle => {
+
+                const capacity = Number(circle.max_students || 0);
+                const active = Number(circle.active_students || 0);
+                const pending = Number(circle.pending_students || 0);
+
+                const percentage = capacity > 0
+                    ? Math.min(100,Math.round(active / capacity * 100))
+                    : 0;
+
+                const assigned = circle.teacher_assigned === true;
+
+                return `
+                    <article class="circle-item">
+
+                        <div class="circle-top">
+
+                            <div>
+                                <h4>${escapeHTML(circle.circle_name)}</h4>
+
+                                <p>
+                                    المستوى:
+                                    ${escapeHTML(circle.circle_level || 'غير محدد')}
+                                </p>
+                            </div>
+
+                            <span class="status ${circle.is_active ? 'active' : 'inactive'}">
+                                ${circle.is_active ? 'نشطة' : 'غير نشطة'}
+                            </span>
+
+                        </div>
+
+                        <div class="circle-teacher">
+
+                            <div class="circle-teacher-icon">👨‍🏫</div>
+
+                            <div style="min-width:0;flex:1">
+                                <strong style="font-size:12px;color:var(--dark)">
+                                    ${escapeHTML(circle.teacher_name || 'معلم غير معروف')}
+                                </strong>
+
+                                <p>${escapeHTML(circle.teacher_email || 'لا يوجد بريد إلكتروني')}</p>
+                            </div>
+
+                        </div>
+
+                        ${!assigned ? `
+                            <div style="margin-bottom:12px">
+                                <span class="status warning">
+                                    ⚠️ المعلم غير مرتبط بقائمة معلمي المركز
+                                </span>
+                            </div>
+                        ` : ''}
+
+                        <div class="circle-metrics">
+
+                            <div class="metric">
+                                <strong>${active}</strong>
+                                <span>طلاب مقبولون</span>
+                            </div>
+
+                            <div class="metric">
+                                <strong>${pending}</strong>
+                                <span>طلبات معلقة</span>
+                            </div>
+
+                            <div class="metric">
+                                <strong>${capacity}</strong>
+                                <span>السعة القصوى</span>
+                            </div>
+
+                        </div>
+
+                        <div class="progress-caption">
+                            <span>نسبة إشغال الحلقة</span>
+                            <strong>${percentage}%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill"
+                                style="width:${percentage}%">
+                            </div>
+                        </div>
+
+                        <div class="progress-caption">
+                            <span>المسجلون: ${active}</span>
+                            <span>المتاح: ${Math.max(0,capacity-active)}</span>
+                        </div>
+
+                        ${circle.circle_description ? `
+                            <p style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px">
+                                ${escapeHTML(circle.circle_description)}
+                            </p>
+                        ` : ''}
+
+                    </article>
+                `;
+
+            }).join('')}
+
+        </div>
+    `;
+}
+
+/* تحديث قائمة المعلمين داخل نموذج إنشاء الحلقة */
+
+function updateCircleTeacherOptions() {
+
+    const select = $('circleTeacher');
+
+    if(!currentCenter) {
+        select.innerHTML = '<option value="">أنشئ المركز أولًا</option>';
+        select.disabled = true;
+        $('createCircleBtn').disabled = true;
+        return;
+    }
+
+    if(!centerTeachers.length) {
+        select.innerHTML = '<option value="">لا يوجد معلمون مرتبطون بالمركز</option>';
+        select.disabled = true;
+        $('createCircleBtn').disabled = true;
+        return;
+    }
+
+    select.disabled = false;
+    $('createCircleBtn').disabled = false;
+
+    select.innerHTML = `
+        <option value="">اختر المعلم المسؤول عن الحلقة</option>
+        ${centerTeachers.map(teacher => `
+            <option value="${escapeHTML(teacher.teacher_id)}">
+                ${escapeHTML(teacher.full_name || 'معلم')}
+                — ${escapeHTML(teacher.email || '')}
+            </option>
+        `).join('')}
+    `;
+}
+
+/* تحميل معلمي المركز */
+
+async function loadTeachers() {
+
+    if(!currentCenter) return;
+
+    $('teachersContainer').innerHTML =
+        '<div class="loading">جارٍ تحميل المعلمين...</div>';
+
+    const {data,error} = await db.rpc(
+        'get_center_teachers',
+        {
+            p_center_id:currentCenter.id
+        }
+    );
+
+    if(error) {
+        $('teachersContainer').innerHTML = `
+            <div class="empty">
+                <div class="empty-icon">⚠️</div>
+                <p>تعذر تحميل المعلمين:</p>
+                <p>${escapeHTML(error.message)}</p>
+            </div>
+        `;
+
+        centerTeachers = [];
+        updateCircleTeacherOptions();
+        return;
+    }
+
+    const teachers = data || [];
+
+    centerTeachers = teachers;
+
+    $('teacherCount').textContent = teachers.length + ' معلم';
+
+    updateCircleTeacherOptions();
+
+    if(!teachers.length) {
+        $('teachersContainer').innerHTML = `
+            <div class="empty">
+                <div class="empty-icon">👨‍🏫</div>
+                <p>لا يوجد معلمون مرتبطون بهذا المركز حتى الآن.</p>
+                <p>أدخل البريد الإلكتروني لمعلم مسجل لإضافته.</p>
+            </div>
+        `;
+        return;
+    }
+
+    $('teachersContainer').innerHTML = `
+        <div class="teacher-list">
+
+            ${teachers.map(teacher => `
+                <div class="teacher-item">
+
+                    <div class="teacher-details">
+
+                        <div class="teacher-avatar">👨‍🏫</div>
+
+                        <div class="teacher-info">
+                            <h4>${escapeHTML(teacher.full_name || 'معلم')}</h4>
+                            <p>${escapeHTML(teacher.email || '')}</p>
+                        </div>
+
+                    </div>
+
+                    <div class="teacher-actions">
+                        <button
+                            class="btn btn-danger"
+                            onclick="removeTeacher('${escapeHTML(teacher.assignment_id)}')">
+                            إزالة
+                        </button>
+                    </div>
+
+                </div>
+            `).join('')}
+
+        </div>
+    `;
+}
+
+/* إنشاء حلقة جديدة وإسنادها للمعلم */
+
+$('circleForm').addEventListener('submit',async function(event) {
+
+    event.preventDefault();
+
+    if(creatingCircle) return;
+
+    if(!currentCenter) {
+        showMessage(
+            'يجب إنشاء المركز أولًا.',
+            'error',
+            'circleFormMessage'
+        );
+        return;
+    }
+
+    if(!centerTeachers.length) {
+        showMessage(
+            'لا يوجد معلمون مرتبطون بالمركز. أضف معلمًا أولًا.',
+            'error',
+            'circleFormMessage'
+        );
+        return;
+    }
+
+    const name = $('circleName').value.trim();
+    const teacherId = $('circleTeacher').value;
+    const description = $('circleDescription').value.trim();
+    const level = $('circleLevel').value;
+    const maxStudents = Number($('circleCapacity').value);
+
+    if(!name) {
+        showMessage(
+            'أدخل اسم الحلقة.',
+            'error',
+            'circleFormMessage'
+        );
+        return;
+    }
+
+    if(!teacherId) {
+        showMessage(
+            'اختر المعلم المسؤول عن الحلقة.',
+            'error',
+            'circleFormMessage'
+        );
+        return;
+    }
+
+    if(!centerTeachers.some(teacher => teacher.teacher_id === teacherId)) {
+        showMessage(
+            'المعلم المختار غير موجود ضمن معلمي المركز.',
+            'error',
+            'circleFormMessage'
+        );
+        return;
+    }
+
+    if(!Number.isInteger(maxStudents) || maxStudents < 1 || maxStudents > 1000) {
+        showMessage(
+            'أدخل سعة صحيحة من 1 إلى 1000 طالب.',
+            'error',
+            'circleFormMessage'
+        );
+        return;
+    }
+
+    creatingCircle = true;
+
+    $('createCircleBtn').disabled = true;
+    $('createCircleBtn').textContent = 'جارٍ إنشاء الحلقة...';
+
+    clearMessage('circleFormMessage');
+
+    const {data,error} = await db.rpc(
+        'create_center_circle',
+        {
+            p_center_id:currentCenter.id,
+            p_teacher_id:teacherId,
+            p_name:name,
+            p_description:description || null,
+            p_level:level || null,
+            p_max_students:maxStudents
+        }
+    );
+
+    creatingCircle = false;
+
+    $('createCircleBtn').textContent = '+ إنشاء الحلقة وإسنادها للمعلم';
+
+    updateCircleTeacherOptions();
+
+    if(error) {
+        showMessage(
+            'تعذر إنشاء الحلقة: ' + error.message,
+            'error',
+            'circleFormMessage'
+        );
+        return;
+    }
+
+    $('circleForm').reset();
+    $('circleCapacity').value = 20;
+
+    showMessage(
+        data?.message || 'تم إنشاء الحلقة وإسنادها للمعلم بنجاح.',
+        'success',
+        'circleFormMessage'
+    );
+
+    await loadCircles();
+});
+
+/* إضافة معلم */
+
+$('teacherForm').addEventListener('submit',async function(event) {
+
+    event.preventDefault();
+
+    if(!currentCenter) {
+        showMessage('يجب إنشاء مركز أولًا.','error','teacherMessage');
+        return;
+    }
+
+    if(addingTeacher) return;
+
+    const email = $('teacherEmail').value.trim().toLowerCase();
+
+    if(!email) {
+        showMessage('أدخل البريد الإلكتروني للمعلم.','error','teacherMessage');
+        return;
+    }
+
+    addingTeacher = true;
+
+    $('addTeacherBtn').disabled = true;
+    $('addTeacherBtn').textContent = 'جارٍ إضافة المعلم...';
+
+    clearMessage('teacherMessage');
+
+    const {error} = await db.rpc(
+        'add_center_teacher',
+        {
+            p_center_id:currentCenter.id,
+            p_email:email
+        }
+    );
+
+    addingTeacher = false;
+
+    $('addTeacherBtn').disabled = false;
+    $('addTeacherBtn').textContent = '+ إضافة معلم للمركز';
+
+    if(error) {
+        showMessage(
+            error.message || 'حدث خطأ أثناء إضافة المعلم.',
+            'error',
+            'teacherMessage'
+        );
+        return;
+    }
+
+    $('teacherForm').reset();
+
+    showMessage(
+        'تمت إضافة المعلم إلى المركز بنجاح.',
+        'success',
+        'teacherMessage'
+    );
+
+    await Promise.all([
+        loadTeachers(),
+        loadCircles()
+    ]);
+});
+
+/* إزالة معلم */
+
+async function removeTeacher(assignmentId) {
+
+    const confirmed = confirm(
+        'هل أنت متأكد من إزالة هذا المعلم من المركز؟'
+    );
+
+    if(!confirmed) return;
+
+    const {error} = await db.rpc(
+        'remove_center_teacher',
+        {
+            p_assignment_id:assignmentId
+        }
+    );
+
+    if(error) {
+        showMessage(
+            'تعذر إزالة المعلم: ' + error.message,
+            'error',
+            'teacherMessage'
+        );
+        return;
+    }
+
+    showMessage(
+        'تمت إزالة المعلم من المركز بنجاح.',
+        'success',
+        'teacherMessage'
+    );
+
+    await Promise.all([
+        loadTeachers(),
+        loadCircles()
+    ]);
+}
+
+/* حفظ بيانات المركز */
+
+$('centerForm').addEventListener('submit',async function(event) {
+
+    event.preventDefault();
+
+    if(saving) return;
+
+    const name = $('centerName').value.trim();
+
+    if(!name) {
+        showMessage('يرجى إدخال اسم المركز.','error');
+        return;
+    }
+
+    const logo = $('centerLogo').value.trim();
+
+    if(logo) {
+        try {
+            new URL(logo);
+        } catch {
+            showMessage('يرجى إدخال رابط صحيح للشعار.','error');
+            return;
+        }
+    }
+
+    const centerData = {
+        name,
+        description:$('centerDescription').value.trim() || null,
+        city:$('centerCity').value.trim() || null,
+        address:$('centerAddress').value.trim() || null,
+        logo_url:logo || null,
+        is_active:currentCenter
+            ? $('centerActive').checked
+            : true
+    };
+
+    saving = true;
+
+    $('saveBtn').disabled = true;
+    $('saveBtn').textContent = 'جارٍ الحفظ...';
+
+    let result;
+
+    if(currentCenter) {
+
+        result = await db
+            .from('centers')
+            .update(centerData)
+            .eq('id',currentCenter.id)
+            .eq('created_by',currentUser.id)
+            .select()
+            .single();
+
+    } else {
+
+        result = await db
+            .from('centers')
+            .insert({
+                ...centerData,
+                created_by:currentUser.id
+            })
+            .select()
+            .single();
+    }
+
+    saving = false;
+
+    $('saveBtn').disabled = false;
+
+    if(result.error) {
+
+        $('saveBtn').textContent =
+            currentCenter ? 'حفظ التعديلات' : 'إنشاء المركز';
+
+        showMessage(
+            'حدث خطأ أثناء الحفظ: ' + result.error.message,
+            'error'
+        );
+
+        return;
+    }
+
+    showMessage(
+        currentCenter
+            ? 'تم تحديث بيانات المركز بنجاح.'
+            : 'تم إنشاء المركز بنجاح.',
+        'success'
+    );
+
+    await loadCenters();
+});
+
+/* تحديث اللوحة */
+
+$('refreshBtn').addEventListener('click',async function() {
+
+    this.disabled = true;
+    this.textContent = 'جارٍ التحديث...';
+
+    await loadCenters();
+
+    this.disabled = false;
+    this.textContent = '↻ تحديث';
+});
+
+/* تسجيل الخروج */
+
+$('logoutBtn').addEventListener('click',async function(event) {
+
+    event.preventDefault();
+
+    const confirmed = confirm('هل تريد تسجيل الخروج؟');
+
+    if(!confirmed) return;
+
+    await db.auth.signOut();
+
+    location.href = 'login.html';
+});
+
+/* تشغيل الصفحة */
+
+async function init() {
+
+    const allowed = await checkAuth();
+
+    if(!allowed) return;
+
+    await loadCenters();
+}
+
+init();
+</script></body>
+</html>
